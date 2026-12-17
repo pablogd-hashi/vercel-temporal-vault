@@ -53,3 +53,6 @@ worker-down: ## Stop the Worker container
 
 exp-1: ## Experiment 1: kill the Worker (needs make worker-up)
 	cd experiments && ../node_modules/.bin/tsx exp1-kill-worker.ts
+
+exp-2: ## Experiment 2: outlive the credentials (needs make worker-up; about 3 minutes)
+	cd experiments && ../node_modules/.bin/tsx exp2-outlive-credentials.ts

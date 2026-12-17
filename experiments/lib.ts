@@ -80,7 +80,7 @@ export function vaultAudit(sinceIso: string) {
     const e = JSON.parse(line);
     if (e.type !== 'response' || e.time < sinceIso) continue;
     const path: string = e.request?.path ?? '';
-    if (!/^(database\/creds|sys\/leases\/revoke|auth\/jwt\/login|sys\/capabilities-self)/.test(path)) continue;
+    if (!/^(database\/creds|sys\/leases\/revoke|sys\/leases\/renew|auth\/jwt\/login|sys\/capabilities-self)/.test(path)) continue;
     out.push({ time: e.time, path, operation: e.request?.operation, role: e.auth?.metadata?.role ?? e.request?.data?.role ?? null,
       identity: e.auth?.display_name ?? null, error: e.error ? String(e.error).slice(0, 120) : null,
       leaseIdHash: e.response?.secret?.lease_id ? sha(e.response.secret.lease_id) : undefined, leaseTtl: e.response?.secret?.ttl });
