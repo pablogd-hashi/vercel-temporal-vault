@@ -1,0 +1,29 @@
+{
+  "name": "@dal/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start --port 3000",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "@dal/contracts": "workspace:*",
+    "@dal/security": "workspace:*",
+    "@temporalio/client": "1.28.0",
+    "jose": "6.3.1",
+    "next": "16.5.3",
+    "openid-client": "6.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@dal/workflows": "workspace:*",
+    "@types/node": "^22",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19",
+    "typescript": "5.9.3"
+  }
+}

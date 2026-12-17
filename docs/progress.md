@@ -15,7 +15,8 @@ Resume point for any new session. Update at the end of every work block. Newest 
   - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
-- **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Experiment 4 real-model variant waits on a provider choice. Next: Phase 5 (frontend).
+- **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Experiment 4 real-model variant waits on a provider choice.
+- **Phase 5: frontend.** Done locally. `apps/web` (Next.js 16): Keycloak login (code + PKCE), runs list, run view with tool measurements separated from model output, approval signing with separation of duties, read-only experiments page, dark and light themes. Verified in a browser: alice started a run, bob approved it, it completed. Vercel deployment waits on a decision (`docs/deployment.md`).
 
 ## Open decisions for Pablo
 1. LLM provider and API key for real-model runs (default: mock model only).
@@ -35,3 +36,4 @@ See `research.md` section 9.
 - 2026-12-17: Experiment 4 (deterministic) passed 15/15. Unknown tools are stopped by the AI SDK; schema-rejected MCP calls are not logged by the server; an allow-listed but wrong proposal reaches the approver.
 - 2026-12-17: Experiment 5: duplicate prevented by operation ID; run 1 found the Workflow reporting ACCESS_DENIED for a committed change (grant expired before retry). Added ledger reconciliation behind patched(); replay test caught the nondeterminism.
 - 2026-12-17: Experiment 6 passed 13/13 first run. Policy revocation stops retries; lease revocation stops one in-flight execution only (the retry gets a new credential).
+- 2026-12-17: Phase 5 frontend working locally. Finding: a Query to a completed Workflow also needs a Worker; Web reads the Workflow result instead.

@@ -68,3 +68,6 @@ exp-5: ## Experiment 5: crash after commit (needs make worker-up)
 
 exp-6: ## Experiment 6: revoke between attempts (needs make worker-up)
 	cd experiments && ../node_modules/.bin/tsx exp6-revoke-between-attempts.ts
+
+web: ## Run the Next.js frontend on http://localhost:3000 (needs make up and make bootstrap)
+	./scripts/web-dev.sh

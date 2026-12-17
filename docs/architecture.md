@@ -135,4 +135,4 @@ A canary test injects synthetic credential values and scans history, logs and We
 
 ## 9. Deployment
 
-Local first: everything in Docker Compose except Web, which runs with `next dev` against `localhost:7233`. The Vercel deployment option is decided in Phase 5 with Pablo (research section 6). In every option the Worker, MCP servers, Vault, Keycloak and PostgreSQL stay private; only the Temporal frontend endpoint is reachable by Web.
+Local first: everything runs in Docker Compose except Web, which runs with `next dev` on loopback (`make web`). See [deployment](deployment.md) for the local steps, what Web holds, and the options for Vercel. The Vercel option is Pablo's decision (research section 6). In every option the Worker, MCP servers, Vault and PostgreSQL stay private, and Web reaches only the Temporal frontend endpoint and the OIDC provider.
