@@ -1,0 +1,121 @@
+// Shared experiment driver. Talks to the local stack as an operator would: Temporal client, a signer
+// that mirrors Web's approval endpoint, and evidence collectors. Never prints secret values.
+import { Connection, Client, WorkflowHandle } from '@temporalio/client';
+import { historyToJSON } from '@temporalio/common/lib/proto-utils';
+import { execSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
+import { signApprovalGrant } from '@dal/security/approval';
+import type { DbOpsState, DbOpsInput } from '@dal/workflows';
+import { env, findSecrets, superuser } from '../tests/helpers.ts';
+
+export { env, findSecrets, superuser };
+export const ROOT = new URL('../', import.meta.url).pathname;
+export const COMPOSE = `docker compose -f ${ROOT}infrastructure/compose/compose.yaml --env-file ${ROOT}.env.local`;
+export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+export const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12);
+
+let client: Client | undefined;
+export async function temporal(): Promise<Client> {
+  if (!client) client = new Client({ connection: await Connection.connect({ address: `127.0.0.1:${env.TEMPORAL_HOST_PORT ?? 27233}` }) });
+  return client;
+}
+export const temporalUiUrl = (wf: string) => `http://localhost:${env.TEMPORAL_UI_HOST_PORT ?? 28233}/namespaces/default/workflows/${wf}`;
+
+export async function startAgent(input: Partial<DbOpsInput> = {}) {
+  const c = await temporal();
+  const workflowId = `dbops-${randomUUID()}`;
+  const handle = await c.workflow.start('dbOpsAgentWorkflow', {
+    taskQueue: 'dbops', workflowId,
+    args: [{ request: 'Investigate why the orders database is experiencing slow queries and propose a remediation.', requestedBy: 'alice', ...input }],
+  });
+  return handle as WorkflowHandle;
+}
+
+export async function state(h: WorkflowHandle): Promise<DbOpsState> { return h.query<DbOpsState>('getState'); }
+
+export async function waitForStage(h: WorkflowHandle, stages: string[], timeoutMs = 120_000): Promise<DbOpsState> {
+  const end = Date.now() + timeoutMs; let last: DbOpsState | undefined;
+  while (Date.now() < end) {
+    try { last = await state(h); if (stages.includes(last.stage)) return last; } catch { /* worker may be down: queries need a worker */ }
+    await sleep(500);
+  }
+  throw new Error(`timeout waiting for ${stages.join('|')}; last stage ${last?.stage}`);
+}
+
+/** Mirrors Web's approval endpoint: re-read the proposal, sign a bound grant, send the approve Signal. */
+export async function approve(h: WorkflowHandle, approver = 'bob', ttlSeconds = 900, proposal?: DbOpsState['proposal'], runId?: string) {
+  const s = proposal ? undefined : await state(h);
+  const p = proposal ?? s!.proposal!;
+  const run = runId ?? s!.runId;
+  const grant = await signApprovalGrant(env.APPROVAL_SIGNING_PRIVATE_KEY_B64, { approver, workflowId: h.workflowId, runId: run, digest: p.digest, operationId: p.operationId, ttlSeconds });
+  await h.signal('approve', { grant, approver });
+  return grant;
+}
+
+export async function history(h: WorkflowHandle) {
+  const hist = await h.fetchHistory();
+  return JSON.parse(historyToJSON(hist));
+}
+
+/** Scan persisted history for secrets. The approval grant is in history by design (Signal payload) and is excluded by exact value. */
+export function scanHistory(historyJson: unknown, allowed: string[] = []) {
+  let text = JSON.stringify(historyJson);
+  // Payloads are base64-encoded JSON; decode them so the scan sees their content.
+  const decoded: string[] = [];
+  text.replace(/"data":"([A-Za-z0-9+/=]{8,})"/g, (_m, b64) => { decoded.push(Buffer.from(b64, 'base64').toString('utf8')); return ''; });
+  let all = text + '\n' + decoded.join('\n');
+  for (const a of allowed) all = all.split(a).join('[allowed-approval-grant]');
+  return { findings: findSecrets(all), decodedPayloads: decoded.length, bytes: all.length };
+}
+
+export function sh(cmd: string): string { return execSync(cmd, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }); }
+
+/** Vault audit summary since a time: path, operation, identity and lease hash only. */
+export function vaultAudit(sinceIso: string) {
+  const raw = sh(`${COMPOSE} exec -T vault cat /vault/logs/audit.log`);
+  const out: any[] = [];
+  for (const line of raw.split('\n')) {
+    if (!line.trim()) continue;
+    const e = JSON.parse(line);
+    if (e.type !== 'response' || e.time < sinceIso) continue;
+    const path: string = e.request?.path ?? '';
+    if (!/^(database\/creds|sys\/leases\/revoke|auth\/jwt\/login|sys\/capabilities-self)/.test(path)) continue;
+    out.push({ time: e.time, path, operation: e.request?.operation, role: e.auth?.metadata?.role ?? e.request?.data?.role ?? null,
+      identity: e.auth?.display_name ?? null, error: e.error ? String(e.error).slice(0, 120) : null,
+      leaseIdHash: e.response?.secret?.lease_id ? sha(e.response.secret.lease_id) : undefined, leaseTtl: e.response?.secret?.ttl });
+  }
+  return out;
+}
+
+/** PostgreSQL connection log lines for Vault-generated users since a time, with usernames hashed. */
+export function pgConnections(sinceIso: string) {
+  const raw = sh(`${COMPOSE} logs --no-color --since ${sinceIso} ordersdb`);
+  return raw.split('\n').filter((l) => /user=v-/.test(l) && /(connection authorized|disconnection)/.test(l))
+    .map((l) => l.replace(/v-orders-[a-z-]+-[A-Za-z0-9]{8}-\d+/g, (u) => `v-user#${sha(u)}`).replace(/^\S+\s+\|\s*/, ''));
+}
+
+export function writeEvidence(experiment: string, name: string, data: unknown) {
+  const dir = `${ROOT}docs/experiments/${experiment}/evidence`;
+  mkdirSync(dir, { recursive: true });
+  const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+  const leaks = findSecrets(text);
+  if (leaks.length) throw new Error(`refusing to write evidence ${name}: secret patterns ${leaks.join(', ')}`);
+  writeFileSync(`${dir}/${name}`, text);
+  return `${dir}/${name}`;
+}
+
+export async function resetDatabaseState() {
+  await superuser(async (c) => {
+    const idx = await c.query("SELECT indexname FROM pg_indexes WHERE schemaname='orders' AND indexname LIKE 'dal_%'");
+    for (const r of idx.rows) await c.query(`DROP INDEX orders."${r.indexname}"`);
+    await c.query('DELETE FROM ops.operation_ledger');
+    await c.query('ANALYZE orders.orders');
+  });
+}
+
+export type Check = { name: string; pass: boolean; observed: unknown };
+export function check(list: Check[], name: string, pass: boolean, observed: unknown) {
+  list.push({ name, pass, observed });
+  console.log(`${pass ? 'PASS' : 'FAIL'} ${name}: ${typeof observed === 'string' ? observed : JSON.stringify(observed)}`);
+}

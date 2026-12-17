@@ -5,3 +5,17 @@ packages:
   - experiments
 allowBuilds:
   esbuild: true
+  "@swc/core": true
+  protobufjs: true
+  "@temporalio/core-bridge": true
+minimumReleaseAgeExclude:
+  - '@ai-sdk/gateway@4.0.172'
+  - '@ai-sdk/provider-utils@5.0.94'
+  - '@ai-sdk/provider@4.0.42'
+  - '@vercel/cli-config@0.6.1'
+  - '@vercel/cli-exec@2.0.2'
+  - '@vercel/oidc@6.0.3'
+  - ai@7.1.10
+  - '@ai-sdk/anthropic@4.0.123'
+  - '@ai-sdk/mcp@2.0.117'
+  - '@ai-sdk/openai@4.0.138'

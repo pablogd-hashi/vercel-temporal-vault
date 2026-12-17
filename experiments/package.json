@@ -6,6 +6,11 @@
     "spikes": "tsx phase1-spikes.ts"
   },
   "dependencies": {
+    "@dal/contracts": "workspace:*",
+    "@dal/security": "workspace:*",
+    "@dal/workflows": "workspace:*",
+    "@temporalio/client": "1.28.0",
+    "@temporalio/common": "1.28.0",
     "jose": "6.3.1",
     "pg": "8.23.1"
   },

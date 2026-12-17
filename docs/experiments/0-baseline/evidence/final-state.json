@@ -1,0 +1,295 @@
+{
+  "stage": "COMPLETED",
+  "workflowId": "dbops-cd697be9-4e3d-495d-baea-0664be9445a0",
+  "runId": "01a28345-df6e-7811-9edb-b613615c43a7",
+  "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+  "requestedBy": "alice",
+  "modelId": "agent",
+  "timeline": [
+    {
+      "at": "2026-12-17T09:12:04.251Z",
+      "kind": "workflow.started",
+      "stage": "SUBMITTED",
+      "detail": {
+        "requestedBy": "alice"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:04.251Z",
+      "kind": "stage",
+      "stage": "INSPECTING",
+      "detail": {
+        "stage": "INSPECTING"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.008Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "inspect_database",
+        "toolCallId": "mock-1"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.410Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "diagnose_query",
+        "toolCallId": "mock-2"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.410Z",
+      "kind": "stage",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "stage": "DIAGNOSING"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.549Z",
+      "kind": "tool.called",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "tool": "propose_remediation",
+        "toolCallId": "mock-3"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.587Z",
+      "kind": "agent.investigation_finished",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "steps": 4
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.623Z",
+      "kind": "agent.diagnosis",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "query_id": "orders_by_customer",
+        "operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:05.623Z",
+      "kind": "stage",
+      "stage": "PROPOSING_REMEDIATION",
+      "detail": {
+        "stage": "PROPOSING_REMEDIATION"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.189Z",
+      "kind": "proposal.validated",
+      "stage": "PROPOSING_REMEDIATION",
+      "detail": {
+        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.189Z",
+      "kind": "stage",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "stage": "WAITING_FOR_APPROVAL"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.189Z",
+      "kind": "approval.requested",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.659Z",
+      "kind": "approval.granted",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "by": "bob",
+        "jti": "2c58dff5-0ea0-4a22-b563-36559fa84466"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.659Z",
+      "kind": "stage",
+      "stage": "REVALIDATING_ACCESS",
+      "detail": {
+        "stage": "REVALIDATING_ACCESS"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:06.839Z",
+      "kind": "stage",
+      "stage": "APPLYING_REMEDIATION",
+      "detail": {
+        "stage": "APPLYING_REMEDIATION"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:08.742Z",
+      "kind": "operation.committed",
+      "stage": "APPLYING_REMEDIATION",
+      "detail": {
+        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+        "attempt": 1
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:08.742Z",
+      "kind": "stage",
+      "stage": "VERIFYING",
+      "detail": {
+        "stage": "VERIFYING"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:08.929Z",
+      "kind": "stage",
+      "stage": "COMPLETED",
+      "detail": {
+        "stage": "COMPLETED"
+      }
+    },
+    {
+      "at": "2026-12-17T09:12:08.929Z",
+      "kind": "workflow.completed",
+      "stage": "COMPLETED",
+      "detail": {
+        "stage": "COMPLETED"
+      }
+    }
+  ],
+  "diagnosis": {
+    "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
+    "root_cause": "Missing composite index on orders(customer_id, created_at).",
+    "evidence": [
+      "Plan shows a parallel sequential scan on orders followed by a sort.",
+      "orders has about two million rows and only a primary key index."
+    ],
+    "query_id": "orders_by_customer",
+    "customer_id": 4242,
+    "proposed_operation": {
+      "type": "create_index",
+      "table": "orders",
+      "columns": [
+        "customer_id",
+        "created_at"
+      ]
+    },
+    "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
+    "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
+  },
+  "baseline": {
+    "query_id": "orders_by_customer",
+    "node_types": [
+      "Limit",
+      "Gather Merge",
+      "Sort",
+      "Seq Scan on orders"
+    ],
+    "uses_index": false,
+    "execution_ms": {
+      "min": 47.969,
+      "median": 59.381,
+      "max": 88.512
+    },
+    "planning_ms": 0.054,
+    "shared_buffers_read": 606,
+    "shared_buffers_hit": 16137,
+    "runs": 5,
+    "lease": {
+      "role": "orders-readonly",
+      "lease_id_hash": "75804a492102",
+      "ttl_seconds": 60,
+      "issued_at": "2026-12-17T09:12:05.696Z",
+      "revoked": true
+    }
+  },
+  "proposal": {
+    "operation": {
+      "type": "create_index",
+      "table": "orders",
+      "columns": [
+        "customer_id",
+        "created_at"
+      ]
+    },
+    "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
+    "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d"
+  },
+  "approval": {
+    "status": "approved",
+    "decidedBy": "bob",
+    "jti": "2c58dff5-0ea0-4a22-b563-36559fa84466",
+    "decidedAt": "2026-12-17T09:12:06.659Z",
+    "expiresAt": "2026-12-17T09:27:06.000Z"
+  },
+  "revalidation": {
+    "authorised": true,
+    "approvedBy": "bob",
+    "approvalExpiresAt": "2026-12-17T09:27:06.000Z",
+    "capabilities": [
+      "read"
+    ]
+  },
+  "application": {
+    "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+    "status": "committed",
+    "attempt": 1,
+    "result": {
+      "build_ms": 1661,
+      "duplicate": false,
+      "statement": "CREATE INDEX dal_orders_f110802dabff ON orders.orders (customer_id, created_at)",
+      "index_name": "dal_orders_f110802dabff"
+    },
+    "lease": {
+      "role": "orders-remediate",
+      "lease_id_hash": "7904892b50fe",
+      "ttl_seconds": 60,
+      "issued_at": "2026-12-17T09:12:06.906Z",
+      "revoked": true
+    },
+    "recovered": false
+  },
+  "verification": {
+    "query_id": "orders_by_customer",
+    "node_types": [
+      "Limit",
+      "Index Scan on orders using dal_orders_f110802dabff"
+    ],
+    "uses_index": true,
+    "execution_ms": {
+      "min": 0.024,
+      "median": 0.028,
+      "max": 1.127
+    },
+    "planning_ms": 0.016,
+    "shared_buffers_read": 0,
+    "shared_buffers_hit": 23,
+    "runs": 5,
+    "lease": {
+      "role": "orders-readonly",
+      "lease_id_hash": "8040fd1fc0c2",
+      "ttl_seconds": 60,
+      "issued_at": "2026-12-17T09:12:08.845Z",
+      "revoked": true
+    },
+    "improved": true,
+    "speedup": 2120.8
+  },
+  "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+}

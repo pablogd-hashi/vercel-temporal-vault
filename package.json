@@ -14,6 +14,8 @@
     "@dal/contracts": "workspace:*",
     "@dal/security": "workspace:*",
     "@modelcontextprotocol/sdk": "1.32.2",
+    "@temporalio/common": "1.28.0",
+    "@temporalio/worker": "1.28.0",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "jose": "6.3.1",

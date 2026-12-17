@@ -37,3 +37,9 @@ test: ## Run unit and integration tests against the running stack (no paid LLM c
 
 typecheck: ## Type-check all workspace packages
 	pnpm -r typecheck
+
+worker-host: ## Run the Temporal Worker on the host (development)
+	./scripts/worker-host.sh
+
+exp-0: ## Experiment 0: baseline (mock model unless MODEL_PROVIDER is set)
+	cd experiments && ../node_modules/.bin/tsx exp0-baseline.ts
