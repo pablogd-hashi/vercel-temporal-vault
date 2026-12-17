@@ -1,0 +1,21 @@
+{
+  "name": "@dal/security",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./jwt": "./src/jwt.ts",
+    "./approval": "./src/approval.ts",
+    "./vault": "./src/vault.ts",
+    "./oauth": "./src/oauth.ts",
+    "./log": "./src/log.ts",
+    "./errors": "./src/errors.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@dal/contracts": "workspace:*",
+    "jose": "6.3.1",
+    "pino": "10.4.0"
+  }
+}

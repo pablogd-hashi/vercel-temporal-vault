@@ -1,0 +1,8 @@
+**/node_modules
+**/.next
+.env
+.env.local
+infrastructure/terraform
+docs
+.git
+experiments/out

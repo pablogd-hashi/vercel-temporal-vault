@@ -11,7 +11,13 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@dal/contracts": "workspace:*",
+    "@dal/security": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "jose": "6.3.1",
+    "pg": "8.23.1",
     "tsx": "4.23.16",
     "typescript": "~5.9.3",
     "vitest": "5.1.2"

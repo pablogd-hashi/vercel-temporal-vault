@@ -31,3 +31,9 @@ bootstrap: ## Configure Vault with Terraform and rotate the database root creden
 
 spikes: ## Run Phase 1 verification spikes
 	./scripts/phase1-spikes.sh
+
+test: ## Run unit and integration tests against the running stack (no paid LLM calls)
+	pnpm exec vitest run
+
+typecheck: ## Type-check all workspace packages
+	pnpm -r typecheck

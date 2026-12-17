@@ -86,6 +86,46 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres -d ordersdb && psql -U postgres -d ordersdb -tAc \"select count(*) from orders.orders\" | grep -q 2000000"]
     networks: [data]
 
+  mcp-inspect: &mcp
+    build: { context: ../.., dockerfile: infrastructure/compose/node.Dockerfile }
+    image: dal-node:local
+    working_dir: /app/services/mcp-server
+    command: ["/app/node_modules/.bin/tsx", "src/server.ts"]
+    environment: &mcpenv
+      MCP_MODE: inspect
+      PORT: "3001"
+      MCP_RESOURCE_URL: http://mcp-inspect:3001/mcp
+      OAUTH_ISSUER: http://localhost:${KEYCLOAK_HOST_PORT:-28180}/realms/lab
+      OAUTH_JWKS_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/certs
+      OAUTH_TOKEN_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/token
+      WORKLOAD_CLIENT_ID: mcp-inspect
+      WORKLOAD_CLIENT_SECRET: ${KC_MCP_INSPECT_SECRET:?}
+      VAULT_ADDR: http://vault:8200
+      VAULT_ROLE: mcp-inspect
+    # Loopback-only host port for tests and debugging; the Worker uses the internal network.
+    ports: ["127.0.0.1:${MCP_INSPECT_HOST_PORT:-23001}:3001"]
+    depends_on: { keycloak: { condition: service_healthy }, vault: { condition: service_healthy }, ordersdb: { condition: service_healthy } }
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/healthz"]
+    networks: [control, data]
+
+  mcp-remediate:
+    <<: *mcp
+    environment:
+      <<: *mcpenv
+      MCP_MODE: remediate
+      PORT: "3002"
+      MCP_RESOURCE_URL: http://mcp-remediate:3002/mcp
+      WORKLOAD_CLIENT_ID: mcp-remediate
+      WORKLOAD_CLIENT_SECRET: ${KC_MCP_REMEDIATE_SECRET:?}
+      VAULT_ROLE: mcp-remediate
+      APPROVAL_SIGNING_PUBLIC_KEY_B64: ${APPROVAL_SIGNING_PUBLIC_KEY_B64:?}
+    ports: ["127.0.0.1:${MCP_REMEDIATE_HOST_PORT:-23002}:3002"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3002/healthz"]
+
 networks:
   control: {}
   data: {}
