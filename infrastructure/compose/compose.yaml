@@ -126,6 +126,31 @@ services:
       <<: *hc
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3002/healthz"]
 
+  # The Worker is in the "worker" profile so it never competes with a Worker run on the host
+  # (scripts/worker-host.sh). It joins only the control network: it cannot reach PostgreSQL.
+  worker:
+    profiles: [worker]
+    build:
+      context: ../..
+      dockerfile: infrastructure/compose/node.Dockerfile
+      args: { BASE: "node:22-bookworm-slim" }
+    image: dal-worker:local
+    working_dir: /app/services/worker
+    command: ["/app/node_modules/.bin/tsx", "src/worker.ts"]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      OAUTH_TOKEN_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/token
+      WORKER_CLIENT_SECRET: ${KC_WORKER_SECRET:?}
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
+      MODEL_ID: ${MODEL_ID:-}
+      # Local lab only. Fault injection is a file in a bind-mounted folder, never an endpoint.
+      LAB_FAULTS_ENABLED: "true"
+      LAB_FAULT_DIR: /faults
+    volumes: ["../../experiments/out/faults:/faults"]
+    restart: "no"
+    depends_on: { temporal: { condition: service_healthy }, mcp-inspect: { condition: service_healthy }, mcp-remediate: { condition: service_healthy } }
+    networks: [control]
+
 networks:
   control: {}
   data: {}

@@ -3,7 +3,7 @@
 import { Connection, Client, WorkflowHandle } from '@temporalio/client';
 import { historyToJSON } from '@temporalio/common/lib/proto-utils';
 import { execSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { signApprovalGrant } from '@dal/security/approval';
 import type { DbOpsState, DbOpsInput } from '@dal/workflows';
@@ -118,4 +118,72 @@ export type Check = { name: string; pass: boolean; observed: unknown };
 export function check(list: Check[], name: string, pass: boolean, observed: unknown) {
   list.push({ name, pass, observed });
   console.log(`${pass ? 'PASS' : 'FAIL'} ${name}: ${typeof observed === 'string' ? observed : JSON.stringify(observed)}`);
+}
+
+// ---- Worker control and fault files (Phase 4). The Worker runs as the Compose service "worker". ----
+export const FAULT_DIR = `${ROOT}experiments/out/faults`;
+export function fault(name: string, on: boolean) {
+  mkdirSync(FAULT_DIR, { recursive: true });
+  const f = `${FAULT_DIR}/${name}`;
+  if (on) writeFileSync(f, new Date().toISOString()); else rmSync(f, { force: true });
+}
+export function clearFaults() { for (const f of readdirSync(FAULT_DIR, { withFileTypes: true })) if (f.isFile()) rmSync(`${FAULT_DIR}/${f.name}`); }
+export function killWorker() { sh(`${COMPOSE} --profile worker kill -s SIGKILL worker`); return new Date().toISOString(); }
+export function startWorker() { sh(`${COMPOSE} --profile worker start worker`); return new Date().toISOString(); }
+export function workerRunning(): boolean { return sh(`${COMPOSE} --profile worker ps -q worker`).trim().length > 0; }
+/** Wait until the Worker logs "worker started" after a given time. */
+export async function waitWorkerReady(sinceIso: string, timeoutMs = 120_000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    if (/"event":"worker.started"/.test(sh(`${COMPOSE} --profile worker logs --no-color --since ${sinceIso} worker`))) return new Date().toISOString();
+    await sleep(500);
+  }
+  throw new Error('worker did not start');
+}
+
+/** Pending Activities from DescribeWorkflowExecution: type, state and attempt only. */
+export async function pendingActivities(h: WorkflowHandle) {
+  const d = await h.describe();
+  return (d.raw.pendingActivities ?? []).map((a: any) => ({ type: a.activityType?.name, state: String(a.state), attempt: a.attempt, activityId: a.activityId }));
+}
+export async function waitPending(h: WorkflowHandle, type: string, timeoutMs = 120_000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    const p = (await pendingActivities(h)).find((a) => a.type === type && /STARTED|2/.test(a.state));
+    if (p) return p;
+    await sleep(250);
+  }
+  throw new Error(`activity ${type} never started`);
+}
+
+/** MCP server tool events for one Workflow, from the container logs (already redacted by the server). */
+export function mcpToolEvents(sinceIso: string, workflowId: string) {
+  const out: any[] = [];
+  for (const svc of ['mcp-inspect', 'mcp-remediate']) {
+    for (const line of sh(`${COMPOSE} logs --no-color --no-log-prefix --since ${sinceIso} ${svc}`).split('\n')) {
+      if (!line.startsWith('{')) continue;
+      let e: any; try { e = JSON.parse(line); } catch { continue; }
+      if (!String(e.correlationId ?? '').includes(`wf=${workflowId};`) && !(e.event?.startsWith('operation.'))) continue;
+      out.push({ time: new Date(e.time).toISOString(), server: svc, event: e.event, tool: e.tool, correlationId: e.correlationId, attempt: e.attempt, operationId: e.operationId, code: e.code });
+    }
+  }
+  return out.sort((a, b) => a.time.localeCompare(b.time));
+}
+
+/** Activity attempts from history: for each scheduled Activity, its type, attempt count and outcome. */
+export function activitySummary(hist: any) {
+  const byId = new Map<string, any>();
+  for (const e of hist.events) {
+    const id = String(e.eventId);
+    if (e.activityTaskScheduledEventAttributes) byId.set(id, { type: e.activityTaskScheduledEventAttributes.activityType.name, scheduledAt: e.eventTime });
+    const ref = e.activityTaskStartedEventAttributes ?? e.activityTaskCompletedEventAttributes ?? e.activityTaskFailedEventAttributes ?? e.activityTaskTimedOutEventAttributes;
+    if (!ref) continue;
+    const a = byId.get(String(ref.scheduledEventId)); if (!a) continue;
+    if (e.activityTaskStartedEventAttributes) { a.attempt = e.activityTaskStartedEventAttributes.attempt; a.lastFailure = e.activityTaskStartedEventAttributes.lastFailure?.message; }
+    if (e.activityTaskCompletedEventAttributes) a.outcome = 'completed';
+    if (e.activityTaskFailedEventAttributes) a.outcome = 'failed';
+    if (e.activityTaskTimedOutEventAttributes) { a.outcome = 'timed_out'; a.timeoutType = e.activityTaskTimedOutEventAttributes.failure?.timeoutFailureInfo?.timeoutType; }
+    a.closedAt = e.eventTime;
+  }
+  return [...byId.values()];
 }

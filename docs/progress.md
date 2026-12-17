@@ -15,7 +15,7 @@ Resume point for any new session. Update at the end of every work block. Newest 
   - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
-- **Phase 4: failure experiments.** Next: Experiment 1 (kill the Worker).
+- **Phase 4: failure experiments.** In progress. Experiment 1 (kill the Worker) passed 18/18 checks; the Worker now runs in Compose (`make worker-up`). Next: Experiment 2.
 
 ## Open decisions for Pablo
 1. LLM provider and API key for real-model runs (default: mock model only).
@@ -30,3 +30,4 @@ See `research.md` section 9.
 - 2026-12-17: Phase 1 infrastructure up; spikes recorded.
 - 2026-12-17: Phase 0 research and design docs written. Repo initialised (no remote).
 - 2026-12-17: Phase 3 committed. Experiment 0 passed with the mock model. Replay test needed the original Workflow ID (finding recorded).
+- 2026-12-17: Experiment 1 passed. Found and fixed a single-heartbeat bug in applyRemediation (would allow concurrent attempts for builds over 30 s). Queries need a Worker; Signals do not.

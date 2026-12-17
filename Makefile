@@ -43,3 +43,13 @@ worker-host: ## Run the Temporal Worker on the host (development)
 
 exp-0: ## Experiment 0: baseline (mock model unless MODEL_PROVIDER is set)
 	cd experiments && ../node_modules/.bin/tsx exp0-baseline.ts
+
+worker-up: ## Build and start the Worker container (stop any host Worker first)
+	mkdir -p experiments/out/faults
+	$(COMPOSE) --profile worker up -d --build --wait worker
+
+worker-down: ## Stop the Worker container
+	$(COMPOSE) --profile worker stop worker
+
+exp-1: ## Experiment 1: kill the Worker (needs make worker-up)
+	cd experiments && ../node_modules/.bin/tsx exp1-kill-worker.ts

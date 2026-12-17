@@ -17,10 +17,13 @@ describe('workflow replay', () => {
   it('has at least one recorded history to replay', () => { expect(histories.length).toBeGreaterThan(0); });
   for (const file of histories) {
     it(`replays ${file} deterministically`, async () => {
-      const history = historyFromJSON(JSON.parse(readFileSync(file, 'utf8')));
-      // The Workflow checks approval grants against workflowInfo(), so replay must use the original Workflow ID.
-      const summary = JSON.parse(readFileSync(file.replace(/history[^/]*\.json$/, 'summary.json'), 'utf8'));
-      await expect(Worker.runReplayHistory({ workflowsPath, bundlerOptions, plugins: plugins() } as any, history, summary.workflowId)).resolves.toBeUndefined();
+      const json = JSON.parse(readFileSync(file, 'utf8'));
+      const history = historyFromJSON(json);
+      // The Workflow checks approval grants against workflowInfo(), so replay must use the original
+      // Workflow ID, which the server records in the start event.
+      const workflowId = json.events[0].workflowExecutionStartedEventAttributes.workflowId;
+      expect(workflowId).toBeTruthy();
+      await expect(Worker.runReplayHistory({ workflowsPath, bundlerOptions, plugins: plugins() } as any, history, workflowId)).resolves.toBeUndefined();
     }, 120_000);
   }
 });

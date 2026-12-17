@@ -49,8 +49,14 @@ export const activities: DbOpsActivities = {
 
   async applyRemediation(b: Binding): Promise<ApplyOutcome> {
     const { attempt } = Context.current().info;
+    // Heartbeat for the whole call: a single heartbeat would let the 30 s heartbeat timeout fire during
+    // a long index build and start a second, concurrent attempt.
     heartbeat({ phase: 'calling' });
-    const r = await tool('remediate', 'apply_remediation', { workflow_id: b.workflowId, run_id: b.runId, operation: b.operation, approval_grant: b.grant, attempt });
+    const beat = setInterval(() => heartbeat({ phase: 'calling' }), 5_000);
+    let r;
+    try {
+      r = await tool('remediate', 'apply_remediation', { workflow_id: b.workflowId, run_id: b.runId, operation: b.operation, approval_grant: b.grant, attempt });
+    } finally { clearInterval(beat); }
     log.info({ event: r.status === 'committed' ? 'operation.committed' : 'operation.duplicate_prevented', operationId: r.operation_id, attempt, workflowId: b.workflowId }, 'apply result');
     maybeCrashAfterCommit(attempt);
     return { operationId: r.operation_id, status: r.status, attempt, result: r.result, lease: r.lease, recovered: r.status === 'already_committed' };
