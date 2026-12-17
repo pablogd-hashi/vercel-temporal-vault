@@ -1,0 +1,129 @@
+kind: journey
+order: 4
+title: The life of one approved operation
+question: What does the remediation look like at each stage, from model suggestion to committed index, and where can it be stopped?
+source:
+  repo: ../..
+  doc: docs/architecture.md "Request lifecycle", ADR 0004 and ADR 0007
+takeaway: >-
+  The operation is fixed by a digest before anyone approves it. Every later check compares against that digest,
+  so a changed operation needs a new approval.
+note: Example from threat model T8. Angle brackets are placeholders. Nothing has run yet.
+
+stages:
+  - {id: propose, label: Proposal}
+  - {id: approve, label: Approval}
+  - {id: execute, label: Execution}
+
+stops:
+  - id: propose
+    label: Proposed
+    stage: propose
+    call: true
+    ref: "docs/architecture.md:30"
+    panels:
+      - title: architecture.md · step 3
+        ref: "docs/architecture.md:30"
+        lines: |
+          model suggests   create_index orders(customer_id)
+          server checks    table and columns on the allow-list
+
+          returns          canonical operation
+          !                digest      = sha256(operation)
+          workflow sets    operationId = sha256(workflowId + digest)
+    say: The model suggests. The server fixes the exact operation and its digest.
+
+  - id: wait
+    label: Waiting
+    stage: approve
+    ref: "docs/architecture.md:31"
+    panels:
+      - title: ADR 0004 · Signals
+        ref: "docs/adr/0004-signals-and-signed-approval-grants.md:10"
+        lines: |
+          stage       WAITING_FOR_APPROVAL
+          blocks on   condition(), with a timeout
+
+          Worker      may be stopped
+          !Signals    still accepted by Temporal
+          Updates     would fail while the Worker is down
+    say: Nothing has to run while it waits. That is why approval is a Signal.
+
+  - id: grant
+    label: Signed
+    stage: approve
+    ref: "docs/adr/0004-signals-and-signed-approval-grants.md:9"
+    panels:
+      - title: ADR 0004 · approval grant
+        ref: "docs/adr/0004-signals-and-signed-approval-grants.md:9"
+        lines: |
+          alg  EdDSA          signed by Web, not the Worker
+          iss  web
+          aud  mcp-remediate
+          sub  <approver>
+          wf   <workflowId>   run  <runId>
+          !op   <operationId>
+          !dig  <digest>
+          jti  <unique>       exp  iat + 15 min
+    say: The grant names one operation in one run. It is a decision, not a credential.
+
+  - id: match
+    label: Matched
+    stage: approve
+    drop: X
+    ref: "docs/adr/0004-signals-and-signed-approval-grants.md:11"
+    panels:
+      - title: ADR 0004 · Workflow check
+        ref: "docs/adr/0004-signals-and-signed-approval-grants.md:11"
+        lines: |
+          grant.op  == proposal.operationId ?
+          grant.dig == proposal.digest      ?
+
+          decoded only    the Workflow holds no key
+          !mismatch       Signal recorded as rejected
+    say: A grant for another operation is refused here, before any Activity runs.
+
+  - id: revalidate
+    label: Revalidated
+    stage: execute
+    drop: R
+    ref: "docs/architecture.md:33"
+    panels:
+      - title: architecture.md · step 6
+        ref: "docs/architecture.md:33"
+        lines: |
+          verify grant    signature with Web public key
+          check token     scope mcp:remediate, aud
+          fresh login     Vault JWT, role mcp-remediate
+          capability      database/creds/orders-remediate
+
+          !denied         AccessDenied, non-retryable
+    say: Approval is not access. Access is checked again, now, with a fresh Vault login.
+
+  - id: apply
+    label: Committed
+    stage: execute
+    ref: "docs/adr/0007-transactional-idempotency-ledger.md:10"
+    panels:
+      - title: ADR 0007 · one transaction
+        ref: "docs/adr/0007-transactional-idempotency-ledger.md:10"
+        lines: |
+          BEGIN;
+          !INSERT INTO ops.operation_ledger (operation_id, digest, approval_jti, ...)
+          CREATE INDEX <deterministic name> ON orders.orders (customer_id);
+          COMMIT;
+    say: The ledger row and the index commit together, or not at all.
+
+  - id: retry
+    at: apply
+    panels:
+      - title: ADR 0007 · retry after commit
+        ref: "docs/adr/0007-transactional-idempotency-ledger.md:10"
+        lines: |
+          attempt 2       same operationId
+          INSERT          unique violation on operation_id
+          !returns        stored result, duplicate_prevented=true
+
+          guarantee       at most one committed mutation
+          not claimed     exactly-once
+    say: The Activity can run twice. The index is built once.

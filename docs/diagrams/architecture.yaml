@@ -1,0 +1,54 @@
+# Figure for docs/architecture.md, section 2 "Request lifecycle" (steps 1-9).
+# Vendor marks: Vercel, Vault and PostgreSQL use their Flight icons (color where available).
+# Flight icons have no Temporal or Keycloak mark, so those use neutral icons (history, identity-service).
+figure:
+  stem: architecture
+  title: "Figure 1: Durable agent lab architecture"
+  alt: >-
+    A user submits a request to the Next.js web app on Vercel, which starts a Temporal workflow.
+    The Temporal Service hands tasks to the worker, which calls the LLM provider and the MCP inspect
+    server's tools. The worker obtains MCP access tokens from Keycloak with client credentials.
+    While the workflow waits for approval, the web app signs an approval grant and sends it as a
+    signal. The worker then calls the MCP remediate server. Both MCP servers log in to Vault with
+    their own Keycloak-issued identity, and Vault validates them against Keycloak's JWKS. Vault
+    issues dynamic credentials in PostgreSQL, which the MCP servers use to inspect, apply and
+    verify the remediation inside the private network.
+  width: 1600
+  height: 520
+
+elements:
+  - header: {x: 40, w: 160, label: User}
+  - header: {x: 240, w: 160, label: Vercel}
+  - header: {x: 440, w: 320, label: Temporal}
+  - header: {x: 800, w: 200, label: MCP}
+  - header: {x: 1040, w: 260, label: Identity and secrets}
+  - header: {x: 1340, w: 220, label: Protected resource}
+
+  - boundary: {name: private-network, x: 612, y: 84, w: 948, h: 400, label: Private network}
+
+  - conn: {name: submit, pts: [[144, 144], [296, 144]], label: submit, at: [220, 130], label_anchor: middle, from: user, to: web}
+  - conn: {name: start-signal, pts: [[344, 144], [496, 144]], label: start / signal, at: [420, 130], label_anchor: middle, from: web, to: temporal}
+  - conn: {name: tasks, pts: [[544, 144], [656, 144]], label: tasks, at: [574, 130], label_anchor: middle, from: temporal, to: worker}
+  - conn: {name: model-call, pts: [[680, 198], [680, 324], [544, 324]], label: model call, at: [680, 262], from: worker, to: llm}
+  - conn: {name: client-credentials, pts: [[680, 120], [680, 104], [1130, 104], [1130, 120]], label: client credentials, at: [1000, 92], label_anchor: middle, dotted: true, from: worker, to: keycloak}
+  - conn: {name: tools-call, pts: [[704, 144], [876, 144]], label: tools/call, at: [800, 130], label_anchor: middle, from: worker, to: mcp-inspect}
+  - conn: {name: apply, pts: [[704, 160], [780, 160], [780, 324], [876, 324]], label: apply, at: [828, 310], label_anchor: middle, from: worker, to: mcp-remediate}
+  - conn: {name: inspect-login, pts: [[924, 144], [1040, 144], [1040, 324]], arrow: false, from: mcp-inspect}
+  - conn: {name: jwt-login, pts: [[924, 324], [1106, 324]], label: JWT login, at: [982, 310], label_anchor: middle, from: mcp-remediate, to: vault}
+  - conn: {name: jwks, pts: [[1130, 300], [1130, 198]], label: JWKS, at: [1130, 250], dotted: true, from: vault, to: keycloak}
+  - conn: {name: dynamic-credentials, pts: [[1154, 324], [1416, 324]], label: dynamic credentials, at: [1285, 310], label_anchor: middle, from: vault, to: ordersdb}
+  - conn: {name: sql, pts: [[900, 397], [900, 450], [1440, 450], [1440, 378]], label: least-privilege SQL, at: [1170, 436], label_anchor: middle, from: mcp-remediate, to: ordersdb}
+
+  - badge: {x: 1040, y: 230, k: 8}
+  - badge: {x: 420, y: 170, k: 9}
+
+  - tile: {name: user, cx: 120, y: 120, icon: user, caption: User, badge: 1}
+  - tile: {name: web, cx: 320, y: 120, icon: vercel, caption: Web, badge: 5}
+  - tile: {name: temporal, cx: 520, y: 120, icon: history, caption: [Temporal, Service], badge: 4}
+  - tile: {name: worker, cx: 680, y: 120, icon: robot, caption: Worker, badge: 2}
+  - tile: {name: llm, cx: 520, y: 300, icon: sparkle, caption: [LLM, provider]}
+  - tile: {name: mcp-inspect, cx: 900, y: 120, icon: plug, caption: [MCP, inspect], badge: 3}
+  - tile: {name: mcp-remediate, cx: 900, y: 300, icon: plug, caption: [MCP, remediate], badge: 6}
+  - tile: {name: keycloak, cx: 1130, y: 120, icon: identity-service, caption: Keycloak}
+  - tile: {name: vault, cx: 1130, y: 300, icon: vault-color, caption: Vault}
+  - tile: {name: ordersdb, cx: 1440, y: 300, icon: postgres-color, caption: ordersdb, badge: 7}

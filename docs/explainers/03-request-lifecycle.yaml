@@ -1,0 +1,97 @@
+kind: flow
+order: 3
+title: One request, from submission to verified index
+question: What happens, step by step, between a user asking about slow queries and the index being verified, and where can it stop?
+source:
+  repo: ../..
+  doc: docs/architecture.md "Request lifecycle", steps 1-9
+takeaway: >-
+  The model only investigates and proposes. Approval arrives as a Signal, and the remediate server
+  checks everything again with fresh credentials before it touches the database.
+
+groups:
+  - {id: tools, label: internal network}
+lanes:
+  - {id: web, label: Web, tech: Next.js, icon: vercel, ref: "docs/architecture.md:13"}
+  - {id: temporal, label: Temporal, tech: history + timers, icon: history, ref: "docs/architecture.md:14"}
+  - {id: worker, label: Worker, tech: dbOpsAgentWorkflow, icon: robot, ref: "docs/architecture.md:97", focus: true}
+  - {id: llm, label: LLM, icon: cloud, ref: "docs/architecture.md:104"}
+  - {id: mcpi, label: mcp-inspect, icon: plug, group: tools, ref: "docs/architecture.md:16"}
+  - {id: mcpr, label: mcp-remediate, icon: plug, group: tools, ref: "docs/architecture.md:17"}
+  - {id: vault, label: Vault, icon: vault, group: tools, ref: "docs/architecture.md:19"}
+  - {id: pg, label: ordersdb, icon: database, group: tools, ref: "docs/architecture.md:20"}
+
+steps:
+  - phase: Investigate
+    from: web
+    to: temporal
+    label: start dbOpsAgentWorkflow
+    note: The user's sub goes in as requestedBy. No token is passed.
+    ref: "docs/architecture.md:28"
+  - from: worker
+    to: llm
+    label: invokeModel
+    note: Each model call is an Activity, so replay reuses its recorded result.
+    ref: "docs/architecture.md:29"
+  - from: worker
+    to: mcpi
+    label: diagnose_query
+    note: Only catalogue queries. There is no generic SQL tool.
+    ref: "docs/architecture.md:87"
+  - from: mcpi
+    to: vault
+    label: creds/orders-readonly
+    note: A fresh lease for one connection, revoked when it closes.
+    ref: "docs/architecture.md:76"
+  - from: mcpi
+    to: pg
+    label: EXPLAIN ANALYZE
+    ref: "docs/architecture.md:87"
+  - from: worker
+    to: mcpi
+    label: propose_remediation
+    note: Called by Workflow code, not the model. Returns the canonical operation and its digest.
+    ref: "docs/architecture.md:30"
+  - phase: Approve
+    from: temporal
+    label: WAITING_FOR_APPROVAL
+    note: Blocks on condition(). No Worker has to run while it waits.
+    ref: "docs/architecture.md:31"
+  - from: web
+    to: temporal
+    label: approve(grant)
+    note: Web signs a grant bound to this run, operation and digest.
+    ref: "docs/architecture.md:32"
+  - phase: Apply
+    from: worker
+    to: mcpr
+    label: revalidateAccess
+    note: Checks the grant, token scope and a fresh Vault login before anything changes.
+    ref: "docs/architecture.md:33"
+  - from: mcpr
+    to: worker
+    kind: return
+    outcome: deny
+    label: AccessDenied
+    note: Non-retryable. The Workflow ends in ACCESS_DENIED.
+    ref: "docs/architecture.md:107"
+    n: 9
+  - from: mcpr
+    to: vault
+    label: creds/orders-remediate
+    note: Issued only after every check has passed again.
+    ref: "docs/architecture.md:34"
+  - from: mcpr
+    to: pg
+    label: ledger row + CREATE INDEX
+    note: One transaction, keyed by operationId. Lease revoked afterwards.
+    ref: "docs/architecture.md:34"
+  - from: worker
+    to: mcpi
+    label: verify_remediation
+    note: Same catalogue query, fresh read-only credentials, compared with the baseline.
+    ref: "docs/architecture.md:35"
+  - from: worker
+    to: temporal
+    label: COMPLETED + report
+    ref: "docs/architecture.md:36"

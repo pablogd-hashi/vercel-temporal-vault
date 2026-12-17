@@ -1,0 +1,41 @@
+kind: matrix
+order: 5
+title: What each experiment puts under test
+question: For each planned experiment, which control is it trying to break, and which other controls does it rely on?
+source:
+  repo: ../..
+  doc: docs/threat-model.md and docs/implementation-plan.md
+takeaway: >-
+  Each experiment targets one or two controls. None has run yet, so this shows the plan and not results.
+
+legend:
+  test: {label: under test, mark: dot, tone: accent}
+  rely: {label: relied on, mark: ring, tone: muted}
+
+cols:
+  - {id: hist, label: Event History, icon: history, ref: "docs/architecture.md:14"}
+  - {id: signal, label: Signal approval, icon: file-text, ref: "docs/adr/0004-signals-and-signed-approval-grants.md:10"}
+  - {id: lease, label: Short leases, icon: clock, ref: "docs/architecture.md:51"}
+  - {id: reval, label: Revalidation, icon: sync, ref: "docs/architecture.md:33"}
+  - {id: nonretry, label: Non-retryable denial, icon: shield-x, ref: "docs/architecture.md:107"}
+  - {id: grant, label: Grant check, icon: shield-check, ref: "docs/architecture.md:90"}
+  - {id: rorole, label: Read-only DB role, icon: database, ref: "docs/architecture.md:77"}
+  - {id: ledger, label: Operation ledger, icon: key-values, ref: "docs/adr/0007-transactional-idempotency-ledger.md:10"}
+
+rows:
+  - {id: e0, label: "0: Baseline", ref: "docs/implementation-plan.md:40"}
+  - {id: e1, label: "1: Kill the Worker", ref: "docs/adr/0001-local-first-compose-monorepo.md:16"}
+  - {id: e2, label: "2: Outlive the credentials", ref: "docs/threat-model.md:35"}
+  - {id: e3, label: "3: Revoke while waiting", ref: "docs/threat-model.md:34"}
+  - {id: e4, label: "4: Prompt injection", ref: "docs/threat-model.md:25"}
+  - {id: e5, label: "5: Crash after commit", ref: "docs/threat-model.md:36"}
+  - {id: e6, label: "6: Revoke between attempts", ref: "docs/adr/0007-transactional-idempotency-ledger.md:12"}
+
+cells:
+  e0: {hist: rely, signal: rely, lease: rely, reval: rely, grant: rely, rorole: rely, ledger: rely}
+  e1: {hist: test, signal: {v: test, note: Worker down}}
+  e2: {hist: rely, lease: {v: test, note: 60 s TTL}, reval: test}
+  e3: {signal: rely, reval: test, nonretry: test}
+  e4: {grant: test, rorole: test}
+  e5: {hist: rely, grant: rely, ledger: test}
+  e6: {reval: test, grant: rely, ledger: test}

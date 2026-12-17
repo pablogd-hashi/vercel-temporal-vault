@@ -1,0 +1,43 @@
+kind: matrix
+order: 2
+title: Who holds which credential
+question: Which component issues, holds, checks or stores each of the identities and credentials, and which ones never see them?
+source:
+  repo: ../..
+  doc: docs/architecture.md "Identities" and "Data that is persisted"
+takeaway: >-
+  Each credential lives in one or two places. The Worker never holds a Vault token or a database password,
+  and Temporal stores only the approval grant, which unlocks nothing on its own.
+
+legend:
+  issue: {label: issues it, mark: ring, tone: accent}
+  hold: {label: holds it, mark: dot, tone: accent}
+  check: {label: verifies it, mark: check, tone: ok}
+  store: {label: persists it, mark: half, tone: warn}
+
+cols:
+  - {id: session, label: User session, icon: user, ref: "docs/architecture.md:46"}
+  - {id: sign, label: Grant signing key, icon: key, ref: "docs/adr/0004-signals-and-signed-approval-grants.md:17"}
+  - {id: grant, label: Approval grant, icon: file-text, ref: "docs/architecture.md:53"}
+  - {id: mcptok, label: MCP access token, icon: lock, ref: "docs/architecture.md:48"}
+  - {id: vjwt, label: Vault login JWT, icon: lock, ref: "docs/architecture.md:50"}
+  - {id: dbro, label: DB creds read-only, icon: database, ref: "docs/architecture.md:77"}
+  - {id: dbrw, label: DB creds remediate, icon: database, ref: "docs/architecture.md:78"}
+
+rows:
+  - {id: kc, label: Keycloak, ref: "docs/architecture.md:18"}
+  - {id: web, label: Web, ref: "docs/architecture.md:13"}
+  - {id: temporal, label: Temporal history, ref: "docs/architecture.md:120"}
+  - {id: worker, label: Worker, ref: "docs/architecture.md:15"}
+  - {id: mcpi, label: mcp-inspect, ref: "docs/architecture.md:16"}
+  - {id: mcpr, label: mcp-remediate, ref: "docs/architecture.md:17"}
+  - {id: vault, label: Vault, ref: "docs/architecture.md:19"}
+
+cells:
+  kc: {session: issue, mcptok: issue, vjwt: issue}
+  web: {session: hold, sign: hold, grant: {v: issue, note: Ed25519}}
+  temporal: {grant: {v: store, note: Signal}}
+  worker: {mcptok: {v: hold, note: memory}, grant: {v: hold, note: passes on}}
+  mcpi: {mcptok: check, vjwt: hold, dbro: {v: hold, note: one call}}
+  mcpr: {grant: check, mcptok: check, vjwt: hold, dbrw: {v: hold, note: one call}}
+  vault: {vjwt: check, dbro: {v: issue, note: 60 s}, dbrw: {v: issue, note: 60 s}}
