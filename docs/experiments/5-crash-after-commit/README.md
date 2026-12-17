@@ -105,3 +105,15 @@ I discarded the run 2 evidence and reran with the patched code.
 
 - **One crash point:** after the server commits and replies. A crash while the server is still building the index is a different case. The server would finish and commit, and the retry would find either the committed row or, if it overlapped, a lock wait. That case is not tested.
 - **Recovery took about 30 s:** this is the heartbeat timeout. A longer timeout would mean slower recovery, and a shorter one would risk false timeouts during long builds (see Experiment 1).
+
+## Rerun with the payload codec on (Phase 6)
+
+Date: 2026-12-17. Evidence: [`evidence-codec/`](evidence-codec/) (all 12 checks passed) and [`evidence-codec-run-1/`](evidence-codec-run-1/) (10 of 12).
+
+In the first rerun, case B did not behave as designed: the retried apply was accepted as a duplicate (`operation.duplicate_prevented`) instead of being refused for an expired grant. The cause was clock skew, not the codec:
+
+- The script recorded `approvedAt` as 11:56:16 on the Mac, after its Signal call returned. The Temporal server recorded the Signal at 11:55:26, and the remediate server logged the commit at 11:55:27. The Mac's clock was about 50 s ahead of the Docker VM's at that moment.
+- The grant was signed with the Mac's clock (TTL 20 s) and checked with the VM's clock. Seen from the VM, it was valid until about 11:56:36. The retry arrived at 11:56:30, so it was still valid.
+- A few minutes later both clocks agreed to the second, and the rerun passed.
+
+**Finding:** grant expiry depends on the signer's and the verifier's clocks agreeing. Fifty seconds of skew extended a 20 s grant to about 70 s. With the default 15-minute TTL that is a small change in proportion, but it is not bounded by anything in the design. A real deployment needs synchronised clocks, and could bound the grant's life on the verifier side too, for example by refusing a grant whose `iat` is in the future.

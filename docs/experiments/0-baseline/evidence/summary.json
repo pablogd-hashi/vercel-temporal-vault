@@ -1,10 +1,11 @@
 {
   "experiment": 0,
-  "started": "2026-12-17T09:12:03.678Z",
-  "finished": "2026-12-17T09:12:10.077Z",
-  "workflowId": "dbops-cd697be9-4e3d-495d-baea-0664be9445a0",
-  "runId": "01a28345-df6e-7811-9edb-b613615c43a7",
-  "temporalUi": "http://localhost:28233/namespaces/default/workflows/dbops-cd697be9-4e3d-495d-baea-0664be9445a0",
+  "model": "scripted mock",
+  "started": "2026-12-17T11:33:32.194Z",
+  "finished": "2026-12-17T11:33:35.368Z",
+  "workflowId": "dbops-4a2983c7-c699-44c6-b900-5cfaaf2467e3",
+  "runId": "01a283c7-64f2-7548-8131-4b9c5e04993e",
+  "temporalUi": "http://localhost:28233/namespaces/default/workflows/dbops-4a2983c7-c699-44c6-b900-5cfaaf2467e3",
   "checks": [
     {
       "name": "reaches WAITING_FOR_APPROVAL",
@@ -39,20 +40,20 @@
       "name": "remediation committed once",
       "pass": true,
       "observed": {
-        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+        "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6",
         "status": "committed",
         "attempt": 1,
         "result": {
-          "build_ms": 1661,
+          "build_ms": 818,
           "duplicate": false,
-          "statement": "CREATE INDEX dal_orders_f110802dabff ON orders.orders (customer_id, created_at)",
-          "index_name": "dal_orders_f110802dabff"
+          "statement": "CREATE INDEX dal_orders_395f43717095 ON orders.orders (customer_id, created_at)",
+          "index_name": "dal_orders_395f43717095"
         },
         "lease": {
           "role": "orders-remediate",
-          "lease_id_hash": "7904892b50fe",
+          "lease_id_hash": "e141874bb8ed",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:12:06.906Z",
+          "issued_at": "2026-12-17T11:33:33.752Z",
           "revoked": true
         },
         "recovered": false
@@ -62,9 +63,9 @@
       "name": "verification uses an index and is faster",
       "pass": true,
       "observed": {
-        "baselineMedianMs": 59.381,
-        "afterMedianMs": 0.028,
-        "speedup": 2120.8
+        "baselineMedianMs": 47.912,
+        "afterMedianMs": 0.024,
+        "speedup": 1996.3
       }
     },
     {
@@ -78,12 +79,46 @@
       "observed": 1
     },
     {
+      "name": "Phase 6: every payload in stored history is Vault Transit ciphertext",
+      "pass": true,
+      "observed": {
+        "payloads": 36,
+        "encrypted": 36,
+        "vaultCiphertext": 36,
+        "plaintextEncodings": [],
+        "searchAttributesInPlaintext": [
+          "[\"INSPECTING\"]",
+          "[\"DIAGNOSING\"]",
+          "[\"PROPOSING_REMEDIATION\"]",
+          "[\"WAITING_FOR_APPROVAL\"]",
+          "[\"REVALIDATING_ACCESS\"]",
+          "[\"APPLYING_REMEDIATION\"]",
+          "[\"VERIFYING\"]",
+          "[\"COMPLETED\"]"
+        ]
+      }
+    },
+    {
+      "name": "Phase 6: stored history reveals no tool names, plans or user names",
+      "pass": true,
+      "observed": {
+        "markers": [
+          "inspect_database",
+          "orders_by_customer",
+          "Seq Scan",
+          "customer_id",
+          "alice"
+        ],
+        "foundIn": []
+      }
+    },
+    {
       "name": "no credential, token or DB username in Event History (approval grant excluded by design)",
       "pass": true,
       "observed": {
         "findings": [],
         "decodedPayloads": 44,
-        "bytes": 201048
+        "bytes": 199524
       }
     },
     {

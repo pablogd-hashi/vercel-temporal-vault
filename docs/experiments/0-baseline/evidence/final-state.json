@@ -1,13 +1,13 @@
 {
   "stage": "COMPLETED",
-  "workflowId": "dbops-cd697be9-4e3d-495d-baea-0664be9445a0",
-  "runId": "01a28345-df6e-7811-9edb-b613615c43a7",
+  "workflowId": "dbops-4a2983c7-c699-44c6-b900-5cfaaf2467e3",
+  "runId": "01a283c7-64f2-7548-8131-4b9c5e04993e",
   "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
   "requestedBy": "alice",
   "modelId": "agent",
   "timeline": [
     {
-      "at": "2026-12-17T09:12:04.251Z",
+      "at": "2026-12-17T11:33:32.538Z",
       "kind": "workflow.started",
       "stage": "SUBMITTED",
       "detail": {
@@ -15,7 +15,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:04.251Z",
+      "at": "2026-12-17T11:33:32.538Z",
       "kind": "stage",
       "stage": "INSPECTING",
       "detail": {
@@ -23,25 +23,25 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:05.008Z",
+      "at": "2026-12-17T11:33:32.746Z",
       "kind": "tool.called",
       "stage": "INSPECTING",
       "detail": {
         "tool": "inspect_database",
-        "toolCallId": "mock-1"
+        "toolCallId": "mock-4"
       }
     },
     {
-      "at": "2026-12-17T09:12:05.410Z",
+      "at": "2026-12-17T11:33:33.017Z",
       "kind": "tool.called",
       "stage": "INSPECTING",
       "detail": {
         "tool": "diagnose_query",
-        "toolCallId": "mock-2"
+        "toolCallId": "mock-5"
       }
     },
     {
-      "at": "2026-12-17T09:12:05.410Z",
+      "at": "2026-12-17T11:33:33.017Z",
       "kind": "stage",
       "stage": "DIAGNOSING",
       "detail": {
@@ -49,16 +49,16 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:05.549Z",
+      "at": "2026-12-17T11:33:33.133Z",
       "kind": "tool.called",
       "stage": "DIAGNOSING",
       "detail": {
         "tool": "propose_remediation",
-        "toolCallId": "mock-3"
+        "toolCallId": "mock-6"
       }
     },
     {
-      "at": "2026-12-17T09:12:05.587Z",
+      "at": "2026-12-17T11:33:33.168Z",
       "kind": "agent.investigation_finished",
       "stage": "DIAGNOSING",
       "detail": {
@@ -66,7 +66,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:05.623Z",
+      "at": "2026-12-17T11:33:33.203Z",
       "kind": "agent.diagnosis",
       "stage": "DIAGNOSING",
       "detail": {
@@ -82,7 +82,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:05.623Z",
+      "at": "2026-12-17T11:33:33.203Z",
       "kind": "stage",
       "stage": "PROPOSING_REMEDIATION",
       "detail": {
@@ -90,16 +90,16 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:06.189Z",
+      "at": "2026-12-17T11:33:33.598Z",
       "kind": "proposal.validated",
       "stage": "PROPOSING_REMEDIATION",
       "detail": {
-        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+        "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6",
         "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
       }
     },
     {
-      "at": "2026-12-17T09:12:06.189Z",
+      "at": "2026-12-17T11:33:33.598Z",
       "kind": "stage",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
@@ -107,24 +107,24 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:06.189Z",
+      "at": "2026-12-17T11:33:33.598Z",
       "kind": "approval.requested",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
-        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d"
+        "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6"
       }
     },
     {
-      "at": "2026-12-17T09:12:06.659Z",
+      "at": "2026-12-17T11:33:33.655Z",
       "kind": "approval.granted",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
         "by": "bob",
-        "jti": "2c58dff5-0ea0-4a22-b563-36559fa84466"
+        "jti": "382376be-041f-4703-a156-666b531050be"
       }
     },
     {
-      "at": "2026-12-17T09:12:06.659Z",
+      "at": "2026-12-17T11:33:33.655Z",
       "kind": "stage",
       "stage": "REVALIDATING_ACCESS",
       "detail": {
@@ -132,7 +132,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:06.839Z",
+      "at": "2026-12-17T11:33:33.711Z",
       "kind": "stage",
       "stage": "APPLYING_REMEDIATION",
       "detail": {
@@ -140,16 +140,16 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:08.742Z",
+      "at": "2026-12-17T11:33:34.611Z",
       "kind": "operation.committed",
       "stage": "APPLYING_REMEDIATION",
       "detail": {
-        "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+        "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6",
         "attempt": 1
       }
     },
     {
-      "at": "2026-12-17T09:12:08.742Z",
+      "at": "2026-12-17T11:33:34.611Z",
       "kind": "stage",
       "stage": "VERIFYING",
       "detail": {
@@ -157,7 +157,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:08.929Z",
+      "at": "2026-12-17T11:33:34.704Z",
       "kind": "stage",
       "stage": "COMPLETED",
       "detail": {
@@ -165,7 +165,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:12:08.929Z",
+      "at": "2026-12-17T11:33:34.704Z",
       "kind": "workflow.completed",
       "stage": "COMPLETED",
       "detail": {
@@ -203,19 +203,19 @@
     ],
     "uses_index": false,
     "execution_ms": {
-      "min": 47.969,
-      "median": 59.381,
-      "max": 88.512
+      "min": 43.181,
+      "median": 47.912,
+      "max": 68.132
     },
-    "planning_ms": 0.054,
-    "shared_buffers_read": 606,
-    "shared_buffers_hit": 16137,
+    "planning_ms": 0.047,
+    "shared_buffers_read": 595,
+    "shared_buffers_hit": 16148,
     "runs": 5,
     "lease": {
       "role": "orders-readonly",
-      "lease_id_hash": "75804a492102",
+      "lease_id_hash": "314f0e7d64ac",
       "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:12:05.696Z",
+      "issued_at": "2026-12-17T11:33:33.241Z",
       "revoked": true
     }
   },
@@ -229,38 +229,38 @@
       ]
     },
     "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
-    "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d"
+    "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6"
   },
   "approval": {
     "status": "approved",
     "decidedBy": "bob",
-    "jti": "2c58dff5-0ea0-4a22-b563-36559fa84466",
-    "decidedAt": "2026-12-17T09:12:06.659Z",
-    "expiresAt": "2026-12-17T09:27:06.000Z"
+    "jti": "382376be-041f-4703-a156-666b531050be",
+    "decidedAt": "2026-12-17T11:33:33.655Z",
+    "expiresAt": "2026-12-17T11:48:33.000Z"
   },
   "revalidation": {
     "authorised": true,
     "approvedBy": "bob",
-    "approvalExpiresAt": "2026-12-17T09:27:06.000Z",
+    "approvalExpiresAt": "2026-12-17T11:48:33.000Z",
     "capabilities": [
       "read"
     ]
   },
   "application": {
-    "operationId": "f110802dabff24d2dda90986b9a06514d304d88dd5ec4cf4b03962ed0885f82d",
+    "operationId": "395f43717095b31853a43cc834ec0d119b1577877183a2431d3c63eaeea089a6",
     "status": "committed",
     "attempt": 1,
     "result": {
-      "build_ms": 1661,
+      "build_ms": 818,
       "duplicate": false,
-      "statement": "CREATE INDEX dal_orders_f110802dabff ON orders.orders (customer_id, created_at)",
-      "index_name": "dal_orders_f110802dabff"
+      "statement": "CREATE INDEX dal_orders_395f43717095 ON orders.orders (customer_id, created_at)",
+      "index_name": "dal_orders_395f43717095"
     },
     "lease": {
       "role": "orders-remediate",
-      "lease_id_hash": "7904892b50fe",
+      "lease_id_hash": "e141874bb8ed",
       "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:12:06.906Z",
+      "issued_at": "2026-12-17T11:33:33.752Z",
       "revoked": true
     },
     "recovered": false
@@ -269,13 +269,13 @@
     "query_id": "orders_by_customer",
     "node_types": [
       "Limit",
-      "Index Scan on orders using dal_orders_f110802dabff"
+      "Index Scan on orders using dal_orders_395f43717095"
     ],
     "uses_index": true,
     "execution_ms": {
-      "min": 0.024,
-      "median": 0.028,
-      "max": 1.127
+      "min": 0.023,
+      "median": 0.024,
+      "max": 0.607
     },
     "planning_ms": 0.016,
     "shared_buffers_read": 0,
@@ -283,13 +283,13 @@
     "runs": 5,
     "lease": {
       "role": "orders-readonly",
-      "lease_id_hash": "8040fd1fc0c2",
+      "lease_id_hash": "25c458fe300c",
       "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:12:08.845Z",
+      "issued_at": "2026-12-17T11:33:34.646Z",
       "revoked": true
     },
     "improved": true,
-    "speedup": 2120.8
+    "speedup": 1996.3
   },
   "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
 }

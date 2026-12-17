@@ -115,14 +115,16 @@ There is no generic SQL tool. Identifiers are validated against the live catalog
 
 | Data | Temporal history | Web | Logs | MCP result |
 |---|---|---|---|---|
-| User request text | yes | yes | yes (truncated) | no |
-| Prompts and model output | yes (plaintext until Phase 6) | summary | no (IDs only) | n/a |
-| Tool arguments and results | yes | yes | IDs only | yes |
+| User request text | yes (encrypted since Phase 6) | yes | yes (truncated) | no |
+| Prompts and model output | yes (encrypted since Phase 6) | summary | no (IDs only) | n/a |
+| Tool arguments and results | yes (encrypted since Phase 6) | yes | IDs only | yes |
 | Approval grant (signed JWT) | yes (Signal payload) | transient | `jti` only | no |
 | MCP access token | **no** | **no** | **no** | **no** |
 | Vault token | **no** | **no** | **no** | **no** |
 | DB username or password | **no** | **no** | **no** | **no** |
 | Lease metadata | hashed lease ID, TTL | yes | hashed lease ID | yes |
+
+Since Phase 6, every payload in Temporal history is encrypted with Vault Transit ([ADR 0009](adr/0009-vault-transit-payload-codec.md)), including failure messages. Search attributes (`DbOpsStage`), Activity and Workflow type names, timings and server-generated timeout messages stay in plaintext.
 
 A canary test injects synthetic credential values and scans history, logs and Web responses for them.
 

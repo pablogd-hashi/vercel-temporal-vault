@@ -130,6 +130,9 @@ importers:
       '@dal/contracts':
         specifier: workspace:*
         version: link:../contracts
+      '@temporalio/common':
+        specifier: 1.28.0
+        version: 1.28.0(long@5.3.2)(protobufjs@8.8.1)
       jose:
         specifier: 6.3.1
         version: 6.3.1

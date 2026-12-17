@@ -1,0 +1,164 @@
+{
+  "experiment": 2,
+  "started": "2026-12-17T11:52:14.880Z",
+  "finished": "2026-12-17T11:54:09.789Z",
+  "waitMs": 90000,
+  "preExistingVaultRoles": [
+    "fbcfa6eb6999"
+  ],
+  "workflows": {
+    "A": "dbops-dc467679-dde0-4380-b891-33d3a61b300f",
+    "B": "dbops-a20c6f8c-aacf-429e-a22a-2a01eb32834a"
+  },
+  "checks": [
+    {
+      "name": "A: the inspection phase issued credentials (Vault audit)",
+      "pass": true,
+      "observed": [
+        "orders-readonly",
+        "orders-readonly",
+        "orders-readonly",
+        "orders-readonly",
+        "orders-readonly"
+      ]
+    },
+    {
+      "name": "A: every lease reported to the Workflow had TTL 60 s or less and was revoked",
+      "pass": true,
+      "observed": [
+        {
+          "role": "orders-readonly",
+          "ttl": 60,
+          "revoked": true
+        },
+        {
+          "role": "orders-remediate",
+          "ttl": 60,
+          "revoked": true
+        },
+        {
+          "role": "orders-readonly",
+          "ttl": 60,
+          "revoked": true
+        }
+      ]
+    },
+    {
+      "name": "A: approval arrived more than 60 s after the last inspection credential was issued",
+      "pass": true,
+      "observed": {
+        "lastIssue": "2026-12-17T11:52:16.352244047Z",
+        "approvedAt": "2026-12-17T11:53:47.054Z",
+        "gapSeconds": 91
+      }
+    },
+    {
+      "name": "A: no database role or session created during inspection still existed at approval time",
+      "pass": true,
+      "observed": {
+        "newRoles": 0,
+        "sessions": 0,
+        "preExistingRoles": 1
+      }
+    },
+    {
+      "name": "A: Workflow completes",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "A: after approval, new credentials were issued (none renewed)",
+      "pass": true,
+      "observed": [
+        {
+          "role": "orders-remediate",
+          "leaseIdHash": "7699ac74923d"
+        },
+        {
+          "role": "orders-readonly",
+          "leaseIdHash": "fd5f99154825"
+        }
+      ]
+    },
+    {
+      "name": "A: no lease renewal was requested",
+      "pass": true,
+      "observed": 0
+    },
+    {
+      "name": "A: exactly one ledger row",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "B: Workflow ends ACCESS_DENIED",
+      "pass": true,
+      "observed": {
+        "stage": "ACCESS_DENIED",
+        "error": {
+          "code": "ApprovalInvalid",
+          "message": "revalidate_access: approval expired"
+        }
+      }
+    },
+    {
+      "name": "B: denial is ApprovalInvalid and was not retried",
+      "pass": true,
+      "observed": [
+        {
+          "type": "revalidateAccess",
+          "scheduledAt": "2026-12-17T11:53:51.707008174Z",
+          "attempt": 1,
+          "closedAt": "2026-12-17T11:54:08.362189418Z",
+          "outcome": "failed"
+        }
+      ]
+    },
+    {
+      "name": "B: applyRemediation was never scheduled",
+      "pass": true,
+      "observed": [
+        "inspect-listTools",
+        "invokeModel",
+        "inspect-callTool",
+        "invokeModel",
+        "inspect-callTool",
+        "invokeModel",
+        "inspect-callTool",
+        "invokeModel",
+        "invokeModel",
+        "measureQuery",
+        "proposeRemediation",
+        "revalidateAccess"
+      ]
+    },
+    {
+      "name": "B: no remediation credential was issued",
+      "pass": true,
+      "observed": 0
+    },
+    {
+      "name": "B: no ledger row and no index",
+      "pass": true,
+      "observed": 0
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "every lease issued during the experiment was revoked by the MCP server",
+      "pass": true,
+      "observed": {
+        "issued": 12,
+        "revoked": 12
+      }
+    }
+  ]
+}

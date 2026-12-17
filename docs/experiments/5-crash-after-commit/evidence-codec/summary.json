@@ -1,0 +1,113 @@
+{
+  "experiment": 5,
+  "started": "2026-12-17T11:57:59.220Z",
+  "finished": "2026-12-17T11:59:13.407Z",
+  "checks": [
+    {
+      "name": "A: the change was committed before the crash",
+      "pass": true,
+      "observed": {
+        "ledgerAtCrash": 1,
+        "indexesAtCrash": 1
+      }
+    },
+    {
+      "name": "A: Temporal retried applyRemediation after the crash",
+      "pass": true,
+      "observed": {
+        "attempt": 2,
+        "lastFailure": "activity Heartbeat timeout"
+      }
+    },
+    {
+      "name": "A: the retry was recognised as a duplicate (operation.duplicate_prevented)",
+      "pass": true,
+      "observed": {
+        "serverEvents": [
+          "operation.committed attempt=1",
+          "operation.duplicate_prevented attempt=2"
+        ],
+        "workflowApplication": {
+          "status": "already_committed",
+          "attempt": 2,
+          "recovered": true
+        }
+      }
+    },
+    {
+      "name": "A: still exactly one ledger row (attempt 1) and one index",
+      "pass": true,
+      "observed": {
+        "ledger": [
+          {
+            "operation_id": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+            "attempt": 1,
+            "approved_by": "bob"
+          }
+        ],
+        "indexes": [
+          "dal_orders_283a6ea1f6f0"
+        ]
+      }
+    },
+    {
+      "name": "A: the retry obtained its own remediation credential",
+      "pass": true,
+      "observed": 2
+    },
+    {
+      "name": "A: Workflow completes and verification uses the index",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "B: the change was committed before the crash",
+      "pass": true,
+      "observed": {
+        "ledgerAtCrash": 1
+      }
+    },
+    {
+      "name": "B: the retried apply was refused because the grant had expired, and was not retried further",
+      "pass": true,
+      "observed": {
+        "serverEvents": [
+          "operation.committed",
+          "operation.denied ApprovalInvalid"
+        ],
+        "apply": {
+          "attempt": 2,
+          "outcome": "failed"
+        }
+      }
+    },
+    {
+      "name": "B: the Workflow read the ledger and reconciled (operation.reconciled)",
+      "pass": true,
+      "observed": {
+        "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+        "committedByAttempt": 1,
+        "applyFailure": "ApprovalInvalid"
+      }
+    },
+    {
+      "name": "B: the Workflow's final state agrees with the database (change exists)",
+      "pass": true,
+      "observed": {
+        "workflowStage": "COMPLETED",
+        "ledgerRows": 1,
+        "indexes": 1
+      }
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    }
+  ]
+}

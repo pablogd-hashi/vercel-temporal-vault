@@ -24,8 +24,9 @@ All host ports are bound to `127.0.0.1`. The dev server binds to loopback too.
 | `WEB_SESSION_SECRET` | Encrypts the session cookie (JWE). The cookie holds the username and roles only. Tokens are discarded after login |
 | Approval signing key (Ed25519 private key) | Signs grants bound to one Workflow, run and operation digest (ADR 0004) |
 | Temporal client connection | Start Workflows, query state, send `approve` and `reject` Signals, list runs |
+| Keycloak `web-codec` client secret (Phase 6) | Gets a Vault token limited to encrypt and decrypt with the `dal-payloads` Transit key ([ADR 0009](adr/0009-vault-transit-payload-codec.md)) |
 
-- **No access beyond that:** Web has no database, Vault or MCP access. It cannot change what a proposal contains, because the digest is computed by the inspect MCP server. It cannot skip revalidation.
+- **No access beyond that:** Web has no database or MCP access, and its only Vault access is the payload key. It cannot change what a proposal contains, because the digest is computed by the inspect MCP server. It cannot skip revalidation.
 - **What a compromised Web can do:** it can approve any proposal that exists (T14).
 - **Faults:** Web has no failure-injection endpoint. Faults are files in a folder mounted only into the local Worker container.
 - **Origin checks:** state-changing routes check the `Origin` header. Session cookies are `HttpOnly` and `SameSite=Lax`, and `Secure` when `APP_URL` is HTTPS.
@@ -37,7 +38,7 @@ All host ports are bound to `127.0.0.1`. The dev server binds to loopback too.
 
 ## Putting Web on Vercel
 
-Web needs to reach one thing: the Temporal frontend (gRPC, port 7233). Everything else stays private. These are the options found in Phase 0 ([research](research.md) section 6):
+Web needs to reach the Temporal frontend (gRPC, port 7233). With the payload codec on (the default since Phase 6) it also needs Keycloak's token endpoint and Vault's Transit API, or a codec server in front of Vault. With `PAYLOAD_CODEC=none` it needs only Temporal, but then the Worker must run with `none` too. Everything else stays private. These are the options found in Phase 0 ([research](research.md) section 6):
 
 | Option | Cost | What changes | Notes |
 |---|---|---|---|

@@ -6,6 +6,8 @@ import { execSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { signApprovalGrant } from '@dal/security/approval';
+import { payloadCodecsFromEnv, CODEC_IDENTITIES, ENCRYPTED_ENCODING, failureConverterPath } from '@dal/security/codec';
+import type { PayloadCodec } from '@temporalio/common';
 import type { DbOpsState, DbOpsInput } from '@dal/workflows';
 import { env, findSecrets, superuser } from '../tests/helpers.ts';
 
@@ -16,8 +18,13 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export const sha = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 
 let client: Client | undefined;
+// Experiments act in Web's role towards Temporal, so they use Web's codec identity (Phase 6).
+export const codecs: PayloadCodec[] = payloadCodecsFromEnv(env, CODEC_IDENTITIES.web, {
+  tokenUrl: `http://localhost:${env.KEYCLOAK_HOST_PORT ?? 28180}/realms/lab/protocol/openid-connect/token`,
+  vaultAddr: `http://127.0.0.1:${env.VAULT_HOST_PORT ?? 28200}` });
 export async function temporal(): Promise<Client> {
-  if (!client) client = new Client({ connection: await Connection.connect({ address: `127.0.0.1:${env.TEMPORAL_HOST_PORT ?? 27233}` }) });
+  if (!client) client = new Client({ connection: await Connection.connect({ address: `127.0.0.1:${env.TEMPORAL_HOST_PORT ?? 27233}` }),
+    dataConverter: { payloadCodecs: codecs, ...(codecs.length ? { failureConverterPath } : {}) } });
   return client;
 }
 export const temporalUiUrl = (wf: string) => `http://localhost:${env.TEMPORAL_UI_HOST_PORT ?? 28233}/namespaces/default/workflows/${wf}`;
@@ -53,9 +60,50 @@ export async function approve(h: WorkflowHandle, approver = 'bob', ttlSeconds = 
   return grant;
 }
 
+/** Event History as stored by the Temporal server (with Phase 6, payloads are ciphertext). */
+export async function rawHistory(h: WorkflowHandle) {
+  return JSON.parse(historyToJSON(await h.fetchHistory()));
+}
+
+/** Event History with payloads decrypted. Evidence is stored decrypted so it stays readable and
+ * replayable after the lab's dev-mode Vault (and with it the Transit key) is gone. */
 export async function history(h: WorkflowHandle) {
-  const hist = await h.fetchHistory();
-  return JSON.parse(historyToJSON(hist));
+  return decodeHistoryJson(await rawHistory(h));
+}
+
+const isPayload = (o: any) => o && typeof o === 'object' && o.metadata && typeof o.metadata === 'object' && typeof o.metadata.encoding === 'string';
+function payloadObjects(node: any, out: any[] = []): any[] {
+  if (Array.isArray(node)) node.forEach((n) => payloadObjects(n, out));
+  else if (node && typeof node === 'object') { if (isPayload(node)) out.push(node); else Object.values(node).forEach((v) => payloadObjects(v, out)); }
+  return out;
+}
+const encodingOf = (p: any) => Buffer.from(p.metadata.encoding, 'base64').toString('utf8');
+
+export async function decodeHistoryJson(json: any) {
+  const objs = payloadObjects(json).filter((p) => encodingOf(p) === ENCRYPTED_ENCODING);
+  if (objs.length === 0 || codecs.length === 0) return json;
+  const payloads = objs.map((p) => ({ metadata: Object.fromEntries(Object.entries(p.metadata).map(([k, v]) => [k, new Uint8Array(Buffer.from(v as string, 'base64'))])),
+    data: new Uint8Array(Buffer.from(p.data ?? '', 'base64')) }));
+  const decoded = await codecs[0].decode(payloads);
+  objs.forEach((o, i) => {
+    o.metadata = Object.fromEntries(Object.entries(decoded[i].metadata ?? {}).map(([k, v]) => [k, Buffer.from(v as Uint8Array).toString('base64')]));
+    o.data = Buffer.from(decoded[i].data ?? new Uint8Array()).toString('base64');
+  });
+  return json;
+}
+
+/** Phase 6 check on the stored history: every payload is ciphertext from Vault Transit, except search
+ * attributes, which the server must read to index them and which codecs never encode. */
+export function encryptionSummary(rawJson: any) {
+  const sa: any[] = [];
+  const strip = (n: any): any => Array.isArray(n) ? n.map(strip) : n && typeof n === 'object'
+    ? Object.fromEntries(Object.entries(n).map(([k, v]) => { if (k === 'searchAttributes') { sa.push(...payloadObjects(v)); return [k, null]; } return [k, strip(v)]; })) : n;
+  const all = payloadObjects(strip(rawJson));
+  const encrypted = all.filter((p) => encodingOf(p) === ENCRYPTED_ENCODING);
+  const vaultCipher = encrypted.filter((p) => Buffer.from(p.data ?? '', 'base64').toString('utf8').startsWith('vault:v'));
+  return { payloads: all.length, encrypted: encrypted.length, vaultCiphertext: vaultCipher.length,
+    plaintextEncodings: [...new Set(all.filter((p) => encodingOf(p) !== ENCRYPTED_ENCODING).map(encodingOf))],
+    searchAttributesInPlaintext: [...new Set(sa.map((p) => Buffer.from(p.data ?? '', 'base64').toString('utf8')))] };
 }
 
 /** Scan persisted history for secrets. The approval grant is in history by design (Signal payload) and is excluded by exact value. */
@@ -96,7 +144,8 @@ export function pgConnections(sinceIso: string) {
 }
 
 export function writeEvidence(experiment: string, name: string, data: unknown) {
-  const dir = `${ROOT}docs/experiments/${experiment}/evidence`;
+  // EVIDENCE_TAG keeps a rerun (for example with the payload codec on) apart from the reference evidence.
+  const dir = `${ROOT}docs/experiments/${experiment}/evidence${process.env.EVIDENCE_TAG ? `-${process.env.EVIDENCE_TAG}` : ""}`;
   mkdirSync(dir, { recursive: true });
   const text = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
   const leaks = findSecrets(text);

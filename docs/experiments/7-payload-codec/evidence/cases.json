@@ -1,0 +1,174 @@
+{
+  "A": {
+    "workflowId": "dbops-c8139dee-4ea7-4339-99eb-c13828ab060d",
+    "final": "COMPLETED",
+    "activities": [
+      {
+        "type": "inspect-listTools",
+        "scheduledAt": "2026-12-17T11:42:48.158597173Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:42:48.210759423Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:42:48.237929298Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:42:48.249857465Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:42:48.271473631Z",
+        "attempt": 2,
+        "lastFailure": "activity StartToClose timeout",
+        "closedAt": "2026-12-17T11:43:49.765394424Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:43:49.839008382Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:49.869978590Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:43:49.895941257Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.244423674Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:43:50.277156257Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.295156007Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:43:50.317519507Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.382092299Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:43:50.420214299Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.437351091Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:43:50.489017424Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.499861757Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "measureQuery",
+        "scheduledAt": "2026-12-17T11:43:50.528525466Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:50.999846299Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "proposeRemediation",
+        "scheduledAt": "2026-12-17T11:43:51.018935049Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:51.090065966Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "revalidateAccess",
+        "scheduledAt": "2026-12-17T11:43:51.311779341Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:51.554876383Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "applyRemediation",
+        "scheduledAt": "2026-12-17T11:43:51.579864924Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:52.932435717Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "verifyRemediation",
+        "scheduledAt": "2026-12-17T11:43:52.956720758Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:53.191010925Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:43:53.269753092Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:43:53.285356967Z",
+        "outcome": "completed"
+      }
+    ],
+    "workflowTaskFailures": [],
+    "codecErrors": [
+      "dal-worker-1  |   error: Error: codec: vault transit encrypt failed (403)",
+      "dal-worker-1  |       at TransitSession.call (/app/packages/security/src/codec.ts:52:26)",
+      "dal-worker-1  |       at async VaultTransitCodec.encode (/app/packages/security/src/codec.ts:72:21)",
+      "dal-worker-1  |       at async encode (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:42:16)",
+      "dal-worker-1  |       at async encodeFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:257:10)",
+      "dal-worker-1  |       at async encodeErrorToFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:243:10)",
+      "dal-worker-1  |   error: Error: codec: vault transit encrypt failed (403)",
+      "dal-worker-1  |       at TransitSession.call (/app/packages/security/src/codec.ts:52:26)",
+      "dal-worker-1  |       at async VaultTransitCodec.encode (/app/packages/security/src/codec.ts:72:21)",
+      "dal-worker-1  |       at async encode (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:42:16)",
+      "dal-worker-1  |       at async encodeFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:257:10)",
+      "dal-worker-1  |       at async encodeErrorToFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:243:10)",
+      "dal-worker-1  | {\"level\":30,\"time\":\"2026-12-17T11:42:56.129Z\",\"service\":\"worker\",\"name\":\"worker\",\"event\":\"worker.started\",\"taskQueue\":\"dbops\",\"modelProvider\":\"mock\",\"payloadCodec\":\"vault-transit\",\"msg\":\"worker started\"}"
+    ]
+  },
+  "B": {
+    "worker": {
+      "vaultScopeToken": 200,
+      "mcpScope": "invalid_scope",
+      "login": 200,
+      "policies": [
+        "payload-codec"
+      ],
+      "loginAsOtherCodecRole": 400,
+      "loginAsMcpInspect": 400,
+      "probes": {
+        "encryptOwnKey": 200,
+        "readDbCredentials": 403,
+        "remediateDbCredentials": 403,
+        "readKeyMetadata": 403,
+        "exportKey": 403,
+        "rotateKey": 403,
+        "otherKey": 403,
+        "datakey": 403,
+        "listPolicies": 403
+      }
+    },
+    "web": {
+      "vaultScopeToken": 200,
+      "mcpScope": "invalid_scope",
+      "login": 200,
+      "policies": [
+        "payload-codec"
+      ],
+      "loginAsOtherCodecRole": 400,
+      "loginAsMcpInspect": 400,
+      "probes": {
+        "encryptOwnKey": 200,
+        "readDbCredentials": 403,
+        "remediateDbCredentials": 403,
+        "readKeyMetadata": 403,
+        "exportKey": 403,
+        "rotateKey": 403,
+        "otherKey": 403,
+        "datakey": 403,
+        "listPolicies": 403
+      }
+    }
+  }
+}

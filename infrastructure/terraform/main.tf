@@ -136,3 +136,52 @@ resource "vault_database_secret_backend_role" "readonly_default_revocation" {
   max_ttl             = var.credential_max_ttl
   creation_statements = local.readonly_create
 }
+
+# ---- Phase 6: payload encryption with Vault Transit (ADR 0009) ----------------------
+# The Worker and Web encrypt Temporal payloads with this key. The key never leaves Vault
+# (not exportable). Each caller has its own Keycloak client and Vault role; the policy
+# allows encrypt and decrypt with this key only, and nothing else in Vault.
+
+resource "vault_mount" "transit" {
+  path = "transit"
+  type = "transit"
+}
+
+resource "vault_transit_secret_backend_key" "payloads" {
+  backend                = vault_mount.transit.path
+  name                   = "dal-payloads"
+  type                   = "aes256-gcm96"
+  exportable             = false
+  allow_plaintext_backup = false
+  deletion_allowed       = false
+}
+
+resource "vault_policy" "payload_codec" {
+  name   = "payload-codec"
+  policy = <<-EOT
+    path "transit/encrypt/dal-payloads" { capabilities = ["update"] }
+    path "transit/decrypt/dal-payloads" { capabilities = ["update"] }
+  EOT
+}
+
+locals {
+  codec_identities = {
+    "codec-worker" = "dbops-worker-codec"
+    "codec-web"    = "web-codec"
+  }
+}
+
+resource "vault_jwt_auth_backend_role" "codec" {
+  for_each                = local.codec_identities
+  backend                 = vault_jwt_auth_backend.keycloak.path
+  role_name               = each.key
+  role_type               = "jwt"
+  bound_audiences         = ["vault"]
+  bound_claims            = { azp = each.value }
+  user_claim              = "azp"
+  token_policies          = [vault_policy.payload_codec.name]
+  token_ttl               = 300
+  token_max_ttl           = 600
+  token_type              = "service"
+  token_no_default_policy = true
+}

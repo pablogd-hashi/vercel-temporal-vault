@@ -1,5 +1,5 @@
 // Experiment 0: complete workflow without failures (docs/experiments/0-baseline).
-import { startAgent, waitForStage, approve, state, history, scanHistory, vaultAudit, pgConnections, writeEvidence,
+import { rawHistory, encryptionSummary, codecs, startAgent, waitForStage, approve, state, history, scanHistory, vaultAudit, pgConnections, writeEvidence,
   resetDatabaseState, check, superuser, temporalUiUrl, type Check } from './lib.ts';
 
 const checks: Check[] = [];
@@ -38,6 +38,17 @@ const ledger = await superuser(async (c) => (await c.query('SELECT operation_id,
 check(checks, 'exactly one ledger row, bound to this workflow and approver', ledger.length === 1 && ledger[0].approved_by === 'bob', ledger.length);
 
 const hist = await history(h);
+if (codecs.length) {
+  // Phase 6: what the Temporal server stores is ciphertext only.
+  const raw = await rawHistory(h);
+  const enc = encryptionSummary(raw);
+  check(checks, 'Phase 6: every payload in stored history is Vault Transit ciphertext', enc.payloads > 0 && enc.encrypted === enc.payloads && enc.vaultCiphertext === enc.payloads, enc);
+
+  const decodedData = payloadTexts(raw);
+  const markers = ['inspect_database', 'orders_by_customer', 'Seq Scan', 'customer_id', 'alice'];
+  check(checks, 'Phase 6: stored history reveals no tool names, plans or user names', markers.every((m) => !decodedData.includes(m)), { markers, foundIn: markers.filter((m) => decodedData.includes(m)) });
+
+}
 const scan = scanHistory(hist, [grant]);
 check(checks, 'no credential, token or DB username in Event History (approval grant excluded by design)', scan.findings.length === 0, scan);
 const audit = vaultAudit(started);
@@ -56,3 +67,10 @@ writeEvidence(EXP_DIR, 'postgres-connections.log', conns.join('\n'));
 writeEvidence(EXP_DIR, 'ledger.json', ledger);
 console.log(checks.every((c) => c.pass) ? '\nEXPERIMENT 0: all checks passed' : '\nEXPERIMENT 0: some checks FAILED');
 process.exit(checks.every((c) => c.pass) ? 0 : 1);
+
+function payloadTexts(raw: any): string {
+  // Base64-decode every data field, as someone reading the Temporal database would.
+  const out: string[] = [];
+  JSON.stringify(raw).replace(/"data":"([A-Za-z0-9+/=]{8,})"/g, (_m, b) => { out.push(Buffer.from(b, 'base64').toString('utf8')); return ''; });
+  return out.join('\n');
+}

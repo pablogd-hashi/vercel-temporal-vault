@@ -1,0 +1,200 @@
+{
+  "experiment": 7,
+  "started": "2026-12-17T11:42:47.805Z",
+  "finished": "2026-12-17T11:43:55.592Z",
+  "workflowId": "dbops-c8139dee-4ea7-4339-99eb-c13828ab060d",
+  "outage": {
+    "deniedAt": "2026-12-17T11:42:48.383Z",
+    "restoredAt": "2026-12-17T11:43:20.037Z",
+    "ms": 30000,
+    "workerExits": [
+      {
+        "exitedSeenAt": "2026-12-17T11:42:50.707Z",
+        "restartedAt": "2026-12-17T11:42:52.237Z"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "A: the Workflow reached approval after codec access returned",
+      "pass": true,
+      "observed": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "name": "A: the Workflow completed",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "A: (observation) how the outage showed up",
+      "pass": true,
+      "observed": {
+        "workerExits": [
+          {
+            "exitedSeenAt": "2026-12-17T11:42:50.707Z",
+            "restartedAt": "2026-12-17T11:42:52.237Z"
+          }
+        ],
+        "codecErrorLines": 13,
+        "sampleErrors": [
+          "Error: codec: vault transit encrypt failed (403)",
+          "dal-worker-1  |       at TransitSession.call (/app/packages/security/src/codec.ts:52:26)",
+          "dal-worker-1  |       at async VaultTransitCodec.encode (/app/packages/security/src/codec.ts:72:21)",
+          "dal-worker-1  |       at async encode (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:42:16)",
+          "dal-worker-1  |       at async encodeFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:257:10)"
+        ],
+        "inspectCallTool": [
+          {
+            "attempt": 2,
+            "outcome": "completed",
+            "lastFailure": "activity StartToClose timeout"
+          },
+          {
+            "attempt": 1,
+            "outcome": "completed"
+          },
+          {
+            "attempt": 1,
+            "outcome": "completed"
+          }
+        ],
+        "workflowTaskFailures": []
+      }
+    },
+    {
+      "name": "A: exactly one ledger row",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "A: stored history is ciphertext except search attributes, including failure messages",
+      "pass": true,
+      "observed": {
+        "payloads": 36,
+        "encrypted": 36,
+        "vaultCiphertext": 36,
+        "plaintextEncodings": [],
+        "searchAttributesInPlaintext": [
+          "[\"INSPECTING\"]",
+          "[\"DIAGNOSING\"]",
+          "[\"PROPOSING_REMEDIATION\"]",
+          "[\"WAITING_FOR_APPROVAL\"]",
+          "[\"REVALIDATING_ACCESS\"]",
+          "[\"APPLYING_REMEDIATION\"]",
+          "[\"VERIFYING\"]",
+          "[\"COMPLETED\"]"
+        ]
+      }
+    },
+    {
+      "name": "A: (observation) failure messages stored in plaintext",
+      "pass": true,
+      "observed": {
+        "count": 1,
+        "messages": [
+          "activity StartToClose timeout"
+        ]
+      }
+    },
+    {
+      "name": "A: no credential in the decrypted history",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "B (worker): codec client gets a Vault token with only payload-codec",
+      "pass": true,
+      "observed": {
+        "login": 200,
+        "policies": [
+          "payload-codec"
+        ]
+      }
+    },
+    {
+      "name": "B (worker): cannot request an MCP audience",
+      "pass": true,
+      "observed": "invalid_scope"
+    },
+    {
+      "name": "B (worker): cannot log in as another codec role or an MCP server role",
+      "pass": true,
+      "observed": {
+        "otherRole": 400,
+        "mcpRole": 400
+      }
+    },
+    {
+      "name": "B (worker): may encrypt with its key and nothing else",
+      "pass": true,
+      "observed": {
+        "encryptOwnKey": 200,
+        "readDbCredentials": 403,
+        "remediateDbCredentials": 403,
+        "readKeyMetadata": 403,
+        "exportKey": 403,
+        "rotateKey": 403,
+        "otherKey": 403,
+        "datakey": 403,
+        "listPolicies": 403
+      }
+    },
+    {
+      "name": "B (web): codec client gets a Vault token with only payload-codec",
+      "pass": true,
+      "observed": {
+        "login": 200,
+        "policies": [
+          "payload-codec"
+        ]
+      }
+    },
+    {
+      "name": "B (web): cannot request an MCP audience",
+      "pass": true,
+      "observed": "invalid_scope"
+    },
+    {
+      "name": "B (web): cannot log in as another codec role or an MCP server role",
+      "pass": true,
+      "observed": {
+        "otherRole": 400,
+        "mcpRole": 400
+      }
+    },
+    {
+      "name": "B (web): may encrypt with its key and nothing else",
+      "pass": true,
+      "observed": {
+        "encryptOwnKey": 200,
+        "readDbCredentials": 403,
+        "remediateDbCredentials": 403,
+        "readKeyMetadata": 403,
+        "exportKey": 403,
+        "rotateKey": 403,
+        "otherKey": 403,
+        "datakey": 403,
+        "listPolicies": 403
+      }
+    },
+    {
+      "name": "B: the Worker's MCP-facing client still cannot get a Vault audience",
+      "pass": true,
+      "observed": "invalid_scope"
+    },
+    {
+      "name": "C: after rotation, history written with the old version still decrypts",
+      "pass": true,
+      "observed": true
+    },
+    {
+      "name": "C: new payloads use the new key version",
+      "pass": true,
+      "observed": {
+        "before": 1,
+        "after": 2,
+        "newPayload": "v2"
+      }
+    }
+  ]
+}

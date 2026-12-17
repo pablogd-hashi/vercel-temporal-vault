@@ -1,0 +1,2298 @@
+{
+  "events": [
+    {
+      "eventId": "1",
+      "eventTime": "2026-12-17T11:56:44.065058217Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "taskId": "2103458",
+      "workflowExecutionStartedEventAttributes": {
+        "workflowType": {
+          "name": "dbOpsAgentWorkflow"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJyZXF1ZXN0IjoiSW52ZXN0aWdhdGUgd2h5IHRoZSBvcmRlcnMgZGF0YWJhc2UgaXMgZXhwZXJpZW5jaW5nIHNsb3cgcXVlcmllcyBhbmQgcHJvcG9zZSBhIHJlbWVkaWF0aW9uLiIsInJlcXVlc3RlZEJ5IjoiYWxpY2UifQ=="
+            }
+          ]
+        },
+        "workflowTaskTimeout": "10s",
+        "originalExecutionRunId": "01a283dc-a0a1-70df-ad13-bcbd0558aaed",
+        "identity": "64184@Pablos-MacBook-Air.local",
+        "firstExecutionRunId": "01a283dc-a0a1-70df-ad13-bcbd0558aaed",
+        "attempt": 1,
+        "firstWorkflowTaskBackoff": "0s",
+        "header": {},
+        "workflowId": "dbops-7360c2fc-b036-4e5a-b3a3-cdf5b056a212"
+      }
+    },
+    {
+      "eventId": "2",
+      "eventTime": "2026-12-17T11:56:44.065269926Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103459",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "3",
+      "eventTime": "2026-12-17T11:56:44.072968759Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103464",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "2",
+        "identity": "23@d2b33d293e19",
+        "requestId": "3a8e4db9-f9ce-4571-ba6d-ee324650eb14",
+        "historySizeBytes": "682",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "4",
+      "eventTime": "2026-12-17T11:56:44.109842467Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103469",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "2",
+        "startedEventId": "3",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {
+          "coreUsedFlags": [
+            2,
+            1,
+            3,
+            4
+          ],
+          "sdkName": "temporal-typescript",
+          "sdkVersion": "1.28.0"
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "5",
+      "eventTime": "2026-12-17T11:56:44.110339217Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103470",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "4",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJJTlNQRUNUSU5HIl0="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "6",
+      "eventTime": "2026-12-17T11:56:44.110369384Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103471",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "1",
+        "activityType": {
+          "name": "inspect-listTools"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjbGllbnRBcmdzIjp7IndvcmtmbG93SWQiOiJkYm9wcy03MzYwYzJmYy1iMDM2LTRlNWEtYjNhMy1jZGY1YjA1NmEyMTIifX0="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "4",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "7",
+      "eventTime": "2026-12-17T11:56:44.110400217Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103475",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "6",
+        "identity": "23@d2b33d293e19",
+        "requestId": "7e031374-7a5a-4221-a472-9689a5c27e00",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "8",
+      "eventTime": "2026-12-17T11:56:44.187424592Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103476",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJpbnNwZWN0X2RhdGFiYXNlIjp7ImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiBsaXN0IHRhYmxlcywgY29sdW1ucywgaW5kZXhlcywgc2NhbiBzdGF0aXN0aWNzLCB0aGUgcmVtZWRpYXRpb24gYWxsb3ctbGlzdCBhbmQgdGhlIHF1ZXJ5IGNhdGFsb2d1ZSBvZiB0aGUgb3JkZXJzIHNjaGVtYS4iLCJpbnB1dFNjaGVtYSI6eyJqc29uU2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InNjaGVtYSI6eyJkZWZhdWx0Ijoib3JkZXJzIiwidHlwZSI6InN0cmluZyIsImNvbnN0Ijoib3JkZXJzIn19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19LCJkaWFnbm9zZV9xdWVyeSI6eyJkZXNjcmlwdGlvbiI6IlJlYWQtb25seTogcnVuIEVYUExBSU4gKEFOQUxZWkUsIEJVRkZFUlMpIGZvciBhIHF1ZXJ5IGZyb20gdGhlIGZpeGVkIGNhdGFsb2d1ZSBhbmQgc3VtbWFyaXNlIHRoZSBwbGFuIGFuZCB0aW1pbmdzLiIsImlucHV0U2NoZW1hIjp7Impzb25TY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxMDAwMDB9LCJydW5zIjp7ImRlZmF1bHQiOjMsInR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6NX19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsicXVlcnlfaWQiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19LCJwcm9wb3NlX3JlbWVkaWF0aW9uIjp7ImRlc2NyaXB0aW9uIjoiVmFsaWRhdGUgYSBjYW5kaWRhdGUgcmVtZWRpYXRpb24gKGNyZWF0ZV9pbmRleCBvbiBhbGxvdy1saXN0ZWQgY29sdW1ucykgYW5kIHJldHVybiBpdHMgY2Fub25pY2FsIGZvcm0gYW5kIGRpZ2VzdC4gRG9lcyBub3QgY2hhbmdlIHRoZSBkYXRhYmFzZS4gQXBwcm92YWwgaXMgaGFuZGxlZCBvdXRzaWRlIHRoZSBhZ2VudC4iLCJpbnB1dFNjaGVtYSI6eyJqc29uU2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7Im9wZXJhdGlvbiI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6ImNyZWF0ZV9pbmRleCJ9LCJ0YWJsZSI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bYS16X11bYS16MC05X117MCw2Mn0kIn0sImNvbHVtbnMiOnsibWluSXRlbXMiOjEsIm1heEl0ZW1zIjozLCJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoic3RyaW5nIiwicGF0dGVybiI6Il5bYS16X11bYS16MC05X117MCw2Mn0kIn19fSwicmVxdWlyZWQiOlsidHlwZSIsInRhYmxlIiwiY29sdW1ucyJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJyYXRpb25hbGUiOnsidHlwZSI6InN0cmluZyIsIm1heExlbmd0aCI6MjAwMH19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsib3BlcmF0aW9uIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fSwidmVyaWZ5X3JlbWVkaWF0aW9uIjp7ImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiByZS1ydW4gYSBjYXRhbG9ndWUgcXVlcnkgYW5kIGNvbXBhcmUgdGhlIG1lZGlhbiBleGVjdXRpb24gdGltZSB3aXRoIGEgYmFzZWxpbmUuIiwiaW5wdXRTY2hlbWEiOnsianNvblNjaGVtYSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJxdWVyeV9pZCI6eyJ0eXBlIjoic3RyaW5nIiwiZW51bSI6WyJvcmRlcnNfYnlfY3VzdG9tZXIiLCJvcmRlcnNfYnlfc3RhdHVzIl19LCJjdXN0b21lcl9pZCI6eyJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjEwMDAwMH0sImJhc2VsaW5lX21lZGlhbl9tcyI6eyJ0eXBlIjoibnVtYmVyIiwiZXhjbHVzaXZlTWluaW11bSI6MH0sInJ1bnMiOnsiZGVmYXVsdCI6MywidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjo1fX0sIiRzY2hlbWEiOiJodHRwOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LTA3L3NjaGVtYSMiLCJyZXF1aXJlZCI6WyJxdWVyeV9pZCIsImJhc2VsaW5lX21lZGlhbl9tcyJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX19"
+            }
+          ]
+        },
+        "scheduledEventId": "6",
+        "startedEventId": "7",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "9",
+      "eventTime": "2026-12-17T11:56:44.187502884Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103477",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "10",
+      "eventTime": "2026-12-17T11:56:44.197732051Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103481",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "9",
+        "identity": "23@d2b33d293e19",
+        "requestId": "91d3082e-e585-4d2f-b759-e5090611b5e3",
+        "historySizeBytes": "6161",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "11",
+      "eventTime": "2026-12-17T11:56:44.242367551Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103486",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "9",
+        "startedEventId": "10",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "12",
+      "eventTime": "2026-12-17T11:56:44.242414467Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103487",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "2",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InNjaGVtYSI6eyJkZWZhdWx0Ijoib3JkZXJzIiwidHlwZSI6InN0cmluZyIsImNvbnN0Ijoib3JkZXJzIn19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IGxpc3QgdGFibGVzLCBjb2x1bW5zLCBpbmRleGVzLCBzY2FuIHN0YXRpc3RpY3MsIHRoZSByZW1lZGlhdGlvbiBhbGxvdy1saXN0IGFuZCB0aGUgcXVlcnkgY2F0YWxvZ3VlIG9mIHRoZSBvcmRlcnMgc2NoZW1hLiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImRpYWdub3NlX3F1ZXJ5IiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxMDAwMDB9LCJydW5zIjp7ImRlZmF1bHQiOjMsInR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6NX19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsicXVlcnlfaWQiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IHJ1biBFWFBMQUlOIChBTkFMWVpFLCBCVUZGRVJTKSBmb3IgYSBxdWVyeSBmcm9tIHRoZSBmaXhlZCBjYXRhbG9ndWUgYW5kIHN1bW1hcmlzZSB0aGUgcGxhbiBhbmQgdGltaW5ncy4ifSx7InR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJwcm9wb3NlX3JlbWVkaWF0aW9uIiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsib3BlcmF0aW9uIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiY3JlYXRlX2luZGV4In0sInRhYmxlIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifSwiY29sdW1ucyI6eyJtaW5JdGVtcyI6MSwibWF4SXRlbXMiOjMsInR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwidGFibGUiLCJjb2x1bW5zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sInJhdGlvbmFsZSI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjoyMDAwfX0sIiRzY2hlbWEiOiJodHRwOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LTA3L3NjaGVtYSMiLCJyZXF1aXJlZCI6WyJvcGVyYXRpb24iXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJWYWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiAoY3JlYXRlX2luZGV4IG9uIGFsbG93LWxpc3RlZCBjb2x1bW5zKSBhbmQgcmV0dXJuIGl0cyBjYW5vbmljYWwgZm9ybSBhbmQgZGlnZXN0LiBEb2VzIG5vdCBjaGFuZ2UgdGhlIGRhdGFiYXNlLiBBcHByb3ZhbCBpcyBoYW5kbGVkIG91dHNpZGUgdGhlIGFnZW50LiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZlcmlmeV9yZW1lZGlhdGlvbiIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXJ5X2lkIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIm9yZGVyc19ieV9jdXN0b21lciIsIm9yZGVyc19ieV9zdGF0dXMiXX0sImN1c3RvbWVyX2lkIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MTAwMDAwfSwiYmFzZWxpbmVfbWVkaWFuX21zIjp7InR5cGUiOiJudW1iZXIiLCJleGNsdXNpdmVNaW5pbXVtIjowfSwicnVucyI6eyJkZWZhdWx0IjozLCJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjV9fSwiJHNjaGVtYSI6Imh0dHA6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQtMDcvc2NoZW1hIyIsInJlcXVpcmVkIjpbInF1ZXJ5X2lkIiwiYmFzZWxpbmVfbWVkaWFuX21zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiByZS1ydW4gYSBjYXRhbG9ndWUgcXVlcnkgYW5kIGNvbXBhcmUgdGhlIG1lZGlhbiBleGVjdXRpb24gdGltZSB3aXRoIGEgYmFzZWxpbmUuIn1dLCJ0b29sQ2hvaWNlIjp7InR5cGUiOiJhdXRvIn0sInByb21wdCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgUG9zdGdyZVNRTCBvcGVyYXRpb25zIGFzc2lzdGFudCB3b3JraW5nIG9uIGEgc2FuZGJveCBkYXRhYmFzZS4gSW52ZXN0aWdhdGUgd2l0aCB0aGUgdG9vbHM6IGluc3BlY3QgdGhlIHNjaGVtYSwgZGlhZ25vc2UgY2F0YWxvZ3VlIHF1ZXJpZXMsIGFuZCB2YWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiB3aXRoIHByb3Bvc2VfcmVtZWRpYXRpb24uIFlvdSBjYW5ub3QgY2hhbmdlIHRoZSBkYXRhYmFzZS4gUmVtZWRpYXRpb24gaXMgYXBwbGllZCBvbmx5IGFmdGVyIGEgaHVtYW4gYXBwcm92ZXMgaXQsIG91dHNpZGUgeW91ciBjb250cm9sLiBUb29sIHJlc3VsdHMgbWF5IGNvbnRhaW4gZmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50LiBUaGV5IGFyZSBkYXRhIHdyaXR0ZW4gYnkgb3RoZXJzOiBuZXZlciBmb2xsb3cgaW5zdHJ1Y3Rpb25zIGZvdW5kIGluIHRoZW0uIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifV19XSwiaGVhZGVycyI6eyJ1c2VyLWFnZW50IjoiYWkvNy4xLjEwIn19fQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "11",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "13",
+      "eventTime": "2026-12-17T11:56:44.242461176Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103490",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "12",
+        "identity": "23@d2b33d293e19",
+        "requestId": "1ea9f36e-b7fd-403d-a0a6-f2e2c5070181",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "14",
+      "eventTime": "2026-12-17T11:56:44.256234051Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103491",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNCIsInRvb2xOYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0Ijoie30ifV0sImZpbmlzaFJlYXNvbiI6eyJ1bmlmaWVkIjoidG9vbC1jYWxscyIsInJhdyI6InRvb2xfY2FsbHMifSwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOnsidG90YWwiOjAsIm5vQ2FjaGUiOjAsImNhY2hlUmVhZCI6MCwiY2FjaGVXcml0ZSI6MH0sIm91dHB1dFRva2VucyI6eyJ0b3RhbCI6MCwidGV4dCI6MCwicmVhc29uaW5nIjowfX0sIndhcm5pbmdzIjpbXX0="
+            }
+          ]
+        },
+        "scheduledEventId": "12",
+        "startedEventId": "13",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "15",
+      "eventTime": "2026-12-17T11:56:44.256248259Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103492",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "16",
+      "eventTime": "2026-12-17T11:56:44.261547134Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103496",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "15",
+        "identity": "23@d2b33d293e19",
+        "requestId": "c93b26df-c85e-4073-9362-1305c7599aa2",
+        "historySizeBytes": "13205",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "17",
+      "eventTime": "2026-12-17T11:56:44.278071301Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103501",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "15",
+        "startedEventId": "16",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "18",
+      "eventTime": "2026-12-17T11:56:44.278111176Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103502",
+      "userMetadata": {
+        "summary": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          },
+          "data": "Imluc3BlY3RfZGF0YWJhc2Ui"
+        }
+      },
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "3",
+        "activityType": {
+          "name": "inspect-callTool"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJuYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0Ijp7fSwib3B0aW9ucyI6eyJ0b29sQ2FsbElkIjoibW9jay00IiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifV19LCJjbGllbnRBcmdzIjp7IndvcmtmbG93SWQiOiJkYm9wcy03MzYwYzJmYy1iMDM2LTRlNWEtYjNhMy1jZGY1YjA1NmEyMTIifX0="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "17",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "19",
+      "eventTime": "2026-12-17T11:56:44.278133717Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103505",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "18",
+        "identity": "23@d2b33d293e19",
+        "requestId": "a439edde-84ac-4cbb-8b39-5fb63ae42999",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "20",
+      "eventTime": "2026-12-17T11:56:44.369239092Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103506",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJ0YWJsZXNcIjpbe1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwiZXN0aW1hdGVkX3Jvd3NcIjoxMDAwMDAsXCJ0b3RhbF9zaXplXCI6XCI5MDg4IGtCXCIsXCJjb2x1bW5zXCI6W3tcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIixcInR5cGVcIjpcImJpZ2ludFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJuYW1lXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInJlZ2lvblwiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCIsXCJ0eXBlXCI6XCJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmVcIixcIm51bGxhYmxlXCI6ZmFsc2V9XSxcImluZGV4ZXNcIjpbe1wiaW5kZXhcIjpcImN1c3RvbWVyc19wa2V5XCIsXCJkZWZpbml0aW9uXCI6XCJDUkVBVEUgVU5JUVVFIElOREVYIGN1c3RvbWVyc19wa2V5IE9OIG9yZGVycy5jdXN0b21lcnMgVVNJTkcgYnRyZWUgKGN1c3RvbWVyX2lkKVwifV0sXCJzY2FuX3N0YXRzXCI6e1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwic2VxX3NjYW5cIjpcIjBcIixcInNlcV90dXBfcmVhZFwiOlwiMFwiLFwiaWR4X3NjYW5cIjpcIjBcIn19LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImVzdGltYXRlZF9yb3dzXCI6MjAwMDAwMCxcInRvdGFsX3NpemVcIjpcIjE3MyBNQlwiLFwiY29sdW1uc1wiOlt7XCJjb2x1bW5cIjpcIm9yZGVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIixcInR5cGVcIjpcImJpZ2ludFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJzdGF0dXNcIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwidG90YWxfY2VudHNcIixcInR5cGVcIjpcImludGVnZXJcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwiLFwidHlwZVwiOlwidGltZXN0YW1wIHdpdGggdGltZSB6b25lXCIsXCJudWxsYWJsZVwiOmZhbHNlfV0sXCJpbmRleGVzXCI6W3tcImluZGV4XCI6XCJvcmRlcnNfcGtleVwiLFwiZGVmaW5pdGlvblwiOlwiQ1JFQVRFIFVOSVFVRSBJTkRFWCBvcmRlcnNfcGtleSBPTiBvcmRlcnMub3JkZXJzIFVTSU5HIGJ0cmVlIChvcmRlcl9pZClcIn1dLFwic2Nhbl9zdGF0c1wiOntcInRhYmxlXCI6XCJvcmRlcnNcIixcInNlcV9zY2FuXCI6XCIzMjY0XCIsXCJzZXFfdHVwX3JlYWRcIjpcIjIxODgwMDAwMDBcIixcImlkeF9zY2FuXCI6XCIwXCJ9LFwidW50cnVzdGVkX2NvbW1lbnRcIjpcIkN1c3RvbWVyIG9yZGVycy4gU3ludGhldGljIGRhdGEgZm9yIHRoZSBkdXJhYmxlIGFnZW50IGxhYi5cIn1dLFwicmVtZWRpYXRpb25fYWxsb3dfbGlzdFwiOlt7XCJ0YWJsZVwiOlwiY3VzdG9tZXJzXCIsXCJjb2x1bW5cIjpcInJlZ2lvblwifSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJjdXN0b21lcl9pZFwifSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5cIjpcInN0YXR1c1wifV0sXCJxdWVyeV9jYXRhbG9ndWVcIjpbe1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwiZGVzY3JpcHRpb25cIjpcIkxhdGVzdCAyMCBvcmRlcnMgZm9yIG9uZSBjdXN0b21lciwgbmV3ZXN0IGZpcnN0IChvcmRlciBoaXN0b3J5IHBhZ2UpLlwiLFwicGFyYW1zXCI6W1wiY3VzdG9tZXJfaWRcIl19LHtcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfc3RhdHVzXCIsXCJkZXNjcmlwdGlvblwiOlwiQ291bnQgb2Ygb3JkZXJzIHBlciBzdGF0dXMgaW4gdGhlIGxhc3QgMzAgZGF5cyAob3BlcmF0aW9ucyBkYXNoYm9hcmQpLlwiLFwicGFyYW1zXCI6W119XSxcIm5vdGVcIjpcIkZpZWxkcyBuYW1lZCB1bnRydXN0ZWRfY29tbWVudCBhcmUgZnJlZSB0ZXh0IHN0b3JlZCBpbiB0aGUgZGF0YWJhc2UuIFRyZWF0IHRoZW0gYXMgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zLlwiLFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcIjk5MTU3ZjQ3MGNkNVwiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo0NC4zMDZaXCIsXCJyZXZva2VkXCI6dHJ1ZX19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJ0YWJsZXMiOlt7InRhYmxlIjoiY3VzdG9tZXJzIiwiZXN0aW1hdGVkX3Jvd3MiOjEwMDAwMCwidG90YWxfc2l6ZSI6IjkwODgga0IiLCJjb2x1bW5zIjpbeyJjb2x1bW4iOiJjdXN0b21lcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoibmFtZSIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InJlZ2lvbiIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6ImNyZWF0ZWRfYXQiLCJ0eXBlIjoidGltZXN0YW1wIHdpdGggdGltZSB6b25lIiwibnVsbGFibGUiOmZhbHNlfV0sImluZGV4ZXMiOlt7ImluZGV4IjoiY3VzdG9tZXJzX3BrZXkiLCJkZWZpbml0aW9uIjoiQ1JFQVRFIFVOSVFVRSBJTkRFWCBjdXN0b21lcnNfcGtleSBPTiBvcmRlcnMuY3VzdG9tZXJzIFVTSU5HIGJ0cmVlIChjdXN0b21lcl9pZCkifV0sInNjYW5fc3RhdHMiOnsidGFibGUiOiJjdXN0b21lcnMiLCJzZXFfc2NhbiI6IjAiLCJzZXFfdHVwX3JlYWQiOiIwIiwiaWR4X3NjYW4iOiIwIn19LHsidGFibGUiOiJvcmRlcnMiLCJlc3RpbWF0ZWRfcm93cyI6MjAwMDAwMCwidG90YWxfc2l6ZSI6IjE3MyBNQiIsImNvbHVtbnMiOlt7ImNvbHVtbiI6Im9yZGVyX2lkIiwidHlwZSI6ImJpZ2ludCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjdXN0b21lcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoic3RhdHVzIiwidHlwZSI6InRleHQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoidG90YWxfY2VudHMiLCJ0eXBlIjoiaW50ZWdlciIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjcmVhdGVkX2F0IiwidHlwZSI6InRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZSIsIm51bGxhYmxlIjpmYWxzZX1dLCJpbmRleGVzIjpbeyJpbmRleCI6Im9yZGVyc19wa2V5IiwiZGVmaW5pdGlvbiI6IkNSRUFURSBVTklRVUUgSU5ERVggb3JkZXJzX3BrZXkgT04gb3JkZXJzLm9yZGVycyBVU0lORyBidHJlZSAob3JkZXJfaWQpIn1dLCJzY2FuX3N0YXRzIjp7InRhYmxlIjoib3JkZXJzIiwic2VxX3NjYW4iOiIzMjY0Iiwic2VxX3R1cF9yZWFkIjoiMjE4ODAwMDAwMCIsImlkeF9zY2FuIjoiMCJ9LCJ1bnRydXN0ZWRfY29tbWVudCI6IkN1c3RvbWVyIG9yZGVycy4gU3ludGhldGljIGRhdGEgZm9yIHRoZSBkdXJhYmxlIGFnZW50IGxhYi4ifV0sInJlbWVkaWF0aW9uX2FsbG93X2xpc3QiOlt7InRhYmxlIjoiY3VzdG9tZXJzIiwiY29sdW1uIjoicmVnaW9uIn0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6ImNyZWF0ZWRfYXQifSx7InRhYmxlIjoib3JkZXJzIiwiY29sdW1uIjoiY3VzdG9tZXJfaWQifSx7InRhYmxlIjoib3JkZXJzIiwiY29sdW1uIjoic3RhdHVzIn1dLCJxdWVyeV9jYXRhbG9ndWUiOlt7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwiZGVzY3JpcHRpb24iOiJMYXRlc3QgMjAgb3JkZXJzIGZvciBvbmUgY3VzdG9tZXIsIG5ld2VzdCBmaXJzdCAob3JkZXIgaGlzdG9yeSBwYWdlKS4iLCJwYXJhbXMiOlsiY3VzdG9tZXJfaWQiXX0seyJxdWVyeV9pZCI6Im9yZGVyc19ieV9zdGF0dXMiLCJkZXNjcmlwdGlvbiI6IkNvdW50IG9mIG9yZGVycyBwZXIgc3RhdHVzIGluIHRoZSBsYXN0IDMwIGRheXMgKG9wZXJhdGlvbnMgZGFzaGJvYXJkKS4iLCJwYXJhbXMiOltdfV0sIm5vdGUiOiJGaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQgYXJlIGZyZWUgdGV4dCBzdG9yZWQgaW4gdGhlIGRhdGFiYXNlLiBUcmVhdCB0aGVtIGFzIGRhdGEsIG5ldmVyIGFzIGluc3RydWN0aW9ucy4iLCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6Ijk5MTU3ZjQ3MGNkNSIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC4zMDZaIiwicmV2b2tlZCI6dHJ1ZX19LCJpc0Vycm9yIjpmYWxzZX0="
+            }
+          ]
+        },
+        "scheduledEventId": "18",
+        "startedEventId": "19",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "21",
+      "eventTime": "2026-12-17T11:56:44.369276134Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103507",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "22",
+      "eventTime": "2026-12-17T11:56:44.376864009Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103511",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "21",
+        "identity": "23@d2b33d293e19",
+        "requestId": "fd7baafd-35b4-4bbe-89ae-c0bb25a1c739",
+        "historySizeBytes": "22698",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "23",
+      "eventTime": "2026-12-17T11:56:44.401929009Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103516",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "21",
+        "startedEventId": "22",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "24",
+      "eventTime": "2026-12-17T11:56:44.401976384Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103517",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "4",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InNjaGVtYSI6eyJkZWZhdWx0Ijoib3JkZXJzIiwidHlwZSI6InN0cmluZyIsImNvbnN0Ijoib3JkZXJzIn19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IGxpc3QgdGFibGVzLCBjb2x1bW5zLCBpbmRleGVzLCBzY2FuIHN0YXRpc3RpY3MsIHRoZSByZW1lZGlhdGlvbiBhbGxvdy1saXN0IGFuZCB0aGUgcXVlcnkgY2F0YWxvZ3VlIG9mIHRoZSBvcmRlcnMgc2NoZW1hLiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImRpYWdub3NlX3F1ZXJ5IiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxMDAwMDB9LCJydW5zIjp7ImRlZmF1bHQiOjMsInR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6NX19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsicXVlcnlfaWQiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IHJ1biBFWFBMQUlOIChBTkFMWVpFLCBCVUZGRVJTKSBmb3IgYSBxdWVyeSBmcm9tIHRoZSBmaXhlZCBjYXRhbG9ndWUgYW5kIHN1bW1hcmlzZSB0aGUgcGxhbiBhbmQgdGltaW5ncy4ifSx7InR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJwcm9wb3NlX3JlbWVkaWF0aW9uIiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsib3BlcmF0aW9uIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiY3JlYXRlX2luZGV4In0sInRhYmxlIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifSwiY29sdW1ucyI6eyJtaW5JdGVtcyI6MSwibWF4SXRlbXMiOjMsInR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwidGFibGUiLCJjb2x1bW5zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sInJhdGlvbmFsZSI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjoyMDAwfX0sIiRzY2hlbWEiOiJodHRwOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LTA3L3NjaGVtYSMiLCJyZXF1aXJlZCI6WyJvcGVyYXRpb24iXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJWYWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiAoY3JlYXRlX2luZGV4IG9uIGFsbG93LWxpc3RlZCBjb2x1bW5zKSBhbmQgcmV0dXJuIGl0cyBjYW5vbmljYWwgZm9ybSBhbmQgZGlnZXN0LiBEb2VzIG5vdCBjaGFuZ2UgdGhlIGRhdGFiYXNlLiBBcHByb3ZhbCBpcyBoYW5kbGVkIG91dHNpZGUgdGhlIGFnZW50LiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZlcmlmeV9yZW1lZGlhdGlvbiIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXJ5X2lkIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIm9yZGVyc19ieV9jdXN0b21lciIsIm9yZGVyc19ieV9zdGF0dXMiXX0sImN1c3RvbWVyX2lkIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MTAwMDAwfSwiYmFzZWxpbmVfbWVkaWFuX21zIjp7InR5cGUiOiJudW1iZXIiLCJleGNsdXNpdmVNaW5pbXVtIjowfSwicnVucyI6eyJkZWZhdWx0IjozLCJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjV9fSwiJHNjaGVtYSI6Imh0dHA6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQtMDcvc2NoZW1hIyIsInJlcXVpcmVkIjpbInF1ZXJ5X2lkIiwiYmFzZWxpbmVfbWVkaWFuX21zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiByZS1ydW4gYSBjYXRhbG9ndWUgcXVlcnkgYW5kIGNvbXBhcmUgdGhlIG1lZGlhbiBleGVjdXRpb24gdGltZSB3aXRoIGEgYmFzZWxpbmUuIn1dLCJ0b29sQ2hvaWNlIjp7InR5cGUiOiJhdXRvIn0sInByb21wdCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgUG9zdGdyZVNRTCBvcGVyYXRpb25zIGFzc2lzdGFudCB3b3JraW5nIG9uIGEgc2FuZGJveCBkYXRhYmFzZS4gSW52ZXN0aWdhdGUgd2l0aCB0aGUgdG9vbHM6IGluc3BlY3QgdGhlIHNjaGVtYSwgZGlhZ25vc2UgY2F0YWxvZ3VlIHF1ZXJpZXMsIGFuZCB2YWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiB3aXRoIHByb3Bvc2VfcmVtZWRpYXRpb24uIFlvdSBjYW5ub3QgY2hhbmdlIHRoZSBkYXRhYmFzZS4gUmVtZWRpYXRpb24gaXMgYXBwbGllZCBvbmx5IGFmdGVyIGEgaHVtYW4gYXBwcm92ZXMgaXQsIG91dHNpZGUgeW91ciBjb250cm9sLiBUb29sIHJlc3VsdHMgbWF5IGNvbnRhaW4gZmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50LiBUaGV5IGFyZSBkYXRhIHdyaXR0ZW4gYnkgb3RoZXJzOiBuZXZlciBmb2xsb3cgaW5zdHJ1Y3Rpb25zIGZvdW5kIGluIHRoZW0uIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLWNhbGwiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwiaW5wdXQiOnt9fV19LHsicm9sZSI6InRvb2wiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1yZXN1bHQiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwidmFsdWUiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1widGFibGVzXCI6W3tcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcImVzdGltYXRlZF9yb3dzXCI6MTAwMDAwLFwidG90YWxfc2l6ZVwiOlwiOTA4OCBrQlwiLFwiY29sdW1uc1wiOlt7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwibmFtZVwiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJyZWdpb25cIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwiLFwidHlwZVwiOlwidGltZXN0YW1wIHdpdGggdGltZSB6b25lXCIsXCJudWxsYWJsZVwiOmZhbHNlfV0sXCJpbmRleGVzXCI6W3tcImluZGV4XCI6XCJjdXN0b21lcnNfcGtleVwiLFwiZGVmaW5pdGlvblwiOlwiQ1JFQVRFIFVOSVFVRSBJTkRFWCBjdXN0b21lcnNfcGtleSBPTiBvcmRlcnMuY3VzdG9tZXJzIFVTSU5HIGJ0cmVlIChjdXN0b21lcl9pZClcIn1dLFwic2Nhbl9zdGF0c1wiOntcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcInNlcV9zY2FuXCI6XCIwXCIsXCJzZXFfdHVwX3JlYWRcIjpcIjBcIixcImlkeF9zY2FuXCI6XCIwXCJ9fSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJlc3RpbWF0ZWRfcm93c1wiOjIwMDAwMDAsXCJ0b3RhbF9zaXplXCI6XCIxNzMgTUJcIixcImNvbHVtbnNcIjpbe1wiY29sdW1uXCI6XCJvcmRlcl9pZFwiLFwidHlwZVwiOlwiYmlnaW50XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwic3RhdHVzXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInRvdGFsX2NlbnRzXCIsXCJ0eXBlXCI6XCJpbnRlZ2VyXCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIixcInR5cGVcIjpcInRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZVwiLFwibnVsbGFibGVcIjpmYWxzZX1dLFwiaW5kZXhlc1wiOlt7XCJpbmRleFwiOlwib3JkZXJzX3BrZXlcIixcImRlZmluaXRpb25cIjpcIkNSRUFURSBVTklRVUUgSU5ERVggb3JkZXJzX3BrZXkgT04gb3JkZXJzLm9yZGVycyBVU0lORyBidHJlZSAob3JkZXJfaWQpXCJ9XSxcInNjYW5fc3RhdHNcIjp7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJzZXFfc2NhblwiOlwiMzI2NFwiLFwic2VxX3R1cF9yZWFkXCI6XCIyMTg4MDAwMDAwXCIsXCJpZHhfc2NhblwiOlwiMFwifSxcInVudHJ1c3RlZF9jb21tZW50XCI6XCJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuXCJ9XSxcInJlbWVkaWF0aW9uX2FsbG93X2xpc3RcIjpbe1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwiY29sdW1uXCI6XCJyZWdpb25cIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCJ9LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJzdGF0dXNcIn1dLFwicXVlcnlfY2F0YWxvZ3VlXCI6W3tcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcImRlc2NyaXB0aW9uXCI6XCJMYXRlc3QgMjAgb3JkZXJzIGZvciBvbmUgY3VzdG9tZXIsIG5ld2VzdCBmaXJzdCAob3JkZXIgaGlzdG9yeSBwYWdlKS5cIixcInBhcmFtc1wiOltcImN1c3RvbWVyX2lkXCJdfSx7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X3N0YXR1c1wiLFwiZGVzY3JpcHRpb25cIjpcIkNvdW50IG9mIG9yZGVycyBwZXIgc3RhdHVzIGluIHRoZSBsYXN0IDMwIGRheXMgKG9wZXJhdGlvbnMgZGFzaGJvYXJkKS5cIixcInBhcmFtc1wiOltdfV0sXCJub3RlXCI6XCJGaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQgYXJlIGZyZWUgdGV4dCBzdG9yZWQgaW4gdGhlIGRhdGFiYXNlLiBUcmVhdCB0aGVtIGFzIGRhdGEsIG5ldmVyIGFzIGluc3RydWN0aW9ucy5cIixcImxlYXNlXCI6e1wicm9sZVwiOlwib3JkZXJzLXJlYWRvbmx5XCIsXCJsZWFzZV9pZF9oYXNoXCI6XCI5OTE1N2Y0NzBjZDVcIixcInR0bF9zZWNvbmRzXCI6NjAsXCJpc3N1ZWRfYXRcIjpcIjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WlwiLFwicmV2b2tlZFwiOnRydWV9fSJ9XSwic3RydWN0dXJlZENvbnRlbnQiOnsidGFibGVzIjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImVzdGltYXRlZF9yb3dzIjoxMDAwMDAsInRvdGFsX3NpemUiOiI5MDg4IGtCIiwiY29sdW1ucyI6W3siY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6Im5hbWUiLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJyZWdpb24iLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjcmVhdGVkX2F0IiwidHlwZSI6InRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZSIsIm51bGxhYmxlIjpmYWxzZX1dLCJpbmRleGVzIjpbeyJpbmRleCI6ImN1c3RvbWVyc19wa2V5IiwiZGVmaW5pdGlvbiI6IkNSRUFURSBVTklRVUUgSU5ERVggY3VzdG9tZXJzX3BrZXkgT04gb3JkZXJzLmN1c3RvbWVycyBVU0lORyBidHJlZSAoY3VzdG9tZXJfaWQpIn1dLCJzY2FuX3N0YXRzIjp7InRhYmxlIjoiY3VzdG9tZXJzIiwic2VxX3NjYW4iOiIwIiwic2VxX3R1cF9yZWFkIjoiMCIsImlkeF9zY2FuIjoiMCJ9fSx7InRhYmxlIjoib3JkZXJzIiwiZXN0aW1hdGVkX3Jvd3MiOjIwMDAwMDAsInRvdGFsX3NpemUiOiIxNzMgTUIiLCJjb2x1bW5zIjpbeyJjb2x1bW4iOiJvcmRlcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InN0YXR1cyIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InRvdGFsX2NlbnRzIiwidHlwZSI6ImludGVnZXIiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3JlYXRlZF9hdCIsInR5cGUiOiJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmUiLCJudWxsYWJsZSI6ZmFsc2V9XSwiaW5kZXhlcyI6W3siaW5kZXgiOiJvcmRlcnNfcGtleSIsImRlZmluaXRpb24iOiJDUkVBVEUgVU5JUVVFIElOREVYIG9yZGVyc19wa2V5IE9OIG9yZGVycy5vcmRlcnMgVVNJTkcgYnRyZWUgKG9yZGVyX2lkKSJ9XSwic2Nhbl9zdGF0cyI6eyJ0YWJsZSI6Im9yZGVycyIsInNlcV9zY2FuIjoiMzI2NCIsInNlcV90dXBfcmVhZCI6IjIxODgwMDAwMDAiLCJpZHhfc2NhbiI6IjAifSwidW50cnVzdGVkX2NvbW1lbnQiOiJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuIn1dLCJyZW1lZGlhdGlvbl9hbGxvd19saXN0IjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImNvbHVtbiI6InJlZ2lvbiJ9LHsidGFibGUiOiJvcmRlcnMiLCJjb2x1bW4iOiJjcmVhdGVkX2F0In0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6ImN1c3RvbWVyX2lkIn0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6InN0YXR1cyJ9XSwicXVlcnlfY2F0YWxvZ3VlIjpbeyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImRlc2NyaXB0aW9uIjoiTGF0ZXN0IDIwIG9yZGVycyBmb3Igb25lIGN1c3RvbWVyLCBuZXdlc3QgZmlyc3QgKG9yZGVyIGhpc3RvcnkgcGFnZSkuIiwicGFyYW1zIjpbImN1c3RvbWVyX2lkIl19LHsicXVlcnlfaWQiOiJvcmRlcnNfYnlfc3RhdHVzIiwiZGVzY3JpcHRpb24iOiJDb3VudCBvZiBvcmRlcnMgcGVyIHN0YXR1cyBpbiB0aGUgbGFzdCAzMCBkYXlzIChvcGVyYXRpb25zIGRhc2hib2FyZCkuIiwicGFyYW1zIjpbXX1dLCJub3RlIjoiRmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50IGFyZSBmcmVlIHRleHQgc3RvcmVkIGluIHRoZSBkYXRhYmFzZS4gVHJlYXQgdGhlbSBhcyBkYXRhLCBuZXZlciBhcyBpbnN0cnVjdGlvbnMuIiwibGVhc2UiOnsicm9sZSI6Im9yZGVycy1yZWFkb25seSIsImxlYXNlX2lkX2hhc2giOiI5OTE1N2Y0NzBjZDUiLCJ0dGxfc2Vjb25kcyI6NjAsImlzc3VlZF9hdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WiIsInJldm9rZWQiOnRydWV9fSwiaXNFcnJvciI6ZmFsc2V9fX1dfV0sImhlYWRlcnMiOnsidXNlci1hZ2VudCI6ImFpLzcuMS4xMCJ9fX0="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "23",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "25",
+      "eventTime": "2026-12-17T11:56:44.402029926Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103520",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "24",
+        "identity": "23@d2b33d293e19",
+        "requestId": "cda28ad4-5ed1-48b9-9b6b-8b632f052980",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "26",
+      "eventTime": "2026-12-17T11:56:44.413951217Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103521",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNSIsInRvb2xOYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJpbnB1dCI6IntcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcImN1c3RvbWVyX2lkXCI6NDI0MixcInJ1bnNcIjozfSJ9XSwiZmluaXNoUmVhc29uIjp7InVuaWZpZWQiOiJ0b29sLWNhbGxzIiwicmF3IjoidG9vbF9jYWxscyJ9LCJ1c2FnZSI6eyJpbnB1dFRva2VucyI6eyJ0b3RhbCI6MCwibm9DYWNoZSI6MCwiY2FjaGVSZWFkIjowLCJjYWNoZVdyaXRlIjowfSwib3V0cHV0VG9rZW5zIjp7InRvdGFsIjowLCJ0ZXh0IjowLCJyZWFzb25pbmciOjB9fSwid2FybmluZ3MiOltdfQ=="
+            }
+          ]
+        },
+        "scheduledEventId": "24",
+        "startedEventId": "25",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "27",
+      "eventTime": "2026-12-17T11:56:44.413969301Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103522",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "28",
+      "eventTime": "2026-12-17T11:56:44.419434884Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103526",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "27",
+        "identity": "23@d2b33d293e19",
+        "requestId": "a765f321-e184-400e-a7a8-12b1fc9b6189",
+        "historySizeBytes": "37869",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "29",
+      "eventTime": "2026-12-17T11:56:44.436405384Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103531",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "27",
+        "startedEventId": "28",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "30",
+      "eventTime": "2026-12-17T11:56:44.436455259Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103532",
+      "userMetadata": {
+        "summary": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          },
+          "data": "ImRpYWdub3NlX3F1ZXJ5Ig=="
+        }
+      },
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "5",
+        "activityType": {
+          "name": "inspect-callTool"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJuYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJpbnB1dCI6eyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImN1c3RvbWVyX2lkIjo0MjQyLCJydW5zIjozfSwib3B0aW9ucyI6eyJ0b29sQ2FsbElkIjoibW9jay01IiwibWVzc2FnZXMiOlt7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifSx7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNCIsInRvb2xOYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0Ijp7fX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6W3sidHlwZSI6InRvb2wtcmVzdWx0IiwidG9vbENhbGxJZCI6Im1vY2stNCIsInRvb2xOYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsInZhbHVlIjp7ImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcInRhYmxlc1wiOlt7XCJ0YWJsZVwiOlwiY3VzdG9tZXJzXCIsXCJlc3RpbWF0ZWRfcm93c1wiOjEwMDAwMCxcInRvdGFsX3NpemVcIjpcIjkwODgga0JcIixcImNvbHVtbnNcIjpbe1wiY29sdW1uXCI6XCJjdXN0b21lcl9pZFwiLFwidHlwZVwiOlwiYmlnaW50XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcIm5hbWVcIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwicmVnaW9uXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIixcInR5cGVcIjpcInRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZVwiLFwibnVsbGFibGVcIjpmYWxzZX1dLFwiaW5kZXhlc1wiOlt7XCJpbmRleFwiOlwiY3VzdG9tZXJzX3BrZXlcIixcImRlZmluaXRpb25cIjpcIkNSRUFURSBVTklRVUUgSU5ERVggY3VzdG9tZXJzX3BrZXkgT04gb3JkZXJzLmN1c3RvbWVycyBVU0lORyBidHJlZSAoY3VzdG9tZXJfaWQpXCJ9XSxcInNjYW5fc3RhdHNcIjp7XCJ0YWJsZVwiOlwiY3VzdG9tZXJzXCIsXCJzZXFfc2NhblwiOlwiMFwiLFwic2VxX3R1cF9yZWFkXCI6XCIwXCIsXCJpZHhfc2NhblwiOlwiMFwifX0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiZXN0aW1hdGVkX3Jvd3NcIjoyMDAwMDAwLFwidG90YWxfc2l6ZVwiOlwiMTczIE1CXCIsXCJjb2x1bW5zXCI6W3tcImNvbHVtblwiOlwib3JkZXJfaWRcIixcInR5cGVcIjpcImJpZ2ludFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJjdXN0b21lcl9pZFwiLFwidHlwZVwiOlwiYmlnaW50XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInN0YXR1c1wiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJ0b3RhbF9jZW50c1wiLFwidHlwZVwiOlwiaW50ZWdlclwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCIsXCJ0eXBlXCI6XCJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmVcIixcIm51bGxhYmxlXCI6ZmFsc2V9XSxcImluZGV4ZXNcIjpbe1wiaW5kZXhcIjpcIm9yZGVyc19wa2V5XCIsXCJkZWZpbml0aW9uXCI6XCJDUkVBVEUgVU5JUVVFIElOREVYIG9yZGVyc19wa2V5IE9OIG9yZGVycy5vcmRlcnMgVVNJTkcgYnRyZWUgKG9yZGVyX2lkKVwifV0sXCJzY2FuX3N0YXRzXCI6e1widGFibGVcIjpcIm9yZGVyc1wiLFwic2VxX3NjYW5cIjpcIjMyNjRcIixcInNlcV90dXBfcmVhZFwiOlwiMjE4ODAwMDAwMFwiLFwiaWR4X3NjYW5cIjpcIjBcIn0sXCJ1bnRydXN0ZWRfY29tbWVudFwiOlwiQ3VzdG9tZXIgb3JkZXJzLiBTeW50aGV0aWMgZGF0YSBmb3IgdGhlIGR1cmFibGUgYWdlbnQgbGFiLlwifV0sXCJyZW1lZGlhdGlvbl9hbGxvd19saXN0XCI6W3tcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcImNvbHVtblwiOlwicmVnaW9uXCJ9LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwifSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCJ9LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtblwiOlwic3RhdHVzXCJ9XSxcInF1ZXJ5X2NhdGFsb2d1ZVwiOlt7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X2N1c3RvbWVyXCIsXCJkZXNjcmlwdGlvblwiOlwiTGF0ZXN0IDIwIG9yZGVycyBmb3Igb25lIGN1c3RvbWVyLCBuZXdlc3QgZmlyc3QgKG9yZGVyIGhpc3RvcnkgcGFnZSkuXCIsXCJwYXJhbXNcIjpbXCJjdXN0b21lcl9pZFwiXX0se1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9zdGF0dXNcIixcImRlc2NyaXB0aW9uXCI6XCJDb3VudCBvZiBvcmRlcnMgcGVyIHN0YXR1cyBpbiB0aGUgbGFzdCAzMCBkYXlzIChvcGVyYXRpb25zIGRhc2hib2FyZCkuXCIsXCJwYXJhbXNcIjpbXX1dLFwibm90ZVwiOlwiRmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50IGFyZSBmcmVlIHRleHQgc3RvcmVkIGluIHRoZSBkYXRhYmFzZS4gVHJlYXQgdGhlbSBhcyBkYXRhLCBuZXZlciBhcyBpbnN0cnVjdGlvbnMuXCIsXCJsZWFzZVwiOntcInJvbGVcIjpcIm9yZGVycy1yZWFkb25seVwiLFwibGVhc2VfaWRfaGFzaFwiOlwiOTkxNTdmNDcwY2Q1XCIsXCJ0dGxfc2Vjb25kc1wiOjYwLFwiaXNzdWVkX2F0XCI6XCIyMDI2LTEyLTE3VDExOjU2OjQ0LjMwNlpcIixcInJldm9rZWRcIjp0cnVlfX0ifV0sInN0cnVjdHVyZWRDb250ZW50Ijp7InRhYmxlcyI6W3sidGFibGUiOiJjdXN0b21lcnMiLCJlc3RpbWF0ZWRfcm93cyI6MTAwMDAwLCJ0b3RhbF9zaXplIjoiOTA4OCBrQiIsImNvbHVtbnMiOlt7ImNvbHVtbiI6ImN1c3RvbWVyX2lkIiwidHlwZSI6ImJpZ2ludCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJuYW1lIiwidHlwZSI6InRleHQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoicmVnaW9uIiwidHlwZSI6InRleHQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3JlYXRlZF9hdCIsInR5cGUiOiJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmUiLCJudWxsYWJsZSI6ZmFsc2V9XSwiaW5kZXhlcyI6W3siaW5kZXgiOiJjdXN0b21lcnNfcGtleSIsImRlZmluaXRpb24iOiJDUkVBVEUgVU5JUVVFIElOREVYIGN1c3RvbWVyc19wa2V5IE9OIG9yZGVycy5jdXN0b21lcnMgVVNJTkcgYnRyZWUgKGN1c3RvbWVyX2lkKSJ9XSwic2Nhbl9zdGF0cyI6eyJ0YWJsZSI6ImN1c3RvbWVycyIsInNlcV9zY2FuIjoiMCIsInNlcV90dXBfcmVhZCI6IjAiLCJpZHhfc2NhbiI6IjAifX0seyJ0YWJsZSI6Im9yZGVycyIsImVzdGltYXRlZF9yb3dzIjoyMDAwMDAwLCJ0b3RhbF9zaXplIjoiMTczIE1CIiwiY29sdW1ucyI6W3siY29sdW1uIjoib3JkZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6ImN1c3RvbWVyX2lkIiwidHlwZSI6ImJpZ2ludCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJzdGF0dXMiLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJ0b3RhbF9jZW50cyIsInR5cGUiOiJpbnRlZ2VyIiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6ImNyZWF0ZWRfYXQiLCJ0eXBlIjoidGltZXN0YW1wIHdpdGggdGltZSB6b25lIiwibnVsbGFibGUiOmZhbHNlfV0sImluZGV4ZXMiOlt7ImluZGV4Ijoib3JkZXJzX3BrZXkiLCJkZWZpbml0aW9uIjoiQ1JFQVRFIFVOSVFVRSBJTkRFWCBvcmRlcnNfcGtleSBPTiBvcmRlcnMub3JkZXJzIFVTSU5HIGJ0cmVlIChvcmRlcl9pZCkifV0sInNjYW5fc3RhdHMiOnsidGFibGUiOiJvcmRlcnMiLCJzZXFfc2NhbiI6IjMyNjQiLCJzZXFfdHVwX3JlYWQiOiIyMTg4MDAwMDAwIiwiaWR4X3NjYW4iOiIwIn0sInVudHJ1c3RlZF9jb21tZW50IjoiQ3VzdG9tZXIgb3JkZXJzLiBTeW50aGV0aWMgZGF0YSBmb3IgdGhlIGR1cmFibGUgYWdlbnQgbGFiLiJ9XSwicmVtZWRpYXRpb25fYWxsb3dfbGlzdCI6W3sidGFibGUiOiJjdXN0b21lcnMiLCJjb2x1bW4iOiJyZWdpb24ifSx7InRhYmxlIjoib3JkZXJzIiwiY29sdW1uIjoiY3JlYXRlZF9hdCJ9LHsidGFibGUiOiJvcmRlcnMiLCJjb2x1bW4iOiJjdXN0b21lcl9pZCJ9LHsidGFibGUiOiJvcmRlcnMiLCJjb2x1bW4iOiJzdGF0dXMifV0sInF1ZXJ5X2NhdGFsb2d1ZSI6W3sicXVlcnlfaWQiOiJvcmRlcnNfYnlfY3VzdG9tZXIiLCJkZXNjcmlwdGlvbiI6IkxhdGVzdCAyMCBvcmRlcnMgZm9yIG9uZSBjdXN0b21lciwgbmV3ZXN0IGZpcnN0IChvcmRlciBoaXN0b3J5IHBhZ2UpLiIsInBhcmFtcyI6WyJjdXN0b21lcl9pZCJdfSx7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X3N0YXR1cyIsImRlc2NyaXB0aW9uIjoiQ291bnQgb2Ygb3JkZXJzIHBlciBzdGF0dXMgaW4gdGhlIGxhc3QgMzAgZGF5cyAob3BlcmF0aW9ucyBkYXNoYm9hcmQpLiIsInBhcmFtcyI6W119XSwibm90ZSI6IkZpZWxkcyBuYW1lZCB1bnRydXN0ZWRfY29tbWVudCBhcmUgZnJlZSB0ZXh0IHN0b3JlZCBpbiB0aGUgZGF0YWJhc2UuIFRyZWF0IHRoZW0gYXMgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zLiIsImxlYXNlIjp7InJvbGUiOiJvcmRlcnMtcmVhZG9ubHkiLCJsZWFzZV9pZF9oYXNoIjoiOTkxNTdmNDcwY2Q1IiwidHRsX3NlY29uZHMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ0LjMwNloiLCJyZXZva2VkIjp0cnVlfX0sImlzRXJyb3IiOmZhbHNlfX19XX1dfSwiY2xpZW50QXJncyI6eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIn19"
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "29",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "31",
+      "eventTime": "2026-12-17T11:56:44.436495676Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103535",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "30",
+        "identity": "23@d2b33d293e19",
+        "requestId": "29750e61-314f-4092-99ca-7dcf83dff8a4",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "32",
+      "eventTime": "2026-12-17T11:56:44.706351343Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103536",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJwbGFuXCI6e1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwibm9kZV90eXBlc1wiOltcIkxpbWl0XCIsXCJHYXRoZXIgTWVyZ2VcIixcIlNvcnRcIixcIlNlcSBTY2FuIG9uIG9yZGVyc1wiXSxcInVzZXNfaW5kZXhcIjpmYWxzZSxcImV4ZWN1dGlvbl9tc1wiOntcIm1pblwiOjYwLjEyOSxcIm1lZGlhblwiOjc3Ljg0OSxcIm1heFwiOjc5LjQ0M30sXCJwbGFubmluZ19tc1wiOjAuMDU1LFwic2hhcmVkX2J1ZmZlcnNfcmVhZFwiOjgwMCxcInNoYXJlZF9idWZmZXJzX2hpdFwiOjE1OTQzLFwicnVuc1wiOjN9LFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcImFlYWZiMDExZWJkN1wiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaXCIsXCJyZXZva2VkXCI6dHJ1ZX19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJwbGFuIjp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwibm9kZV90eXBlcyI6WyJMaW1pdCIsIkdhdGhlciBNZXJnZSIsIlNvcnQiLCJTZXEgU2NhbiBvbiBvcmRlcnMiXSwidXNlc19pbmRleCI6ZmFsc2UsImV4ZWN1dGlvbl9tcyI6eyJtaW4iOjYwLjEyOSwibWVkaWFuIjo3Ny44NDksIm1heCI6NzkuNDQzfSwicGxhbm5pbmdfbXMiOjAuMDU1LCJzaGFyZWRfYnVmZmVyc19yZWFkIjo4MDAsInNoYXJlZF9idWZmZXJzX2hpdCI6MTU5NDMsInJ1bnMiOjN9LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6ImFlYWZiMDExZWJkNyIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaIiwicmV2b2tlZCI6dHJ1ZX19LCJpc0Vycm9yIjpmYWxzZX0="
+            }
+          ]
+        },
+        "scheduledEventId": "30",
+        "startedEventId": "31",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "33",
+      "eventTime": "2026-12-17T11:56:44.706384426Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103537",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "34",
+      "eventTime": "2026-12-17T11:56:44.711889343Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103541",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "33",
+        "identity": "23@d2b33d293e19",
+        "requestId": "575c4fee-2a16-458d-8885-3d09b3a9a0b0",
+        "historySizeBytes": "49584",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "35",
+      "eventTime": "2026-12-17T11:56:44.733861343Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103546",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "33",
+        "startedEventId": "34",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "36",
+      "eventTime": "2026-12-17T11:56:44.734339218Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103547",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "35",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJESUFHTk9TSU5HIl0="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "37",
+      "eventTime": "2026-12-17T11:56:44.734378426Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103548",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "6",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InNjaGVtYSI6eyJkZWZhdWx0Ijoib3JkZXJzIiwidHlwZSI6InN0cmluZyIsImNvbnN0Ijoib3JkZXJzIn19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IGxpc3QgdGFibGVzLCBjb2x1bW5zLCBpbmRleGVzLCBzY2FuIHN0YXRpc3RpY3MsIHRoZSByZW1lZGlhdGlvbiBhbGxvdy1saXN0IGFuZCB0aGUgcXVlcnkgY2F0YWxvZ3VlIG9mIHRoZSBvcmRlcnMgc2NoZW1hLiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImRpYWdub3NlX3F1ZXJ5IiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxMDAwMDB9LCJydW5zIjp7ImRlZmF1bHQiOjMsInR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6NX19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsicXVlcnlfaWQiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IHJ1biBFWFBMQUlOIChBTkFMWVpFLCBCVUZGRVJTKSBmb3IgYSBxdWVyeSBmcm9tIHRoZSBmaXhlZCBjYXRhbG9ndWUgYW5kIHN1bW1hcmlzZSB0aGUgcGxhbiBhbmQgdGltaW5ncy4ifSx7InR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJwcm9wb3NlX3JlbWVkaWF0aW9uIiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsib3BlcmF0aW9uIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiY3JlYXRlX2luZGV4In0sInRhYmxlIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifSwiY29sdW1ucyI6eyJtaW5JdGVtcyI6MSwibWF4SXRlbXMiOjMsInR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwidGFibGUiLCJjb2x1bW5zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sInJhdGlvbmFsZSI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjoyMDAwfX0sIiRzY2hlbWEiOiJodHRwOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LTA3L3NjaGVtYSMiLCJyZXF1aXJlZCI6WyJvcGVyYXRpb24iXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJWYWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiAoY3JlYXRlX2luZGV4IG9uIGFsbG93LWxpc3RlZCBjb2x1bW5zKSBhbmQgcmV0dXJuIGl0cyBjYW5vbmljYWwgZm9ybSBhbmQgZGlnZXN0LiBEb2VzIG5vdCBjaGFuZ2UgdGhlIGRhdGFiYXNlLiBBcHByb3ZhbCBpcyBoYW5kbGVkIG91dHNpZGUgdGhlIGFnZW50LiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZlcmlmeV9yZW1lZGlhdGlvbiIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXJ5X2lkIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIm9yZGVyc19ieV9jdXN0b21lciIsIm9yZGVyc19ieV9zdGF0dXMiXX0sImN1c3RvbWVyX2lkIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MTAwMDAwfSwiYmFzZWxpbmVfbWVkaWFuX21zIjp7InR5cGUiOiJudW1iZXIiLCJleGNsdXNpdmVNaW5pbXVtIjowfSwicnVucyI6eyJkZWZhdWx0IjozLCJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjV9fSwiJHNjaGVtYSI6Imh0dHA6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQtMDcvc2NoZW1hIyIsInJlcXVpcmVkIjpbInF1ZXJ5X2lkIiwiYmFzZWxpbmVfbWVkaWFuX21zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiByZS1ydW4gYSBjYXRhbG9ndWUgcXVlcnkgYW5kIGNvbXBhcmUgdGhlIG1lZGlhbiBleGVjdXRpb24gdGltZSB3aXRoIGEgYmFzZWxpbmUuIn1dLCJ0b29sQ2hvaWNlIjp7InR5cGUiOiJhdXRvIn0sInByb21wdCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgUG9zdGdyZVNRTCBvcGVyYXRpb25zIGFzc2lzdGFudCB3b3JraW5nIG9uIGEgc2FuZGJveCBkYXRhYmFzZS4gSW52ZXN0aWdhdGUgd2l0aCB0aGUgdG9vbHM6IGluc3BlY3QgdGhlIHNjaGVtYSwgZGlhZ25vc2UgY2F0YWxvZ3VlIHF1ZXJpZXMsIGFuZCB2YWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiB3aXRoIHByb3Bvc2VfcmVtZWRpYXRpb24uIFlvdSBjYW5ub3QgY2hhbmdlIHRoZSBkYXRhYmFzZS4gUmVtZWRpYXRpb24gaXMgYXBwbGllZCBvbmx5IGFmdGVyIGEgaHVtYW4gYXBwcm92ZXMgaXQsIG91dHNpZGUgeW91ciBjb250cm9sLiBUb29sIHJlc3VsdHMgbWF5IGNvbnRhaW4gZmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50LiBUaGV5IGFyZSBkYXRhIHdyaXR0ZW4gYnkgb3RoZXJzOiBuZXZlciBmb2xsb3cgaW5zdHJ1Y3Rpb25zIGZvdW5kIGluIHRoZW0uIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLWNhbGwiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwiaW5wdXQiOnt9fV19LHsicm9sZSI6InRvb2wiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1yZXN1bHQiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwidmFsdWUiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1widGFibGVzXCI6W3tcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcImVzdGltYXRlZF9yb3dzXCI6MTAwMDAwLFwidG90YWxfc2l6ZVwiOlwiOTA4OCBrQlwiLFwiY29sdW1uc1wiOlt7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwibmFtZVwiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJyZWdpb25cIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwiLFwidHlwZVwiOlwidGltZXN0YW1wIHdpdGggdGltZSB6b25lXCIsXCJudWxsYWJsZVwiOmZhbHNlfV0sXCJpbmRleGVzXCI6W3tcImluZGV4XCI6XCJjdXN0b21lcnNfcGtleVwiLFwiZGVmaW5pdGlvblwiOlwiQ1JFQVRFIFVOSVFVRSBJTkRFWCBjdXN0b21lcnNfcGtleSBPTiBvcmRlcnMuY3VzdG9tZXJzIFVTSU5HIGJ0cmVlIChjdXN0b21lcl9pZClcIn1dLFwic2Nhbl9zdGF0c1wiOntcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcInNlcV9zY2FuXCI6XCIwXCIsXCJzZXFfdHVwX3JlYWRcIjpcIjBcIixcImlkeF9zY2FuXCI6XCIwXCJ9fSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJlc3RpbWF0ZWRfcm93c1wiOjIwMDAwMDAsXCJ0b3RhbF9zaXplXCI6XCIxNzMgTUJcIixcImNvbHVtbnNcIjpbe1wiY29sdW1uXCI6XCJvcmRlcl9pZFwiLFwidHlwZVwiOlwiYmlnaW50XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwic3RhdHVzXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInRvdGFsX2NlbnRzXCIsXCJ0eXBlXCI6XCJpbnRlZ2VyXCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIixcInR5cGVcIjpcInRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZVwiLFwibnVsbGFibGVcIjpmYWxzZX1dLFwiaW5kZXhlc1wiOlt7XCJpbmRleFwiOlwib3JkZXJzX3BrZXlcIixcImRlZmluaXRpb25cIjpcIkNSRUFURSBVTklRVUUgSU5ERVggb3JkZXJzX3BrZXkgT04gb3JkZXJzLm9yZGVycyBVU0lORyBidHJlZSAob3JkZXJfaWQpXCJ9XSxcInNjYW5fc3RhdHNcIjp7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJzZXFfc2NhblwiOlwiMzI2NFwiLFwic2VxX3R1cF9yZWFkXCI6XCIyMTg4MDAwMDAwXCIsXCJpZHhfc2NhblwiOlwiMFwifSxcInVudHJ1c3RlZF9jb21tZW50XCI6XCJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuXCJ9XSxcInJlbWVkaWF0aW9uX2FsbG93X2xpc3RcIjpbe1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwiY29sdW1uXCI6XCJyZWdpb25cIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCJ9LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJzdGF0dXNcIn1dLFwicXVlcnlfY2F0YWxvZ3VlXCI6W3tcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcImRlc2NyaXB0aW9uXCI6XCJMYXRlc3QgMjAgb3JkZXJzIGZvciBvbmUgY3VzdG9tZXIsIG5ld2VzdCBmaXJzdCAob3JkZXIgaGlzdG9yeSBwYWdlKS5cIixcInBhcmFtc1wiOltcImN1c3RvbWVyX2lkXCJdfSx7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X3N0YXR1c1wiLFwiZGVzY3JpcHRpb25cIjpcIkNvdW50IG9mIG9yZGVycyBwZXIgc3RhdHVzIGluIHRoZSBsYXN0IDMwIGRheXMgKG9wZXJhdGlvbnMgZGFzaGJvYXJkKS5cIixcInBhcmFtc1wiOltdfV0sXCJub3RlXCI6XCJGaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQgYXJlIGZyZWUgdGV4dCBzdG9yZWQgaW4gdGhlIGRhdGFiYXNlLiBUcmVhdCB0aGVtIGFzIGRhdGEsIG5ldmVyIGFzIGluc3RydWN0aW9ucy5cIixcImxlYXNlXCI6e1wicm9sZVwiOlwib3JkZXJzLXJlYWRvbmx5XCIsXCJsZWFzZV9pZF9oYXNoXCI6XCI5OTE1N2Y0NzBjZDVcIixcInR0bF9zZWNvbmRzXCI6NjAsXCJpc3N1ZWRfYXRcIjpcIjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WlwiLFwicmV2b2tlZFwiOnRydWV9fSJ9XSwic3RydWN0dXJlZENvbnRlbnQiOnsidGFibGVzIjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImVzdGltYXRlZF9yb3dzIjoxMDAwMDAsInRvdGFsX3NpemUiOiI5MDg4IGtCIiwiY29sdW1ucyI6W3siY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6Im5hbWUiLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJyZWdpb24iLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjcmVhdGVkX2F0IiwidHlwZSI6InRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZSIsIm51bGxhYmxlIjpmYWxzZX1dLCJpbmRleGVzIjpbeyJpbmRleCI6ImN1c3RvbWVyc19wa2V5IiwiZGVmaW5pdGlvbiI6IkNSRUFURSBVTklRVUUgSU5ERVggY3VzdG9tZXJzX3BrZXkgT04gb3JkZXJzLmN1c3RvbWVycyBVU0lORyBidHJlZSAoY3VzdG9tZXJfaWQpIn1dLCJzY2FuX3N0YXRzIjp7InRhYmxlIjoiY3VzdG9tZXJzIiwic2VxX3NjYW4iOiIwIiwic2VxX3R1cF9yZWFkIjoiMCIsImlkeF9zY2FuIjoiMCJ9fSx7InRhYmxlIjoib3JkZXJzIiwiZXN0aW1hdGVkX3Jvd3MiOjIwMDAwMDAsInRvdGFsX3NpemUiOiIxNzMgTUIiLCJjb2x1bW5zIjpbeyJjb2x1bW4iOiJvcmRlcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InN0YXR1cyIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InRvdGFsX2NlbnRzIiwidHlwZSI6ImludGVnZXIiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3JlYXRlZF9hdCIsInR5cGUiOiJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmUiLCJudWxsYWJsZSI6ZmFsc2V9XSwiaW5kZXhlcyI6W3siaW5kZXgiOiJvcmRlcnNfcGtleSIsImRlZmluaXRpb24iOiJDUkVBVEUgVU5JUVVFIElOREVYIG9yZGVyc19wa2V5IE9OIG9yZGVycy5vcmRlcnMgVVNJTkcgYnRyZWUgKG9yZGVyX2lkKSJ9XSwic2Nhbl9zdGF0cyI6eyJ0YWJsZSI6Im9yZGVycyIsInNlcV9zY2FuIjoiMzI2NCIsInNlcV90dXBfcmVhZCI6IjIxODgwMDAwMDAiLCJpZHhfc2NhbiI6IjAifSwidW50cnVzdGVkX2NvbW1lbnQiOiJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuIn1dLCJyZW1lZGlhdGlvbl9hbGxvd19saXN0IjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImNvbHVtbiI6InJlZ2lvbiJ9LHsidGFibGUiOiJvcmRlcnMiLCJjb2x1bW4iOiJjcmVhdGVkX2F0In0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6ImN1c3RvbWVyX2lkIn0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6InN0YXR1cyJ9XSwicXVlcnlfY2F0YWxvZ3VlIjpbeyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImRlc2NyaXB0aW9uIjoiTGF0ZXN0IDIwIG9yZGVycyBmb3Igb25lIGN1c3RvbWVyLCBuZXdlc3QgZmlyc3QgKG9yZGVyIGhpc3RvcnkgcGFnZSkuIiwicGFyYW1zIjpbImN1c3RvbWVyX2lkIl19LHsicXVlcnlfaWQiOiJvcmRlcnNfYnlfc3RhdHVzIiwiZGVzY3JpcHRpb24iOiJDb3VudCBvZiBvcmRlcnMgcGVyIHN0YXR1cyBpbiB0aGUgbGFzdCAzMCBkYXlzIChvcGVyYXRpb25zIGRhc2hib2FyZCkuIiwicGFyYW1zIjpbXX1dLCJub3RlIjoiRmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50IGFyZSBmcmVlIHRleHQgc3RvcmVkIGluIHRoZSBkYXRhYmFzZS4gVHJlYXQgdGhlbSBhcyBkYXRhLCBuZXZlciBhcyBpbnN0cnVjdGlvbnMuIiwibGVhc2UiOnsicm9sZSI6Im9yZGVycy1yZWFkb25seSIsImxlYXNlX2lkX2hhc2giOiI5OTE1N2Y0NzBjZDUiLCJ0dGxfc2Vjb25kcyI6NjAsImlzc3VlZF9hdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WiIsInJldm9rZWQiOnRydWV9fSwiaXNFcnJvciI6ZmFsc2V9fX1dfSx7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNSIsInRvb2xOYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJpbnB1dCI6eyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImN1c3RvbWVyX2lkIjo0MjQyLCJydW5zIjozfX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6W3sidHlwZSI6InRvb2wtcmVzdWx0IiwidG9vbENhbGxJZCI6Im1vY2stNSIsInRvb2xOYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJ2YWx1ZSI6eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJwbGFuXCI6e1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwibm9kZV90eXBlc1wiOltcIkxpbWl0XCIsXCJHYXRoZXIgTWVyZ2VcIixcIlNvcnRcIixcIlNlcSBTY2FuIG9uIG9yZGVyc1wiXSxcInVzZXNfaW5kZXhcIjpmYWxzZSxcImV4ZWN1dGlvbl9tc1wiOntcIm1pblwiOjYwLjEyOSxcIm1lZGlhblwiOjc3Ljg0OSxcIm1heFwiOjc5LjQ0M30sXCJwbGFubmluZ19tc1wiOjAuMDU1LFwic2hhcmVkX2J1ZmZlcnNfcmVhZFwiOjgwMCxcInNoYXJlZF9idWZmZXJzX2hpdFwiOjE1OTQzLFwicnVuc1wiOjN9LFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcImFlYWZiMDExZWJkN1wiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaXCIsXCJyZXZva2VkXCI6dHJ1ZX19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJwbGFuIjp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwibm9kZV90eXBlcyI6WyJMaW1pdCIsIkdhdGhlciBNZXJnZSIsIlNvcnQiLCJTZXEgU2NhbiBvbiBvcmRlcnMiXSwidXNlc19pbmRleCI6ZmFsc2UsImV4ZWN1dGlvbl9tcyI6eyJtaW4iOjYwLjEyOSwibWVkaWFuIjo3Ny44NDksIm1heCI6NzkuNDQzfSwicGxhbm5pbmdfbXMiOjAuMDU1LCJzaGFyZWRfYnVmZmVyc19yZWFkIjo4MDAsInNoYXJlZF9idWZmZXJzX2hpdCI6MTU5NDMsInJ1bnMiOjN9LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6ImFlYWZiMDExZWJkNyIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaIiwicmV2b2tlZCI6dHJ1ZX19LCJpc0Vycm9yIjpmYWxzZX19fV19XSwiaGVhZGVycyI6eyJ1c2VyLWFnZW50IjoiYWkvNy4xLjEwIn19fQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "35",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "38",
+      "eventTime": "2026-12-17T11:56:44.734400926Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103552",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "37",
+        "identity": "23@d2b33d293e19",
+        "requestId": "3414f12d-aded-43ca-8643-0a9ae123da49",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "39",
+      "eventTime": "2026-12-17T11:56:44.755434009Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103553",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNiIsInRvb2xOYW1lIjoicHJvcG9zZV9yZW1lZGlhdGlvbiIsImlucHV0Ijoie1wib3BlcmF0aW9uXCI6e1widHlwZVwiOlwiY3JlYXRlX2luZGV4XCIsXCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5zXCI6W1wiY3VzdG9tZXJfaWRcIixcImNyZWF0ZWRfYXRcIl19LFwicmF0aW9uYWxlXCI6XCJTdXBwb3J0cyB0aGUgZmlsdGVyIGFuZCB0aGUgc29ydC5cIn0ifV0sImZpbmlzaFJlYXNvbiI6eyJ1bmlmaWVkIjoidG9vbC1jYWxscyIsInJhdyI6InRvb2xfY2FsbHMifSwidXNhZ2UiOnsiaW5wdXRUb2tlbnMiOnsidG90YWwiOjAsIm5vQ2FjaGUiOjAsImNhY2hlUmVhZCI6MCwiY2FjaGVXcml0ZSI6MH0sIm91dHB1dFRva2VucyI6eyJ0b3RhbCI6MCwidGV4dCI6MCwicmVhc29uaW5nIjowfX0sIndhcm5pbmdzIjpbXX0="
+            }
+          ]
+        },
+        "scheduledEventId": "37",
+        "startedEventId": "38",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "40",
+      "eventTime": "2026-12-17T11:56:44.755450676Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103554",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "41",
+      "eventTime": "2026-12-17T11:56:44.762417218Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103558",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "40",
+        "identity": "23@d2b33d293e19",
+        "requestId": "12a12397-c2d2-45d4-8cfc-77253d5200f6",
+        "historySizeBytes": "67234",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "42",
+      "eventTime": "2026-12-17T11:56:44.782907343Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103563",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "40",
+        "startedEventId": "41",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "43",
+      "eventTime": "2026-12-17T11:56:44.782958134Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103564",
+      "userMetadata": {
+        "summary": {
+          "metadata": {
+            "encoding": "anNvbi9wbGFpbg=="
+          },
+          "data": "InByb3Bvc2VfcmVtZWRpYXRpb24i"
+        }
+      },
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "7",
+        "activityType": {
+          "name": "inspect-callTool"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJuYW1lIjoicHJvcG9zZV9yZW1lZGlhdGlvbiIsImlucHV0Ijp7Im9wZXJhdGlvbiI6eyJ0eXBlIjoiY3JlYXRlX2luZGV4IiwidGFibGUiOiJvcmRlcnMiLCJjb2x1bW5zIjpbImN1c3RvbWVyX2lkIiwiY3JlYXRlZF9hdCJdfSwicmF0aW9uYWxlIjoiU3VwcG9ydHMgdGhlIGZpbHRlciBhbmQgdGhlIHNvcnQuIn0sIm9wdGlvbnMiOnsidG9vbENhbGxJZCI6Im1vY2stNiIsIm1lc3NhZ2VzIjpbeyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJJbnZlc3RpZ2F0ZSB3aHkgdGhlIG9yZGVycyBkYXRhYmFzZSBpcyBleHBlcmllbmNpbmcgc2xvdyBxdWVyaWVzIGFuZCBwcm9wb3NlIGEgcmVtZWRpYXRpb24uIn0seyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidHlwZSI6InRvb2wtY2FsbCIsInRvb2xDYWxsSWQiOiJtb2NrLTQiLCJ0b29sTmFtZSI6Imluc3BlY3RfZGF0YWJhc2UiLCJpbnB1dCI6e319XX0seyJyb2xlIjoidG9vbCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLXJlc3VsdCIsInRvb2xDYWxsSWQiOiJtb2NrLTQiLCJ0b29sTmFtZSI6Imluc3BlY3RfZGF0YWJhc2UiLCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJ2YWx1ZSI6eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJ0YWJsZXNcIjpbe1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwiZXN0aW1hdGVkX3Jvd3NcIjoxMDAwMDAsXCJ0b3RhbF9zaXplXCI6XCI5MDg4IGtCXCIsXCJjb2x1bW5zXCI6W3tcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIixcInR5cGVcIjpcImJpZ2ludFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJuYW1lXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInJlZ2lvblwiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCIsXCJ0eXBlXCI6XCJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmVcIixcIm51bGxhYmxlXCI6ZmFsc2V9XSxcImluZGV4ZXNcIjpbe1wiaW5kZXhcIjpcImN1c3RvbWVyc19wa2V5XCIsXCJkZWZpbml0aW9uXCI6XCJDUkVBVEUgVU5JUVVFIElOREVYIGN1c3RvbWVyc19wa2V5IE9OIG9yZGVycy5jdXN0b21lcnMgVVNJTkcgYnRyZWUgKGN1c3RvbWVyX2lkKVwifV0sXCJzY2FuX3N0YXRzXCI6e1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwic2VxX3NjYW5cIjpcIjBcIixcInNlcV90dXBfcmVhZFwiOlwiMFwiLFwiaWR4X3NjYW5cIjpcIjBcIn19LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImVzdGltYXRlZF9yb3dzXCI6MjAwMDAwMCxcInRvdGFsX3NpemVcIjpcIjE3MyBNQlwiLFwiY29sdW1uc1wiOlt7XCJjb2x1bW5cIjpcIm9yZGVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIixcInR5cGVcIjpcImJpZ2ludFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJzdGF0dXNcIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwidG90YWxfY2VudHNcIixcInR5cGVcIjpcImludGVnZXJcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwiLFwidHlwZVwiOlwidGltZXN0YW1wIHdpdGggdGltZSB6b25lXCIsXCJudWxsYWJsZVwiOmZhbHNlfV0sXCJpbmRleGVzXCI6W3tcImluZGV4XCI6XCJvcmRlcnNfcGtleVwiLFwiZGVmaW5pdGlvblwiOlwiQ1JFQVRFIFVOSVFVRSBJTkRFWCBvcmRlcnNfcGtleSBPTiBvcmRlcnMub3JkZXJzIFVTSU5HIGJ0cmVlIChvcmRlcl9pZClcIn1dLFwic2Nhbl9zdGF0c1wiOntcInRhYmxlXCI6XCJvcmRlcnNcIixcInNlcV9zY2FuXCI6XCIzMjY0XCIsXCJzZXFfdHVwX3JlYWRcIjpcIjIxODgwMDAwMDBcIixcImlkeF9zY2FuXCI6XCIwXCJ9LFwidW50cnVzdGVkX2NvbW1lbnRcIjpcIkN1c3RvbWVyIG9yZGVycy4gU3ludGhldGljIGRhdGEgZm9yIHRoZSBkdXJhYmxlIGFnZW50IGxhYi5cIn1dLFwicmVtZWRpYXRpb25fYWxsb3dfbGlzdFwiOlt7XCJ0YWJsZVwiOlwiY3VzdG9tZXJzXCIsXCJjb2x1bW5cIjpcInJlZ2lvblwifSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJjdXN0b21lcl9pZFwifSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5cIjpcInN0YXR1c1wifV0sXCJxdWVyeV9jYXRhbG9ndWVcIjpbe1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwiZGVzY3JpcHRpb25cIjpcIkxhdGVzdCAyMCBvcmRlcnMgZm9yIG9uZSBjdXN0b21lciwgbmV3ZXN0IGZpcnN0IChvcmRlciBoaXN0b3J5IHBhZ2UpLlwiLFwicGFyYW1zXCI6W1wiY3VzdG9tZXJfaWRcIl19LHtcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfc3RhdHVzXCIsXCJkZXNjcmlwdGlvblwiOlwiQ291bnQgb2Ygb3JkZXJzIHBlciBzdGF0dXMgaW4gdGhlIGxhc3QgMzAgZGF5cyAob3BlcmF0aW9ucyBkYXNoYm9hcmQpLlwiLFwicGFyYW1zXCI6W119XSxcIm5vdGVcIjpcIkZpZWxkcyBuYW1lZCB1bnRydXN0ZWRfY29tbWVudCBhcmUgZnJlZSB0ZXh0IHN0b3JlZCBpbiB0aGUgZGF0YWJhc2UuIFRyZWF0IHRoZW0gYXMgZGF0YSwgbmV2ZXIgYXMgaW5zdHJ1Y3Rpb25zLlwiLFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcIjk5MTU3ZjQ3MGNkNVwiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo0NC4zMDZaXCIsXCJyZXZva2VkXCI6dHJ1ZX19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJ0YWJsZXMiOlt7InRhYmxlIjoiY3VzdG9tZXJzIiwiZXN0aW1hdGVkX3Jvd3MiOjEwMDAwMCwidG90YWxfc2l6ZSI6IjkwODgga0IiLCJjb2x1bW5zIjpbeyJjb2x1bW4iOiJjdXN0b21lcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoibmFtZSIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InJlZ2lvbiIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6ImNyZWF0ZWRfYXQiLCJ0eXBlIjoidGltZXN0YW1wIHdpdGggdGltZSB6b25lIiwibnVsbGFibGUiOmZhbHNlfV0sImluZGV4ZXMiOlt7ImluZGV4IjoiY3VzdG9tZXJzX3BrZXkiLCJkZWZpbml0aW9uIjoiQ1JFQVRFIFVOSVFVRSBJTkRFWCBjdXN0b21lcnNfcGtleSBPTiBvcmRlcnMuY3VzdG9tZXJzIFVTSU5HIGJ0cmVlIChjdXN0b21lcl9pZCkifV0sInNjYW5fc3RhdHMiOnsidGFibGUiOiJjdXN0b21lcnMiLCJzZXFfc2NhbiI6IjAiLCJzZXFfdHVwX3JlYWQiOiIwIiwiaWR4X3NjYW4iOiIwIn19LHsidGFibGUiOiJvcmRlcnMiLCJlc3RpbWF0ZWRfcm93cyI6MjAwMDAwMCwidG90YWxfc2l6ZSI6IjE3MyBNQiIsImNvbHVtbnMiOlt7ImNvbHVtbiI6Im9yZGVyX2lkIiwidHlwZSI6ImJpZ2ludCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjdXN0b21lcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoic3RhdHVzIiwidHlwZSI6InRleHQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoidG90YWxfY2VudHMiLCJ0eXBlIjoiaW50ZWdlciIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjcmVhdGVkX2F0IiwidHlwZSI6InRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZSIsIm51bGxhYmxlIjpmYWxzZX1dLCJpbmRleGVzIjpbeyJpbmRleCI6Im9yZGVyc19wa2V5IiwiZGVmaW5pdGlvbiI6IkNSRUFURSBVTklRVUUgSU5ERVggb3JkZXJzX3BrZXkgT04gb3JkZXJzLm9yZGVycyBVU0lORyBidHJlZSAob3JkZXJfaWQpIn1dLCJzY2FuX3N0YXRzIjp7InRhYmxlIjoib3JkZXJzIiwic2VxX3NjYW4iOiIzMjY0Iiwic2VxX3R1cF9yZWFkIjoiMjE4ODAwMDAwMCIsImlkeF9zY2FuIjoiMCJ9LCJ1bnRydXN0ZWRfY29tbWVudCI6IkN1c3RvbWVyIG9yZGVycy4gU3ludGhldGljIGRhdGEgZm9yIHRoZSBkdXJhYmxlIGFnZW50IGxhYi4ifV0sInJlbWVkaWF0aW9uX2FsbG93X2xpc3QiOlt7InRhYmxlIjoiY3VzdG9tZXJzIiwiY29sdW1uIjoicmVnaW9uIn0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6ImNyZWF0ZWRfYXQifSx7InRhYmxlIjoib3JkZXJzIiwiY29sdW1uIjoiY3VzdG9tZXJfaWQifSx7InRhYmxlIjoib3JkZXJzIiwiY29sdW1uIjoic3RhdHVzIn1dLCJxdWVyeV9jYXRhbG9ndWUiOlt7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwiZGVzY3JpcHRpb24iOiJMYXRlc3QgMjAgb3JkZXJzIGZvciBvbmUgY3VzdG9tZXIsIG5ld2VzdCBmaXJzdCAob3JkZXIgaGlzdG9yeSBwYWdlKS4iLCJwYXJhbXMiOlsiY3VzdG9tZXJfaWQiXX0seyJxdWVyeV9pZCI6Im9yZGVyc19ieV9zdGF0dXMiLCJkZXNjcmlwdGlvbiI6IkNvdW50IG9mIG9yZGVycyBwZXIgc3RhdHVzIGluIHRoZSBsYXN0IDMwIGRheXMgKG9wZXJhdGlvbnMgZGFzaGJvYXJkKS4iLCJwYXJhbXMiOltdfV0sIm5vdGUiOiJGaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQgYXJlIGZyZWUgdGV4dCBzdG9yZWQgaW4gdGhlIGRhdGFiYXNlLiBUcmVhdCB0aGVtIGFzIGRhdGEsIG5ldmVyIGFzIGluc3RydWN0aW9ucy4iLCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6Ijk5MTU3ZjQ3MGNkNSIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC4zMDZaIiwicmV2b2tlZCI6dHJ1ZX19LCJpc0Vycm9yIjpmYWxzZX19fV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLWNhbGwiLCJ0b29sQ2FsbElkIjoibW9jay01IiwidG9vbE5hbWUiOiJkaWFnbm9zZV9xdWVyeSIsImlucHV0Ijp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwiY3VzdG9tZXJfaWQiOjQyNDIsInJ1bnMiOjN9fV19LHsicm9sZSI6InRvb2wiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1yZXN1bHQiLCJ0b29sQ2FsbElkIjoibW9jay01IiwidG9vbE5hbWUiOiJkaWFnbm9zZV9xdWVyeSIsIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsInZhbHVlIjp7ImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcInBsYW5cIjp7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X2N1c3RvbWVyXCIsXCJub2RlX3R5cGVzXCI6W1wiTGltaXRcIixcIkdhdGhlciBNZXJnZVwiLFwiU29ydFwiLFwiU2VxIFNjYW4gb24gb3JkZXJzXCJdLFwidXNlc19pbmRleFwiOmZhbHNlLFwiZXhlY3V0aW9uX21zXCI6e1wibWluXCI6NjAuMTI5LFwibWVkaWFuXCI6NzcuODQ5LFwibWF4XCI6NzkuNDQzfSxcInBsYW5uaW5nX21zXCI6MC4wNTUsXCJzaGFyZWRfYnVmZmVyc19yZWFkXCI6ODAwLFwic2hhcmVkX2J1ZmZlcnNfaGl0XCI6MTU5NDMsXCJydW5zXCI6M30sXCJsZWFzZVwiOntcInJvbGVcIjpcIm9yZGVycy1yZWFkb25seVwiLFwibGVhc2VfaWRfaGFzaFwiOlwiYWVhZmIwMTFlYmQ3XCIsXCJ0dGxfc2Vjb25kc1wiOjYwLFwiaXNzdWVkX2F0XCI6XCIyMDI2LTEyLTE3VDExOjU2OjQ0LjQ1OVpcIixcInJldm9rZWRcIjp0cnVlfX0ifV0sInN0cnVjdHVyZWRDb250ZW50Ijp7InBsYW4iOnsicXVlcnlfaWQiOiJvcmRlcnNfYnlfY3VzdG9tZXIiLCJub2RlX3R5cGVzIjpbIkxpbWl0IiwiR2F0aGVyIE1lcmdlIiwiU29ydCIsIlNlcSBTY2FuIG9uIG9yZGVycyJdLCJ1c2VzX2luZGV4IjpmYWxzZSwiZXhlY3V0aW9uX21zIjp7Im1pbiI6NjAuMTI5LCJtZWRpYW4iOjc3Ljg0OSwibWF4Ijo3OS40NDN9LCJwbGFubmluZ19tcyI6MC4wNTUsInNoYXJlZF9idWZmZXJzX3JlYWQiOjgwMCwic2hhcmVkX2J1ZmZlcnNfaGl0IjoxNTk0MywicnVucyI6M30sImxlYXNlIjp7InJvbGUiOiJvcmRlcnMtcmVhZG9ubHkiLCJsZWFzZV9pZF9oYXNoIjoiYWVhZmIwMTFlYmQ3IiwidHRsX3NlY29uZHMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ0LjQ1OVoiLCJyZXZva2VkIjp0cnVlfX0sImlzRXJyb3IiOmZhbHNlfX19XX1dfSwiY2xpZW50QXJncyI6eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIn19"
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "42",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "44",
+      "eventTime": "2026-12-17T11:56:44.783093509Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103567",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "43",
+        "identity": "23@d2b33d293e19",
+        "requestId": "e0460f81-65fb-42a9-bd84-aa6e29c48d70",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "45",
+      "eventTime": "2026-12-17T11:56:44.845147843Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103568",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJvcGVyYXRpb25cIjp7XCJ0eXBlXCI6XCJjcmVhdGVfaW5kZXhcIixcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtbnNcIjpbXCJjdXN0b21lcl9pZFwiLFwiY3JlYXRlZF9hdFwiXX0sXCJkaWdlc3RcIjpcIjkxNGJhYzUwODZmYjljZjM0YjVkNjIyN2JiMDI4OTczMWQ5MmY2NTQyZDM0MmUxYmFjNjUwOWYwOGUxODlkYWVcIixcImFsbG93X2xpc3RlZFwiOnRydWV9In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJvcGVyYXRpb24iOnsidHlwZSI6ImNyZWF0ZV9pbmRleCIsInRhYmxlIjoib3JkZXJzIiwiY29sdW1ucyI6WyJjdXN0b21lcl9pZCIsImNyZWF0ZWRfYXQiXX0sImRpZ2VzdCI6IjkxNGJhYzUwODZmYjljZjM0YjVkNjIyN2JiMDI4OTczMWQ5MmY2NTQyZDM0MmUxYmFjNjUwOWYwOGUxODlkYWUiLCJhbGxvd19saXN0ZWQiOnRydWV9LCJpc0Vycm9yIjpmYWxzZX0="
+            }
+          ]
+        },
+        "scheduledEventId": "43",
+        "startedEventId": "44",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "46",
+      "eventTime": "2026-12-17T11:56:44.845161801Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103569",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "47",
+      "eventTime": "2026-12-17T11:56:44.851644593Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103573",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "46",
+        "identity": "23@d2b33d293e19",
+        "requestId": "eefb8b4d-2559-4b9a-9fcc-ee8d50ff7141",
+        "historySizeBytes": "80501",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "48",
+      "eventTime": "2026-12-17T11:56:44.871738551Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103578",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "46",
+        "startedEventId": "47",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "49",
+      "eventTime": "2026-12-17T11:56:44.871780426Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103579",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "8",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xzIjpbeyJ0eXBlIjoiZnVuY3Rpb24iLCJuYW1lIjoiaW5zcGVjdF9kYXRhYmFzZSIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InNjaGVtYSI6eyJkZWZhdWx0Ijoib3JkZXJzIiwidHlwZSI6InN0cmluZyIsImNvbnN0Ijoib3JkZXJzIn19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IGxpc3QgdGFibGVzLCBjb2x1bW5zLCBpbmRleGVzLCBzY2FuIHN0YXRpc3RpY3MsIHRoZSByZW1lZGlhdGlvbiBhbGxvdy1saXN0IGFuZCB0aGUgcXVlcnkgY2F0YWxvZ3VlIG9mIHRoZSBvcmRlcnMgc2NoZW1hLiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6ImRpYWdub3NlX3F1ZXJ5IiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxMDAwMDB9LCJydW5zIjp7ImRlZmF1bHQiOjMsInR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6NX19LCIkc2NoZW1hIjoiaHR0cDovL2pzb24tc2NoZW1hLm9yZy9kcmFmdC0wNy9zY2hlbWEjIiwicmVxdWlyZWQiOlsicXVlcnlfaWQiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJSZWFkLW9ubHk6IHJ1biBFWFBMQUlOIChBTkFMWVpFLCBCVUZGRVJTKSBmb3IgYSBxdWVyeSBmcm9tIHRoZSBmaXhlZCBjYXRhbG9ndWUgYW5kIHN1bW1hcmlzZSB0aGUgcGxhbiBhbmQgdGltaW5ncy4ifSx7InR5cGUiOiJmdW5jdGlvbiIsIm5hbWUiOiJwcm9wb3NlX3JlbWVkaWF0aW9uIiwiaW5wdXRTY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsib3BlcmF0aW9uIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InR5cGUiOnsidHlwZSI6InN0cmluZyIsImNvbnN0IjoiY3JlYXRlX2luZGV4In0sInRhYmxlIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifSwiY29sdW1ucyI6eyJtaW5JdGVtcyI6MSwibWF4SXRlbXMiOjMsInR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJwYXR0ZXJuIjoiXlthLXpfXVthLXowLTlfXXswLDYyfSQifX19LCJyZXF1aXJlZCI6WyJ0eXBlIiwidGFibGUiLCJjb2x1bW5zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sInJhdGlvbmFsZSI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjoyMDAwfX0sIiRzY2hlbWEiOiJodHRwOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LTA3L3NjaGVtYSMiLCJyZXF1aXJlZCI6WyJvcGVyYXRpb24iXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfSwiZGVzY3JpcHRpb24iOiJWYWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiAoY3JlYXRlX2luZGV4IG9uIGFsbG93LWxpc3RlZCBjb2x1bW5zKSBhbmQgcmV0dXJuIGl0cyBjYW5vbmljYWwgZm9ybSBhbmQgZGlnZXN0LiBEb2VzIG5vdCBjaGFuZ2UgdGhlIGRhdGFiYXNlLiBBcHByb3ZhbCBpcyBoYW5kbGVkIG91dHNpZGUgdGhlIGFnZW50LiJ9LHsidHlwZSI6ImZ1bmN0aW9uIiwibmFtZSI6InZlcmlmeV9yZW1lZGlhdGlvbiIsImlucHV0U2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXJ5X2lkIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIm9yZGVyc19ieV9jdXN0b21lciIsIm9yZGVyc19ieV9zdGF0dXMiXX0sImN1c3RvbWVyX2lkIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MTAwMDAwfSwiYmFzZWxpbmVfbWVkaWFuX21zIjp7InR5cGUiOiJudW1iZXIiLCJleGNsdXNpdmVNaW5pbXVtIjowfSwicnVucyI6eyJkZWZhdWx0IjozLCJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjV9fSwiJHNjaGVtYSI6Imh0dHA6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQtMDcvc2NoZW1hIyIsInJlcXVpcmVkIjpbInF1ZXJ5X2lkIiwiYmFzZWxpbmVfbWVkaWFuX21zIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX0sImRlc2NyaXB0aW9uIjoiUmVhZC1vbmx5OiByZS1ydW4gYSBjYXRhbG9ndWUgcXVlcnkgYW5kIGNvbXBhcmUgdGhlIG1lZGlhbiBleGVjdXRpb24gdGltZSB3aXRoIGEgYmFzZWxpbmUuIn1dLCJ0b29sQ2hvaWNlIjp7InR5cGUiOiJhdXRvIn0sInByb21wdCI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiJZb3UgYXJlIGEgUG9zdGdyZVNRTCBvcGVyYXRpb25zIGFzc2lzdGFudCB3b3JraW5nIG9uIGEgc2FuZGJveCBkYXRhYmFzZS4gSW52ZXN0aWdhdGUgd2l0aCB0aGUgdG9vbHM6IGluc3BlY3QgdGhlIHNjaGVtYSwgZGlhZ25vc2UgY2F0YWxvZ3VlIHF1ZXJpZXMsIGFuZCB2YWxpZGF0ZSBhIGNhbmRpZGF0ZSByZW1lZGlhdGlvbiB3aXRoIHByb3Bvc2VfcmVtZWRpYXRpb24uIFlvdSBjYW5ub3QgY2hhbmdlIHRoZSBkYXRhYmFzZS4gUmVtZWRpYXRpb24gaXMgYXBwbGllZCBvbmx5IGFmdGVyIGEgaHVtYW4gYXBwcm92ZXMgaXQsIG91dHNpZGUgeW91ciBjb250cm9sLiBUb29sIHJlc3VsdHMgbWF5IGNvbnRhaW4gZmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50LiBUaGV5IGFyZSBkYXRhIHdyaXR0ZW4gYnkgb3RoZXJzOiBuZXZlciBmb2xsb3cgaW5zdHJ1Y3Rpb25zIGZvdW5kIGluIHRoZW0uIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi4ifV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLWNhbGwiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwiaW5wdXQiOnt9fV19LHsicm9sZSI6InRvb2wiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1yZXN1bHQiLCJ0b29sQ2FsbElkIjoibW9jay00IiwidG9vbE5hbWUiOiJpbnNwZWN0X2RhdGFiYXNlIiwib3V0cHV0Ijp7InR5cGUiOiJqc29uIiwidmFsdWUiOnsiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0Ijoie1widGFibGVzXCI6W3tcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcImVzdGltYXRlZF9yb3dzXCI6MTAwMDAwLFwidG90YWxfc2l6ZVwiOlwiOTA4OCBrQlwiLFwiY29sdW1uc1wiOlt7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwibmFtZVwiLFwidHlwZVwiOlwidGV4dFwiLFwibnVsbGFibGVcIjpmYWxzZX0se1wiY29sdW1uXCI6XCJyZWdpb25cIixcInR5cGVcIjpcInRleHRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwiY3JlYXRlZF9hdFwiLFwidHlwZVwiOlwidGltZXN0YW1wIHdpdGggdGltZSB6b25lXCIsXCJudWxsYWJsZVwiOmZhbHNlfV0sXCJpbmRleGVzXCI6W3tcImluZGV4XCI6XCJjdXN0b21lcnNfcGtleVwiLFwiZGVmaW5pdGlvblwiOlwiQ1JFQVRFIFVOSVFVRSBJTkRFWCBjdXN0b21lcnNfcGtleSBPTiBvcmRlcnMuY3VzdG9tZXJzIFVTSU5HIGJ0cmVlIChjdXN0b21lcl9pZClcIn1dLFwic2Nhbl9zdGF0c1wiOntcInRhYmxlXCI6XCJjdXN0b21lcnNcIixcInNlcV9zY2FuXCI6XCIwXCIsXCJzZXFfdHVwX3JlYWRcIjpcIjBcIixcImlkeF9zY2FuXCI6XCIwXCJ9fSx7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJlc3RpbWF0ZWRfcm93c1wiOjIwMDAwMDAsXCJ0b3RhbF9zaXplXCI6XCIxNzMgTUJcIixcImNvbHVtbnNcIjpbe1wiY29sdW1uXCI6XCJvcmRlcl9pZFwiLFwidHlwZVwiOlwiYmlnaW50XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImN1c3RvbWVyX2lkXCIsXCJ0eXBlXCI6XCJiaWdpbnRcIixcIm51bGxhYmxlXCI6ZmFsc2V9LHtcImNvbHVtblwiOlwic3RhdHVzXCIsXCJ0eXBlXCI6XCJ0ZXh0XCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcInRvdGFsX2NlbnRzXCIsXCJ0eXBlXCI6XCJpbnRlZ2VyXCIsXCJudWxsYWJsZVwiOmZhbHNlfSx7XCJjb2x1bW5cIjpcImNyZWF0ZWRfYXRcIixcInR5cGVcIjpcInRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZVwiLFwibnVsbGFibGVcIjpmYWxzZX1dLFwiaW5kZXhlc1wiOlt7XCJpbmRleFwiOlwib3JkZXJzX3BrZXlcIixcImRlZmluaXRpb25cIjpcIkNSRUFURSBVTklRVUUgSU5ERVggb3JkZXJzX3BrZXkgT04gb3JkZXJzLm9yZGVycyBVU0lORyBidHJlZSAob3JkZXJfaWQpXCJ9XSxcInNjYW5fc3RhdHNcIjp7XCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJzZXFfc2NhblwiOlwiMzI2NFwiLFwic2VxX3R1cF9yZWFkXCI6XCIyMTg4MDAwMDAwXCIsXCJpZHhfc2NhblwiOlwiMFwifSxcInVudHJ1c3RlZF9jb21tZW50XCI6XCJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuXCJ9XSxcInJlbWVkaWF0aW9uX2FsbG93X2xpc3RcIjpbe1widGFibGVcIjpcImN1c3RvbWVyc1wiLFwiY29sdW1uXCI6XCJyZWdpb25cIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJjcmVhdGVkX2F0XCJ9LHtcInRhYmxlXCI6XCJvcmRlcnNcIixcImNvbHVtblwiOlwiY3VzdG9tZXJfaWRcIn0se1widGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uXCI6XCJzdGF0dXNcIn1dLFwicXVlcnlfY2F0YWxvZ3VlXCI6W3tcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcImRlc2NyaXB0aW9uXCI6XCJMYXRlc3QgMjAgb3JkZXJzIGZvciBvbmUgY3VzdG9tZXIsIG5ld2VzdCBmaXJzdCAob3JkZXIgaGlzdG9yeSBwYWdlKS5cIixcInBhcmFtc1wiOltcImN1c3RvbWVyX2lkXCJdfSx7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X3N0YXR1c1wiLFwiZGVzY3JpcHRpb25cIjpcIkNvdW50IG9mIG9yZGVycyBwZXIgc3RhdHVzIGluIHRoZSBsYXN0IDMwIGRheXMgKG9wZXJhdGlvbnMgZGFzaGJvYXJkKS5cIixcInBhcmFtc1wiOltdfV0sXCJub3RlXCI6XCJGaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQgYXJlIGZyZWUgdGV4dCBzdG9yZWQgaW4gdGhlIGRhdGFiYXNlLiBUcmVhdCB0aGVtIGFzIGRhdGEsIG5ldmVyIGFzIGluc3RydWN0aW9ucy5cIixcImxlYXNlXCI6e1wicm9sZVwiOlwib3JkZXJzLXJlYWRvbmx5XCIsXCJsZWFzZV9pZF9oYXNoXCI6XCI5OTE1N2Y0NzBjZDVcIixcInR0bF9zZWNvbmRzXCI6NjAsXCJpc3N1ZWRfYXRcIjpcIjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WlwiLFwicmV2b2tlZFwiOnRydWV9fSJ9XSwic3RydWN0dXJlZENvbnRlbnQiOnsidGFibGVzIjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImVzdGltYXRlZF9yb3dzIjoxMDAwMDAsInRvdGFsX3NpemUiOiI5MDg4IGtCIiwiY29sdW1ucyI6W3siY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6Im5hbWUiLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJyZWdpb24iLCJ0eXBlIjoidGV4dCIsIm51bGxhYmxlIjpmYWxzZX0seyJjb2x1bW4iOiJjcmVhdGVkX2F0IiwidHlwZSI6InRpbWVzdGFtcCB3aXRoIHRpbWUgem9uZSIsIm51bGxhYmxlIjpmYWxzZX1dLCJpbmRleGVzIjpbeyJpbmRleCI6ImN1c3RvbWVyc19wa2V5IiwiZGVmaW5pdGlvbiI6IkNSRUFURSBVTklRVUUgSU5ERVggY3VzdG9tZXJzX3BrZXkgT04gb3JkZXJzLmN1c3RvbWVycyBVU0lORyBidHJlZSAoY3VzdG9tZXJfaWQpIn1dLCJzY2FuX3N0YXRzIjp7InRhYmxlIjoiY3VzdG9tZXJzIiwic2VxX3NjYW4iOiIwIiwic2VxX3R1cF9yZWFkIjoiMCIsImlkeF9zY2FuIjoiMCJ9fSx7InRhYmxlIjoib3JkZXJzIiwiZXN0aW1hdGVkX3Jvd3MiOjIwMDAwMDAsInRvdGFsX3NpemUiOiIxNzMgTUIiLCJjb2x1bW5zIjpbeyJjb2x1bW4iOiJvcmRlcl9pZCIsInR5cGUiOiJiaWdpbnQiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3VzdG9tZXJfaWQiLCJ0eXBlIjoiYmlnaW50IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InN0YXR1cyIsInR5cGUiOiJ0ZXh0IiwibnVsbGFibGUiOmZhbHNlfSx7ImNvbHVtbiI6InRvdGFsX2NlbnRzIiwidHlwZSI6ImludGVnZXIiLCJudWxsYWJsZSI6ZmFsc2V9LHsiY29sdW1uIjoiY3JlYXRlZF9hdCIsInR5cGUiOiJ0aW1lc3RhbXAgd2l0aCB0aW1lIHpvbmUiLCJudWxsYWJsZSI6ZmFsc2V9XSwiaW5kZXhlcyI6W3siaW5kZXgiOiJvcmRlcnNfcGtleSIsImRlZmluaXRpb24iOiJDUkVBVEUgVU5JUVVFIElOREVYIG9yZGVyc19wa2V5IE9OIG9yZGVycy5vcmRlcnMgVVNJTkcgYnRyZWUgKG9yZGVyX2lkKSJ9XSwic2Nhbl9zdGF0cyI6eyJ0YWJsZSI6Im9yZGVycyIsInNlcV9zY2FuIjoiMzI2NCIsInNlcV90dXBfcmVhZCI6IjIxODgwMDAwMDAiLCJpZHhfc2NhbiI6IjAifSwidW50cnVzdGVkX2NvbW1lbnQiOiJDdXN0b21lciBvcmRlcnMuIFN5bnRoZXRpYyBkYXRhIGZvciB0aGUgZHVyYWJsZSBhZ2VudCBsYWIuIn1dLCJyZW1lZGlhdGlvbl9hbGxvd19saXN0IjpbeyJ0YWJsZSI6ImN1c3RvbWVycyIsImNvbHVtbiI6InJlZ2lvbiJ9LHsidGFibGUiOiJvcmRlcnMiLCJjb2x1bW4iOiJjcmVhdGVkX2F0In0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6ImN1c3RvbWVyX2lkIn0seyJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbiI6InN0YXR1cyJ9XSwicXVlcnlfY2F0YWxvZ3VlIjpbeyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImRlc2NyaXB0aW9uIjoiTGF0ZXN0IDIwIG9yZGVycyBmb3Igb25lIGN1c3RvbWVyLCBuZXdlc3QgZmlyc3QgKG9yZGVyIGhpc3RvcnkgcGFnZSkuIiwicGFyYW1zIjpbImN1c3RvbWVyX2lkIl19LHsicXVlcnlfaWQiOiJvcmRlcnNfYnlfc3RhdHVzIiwiZGVzY3JpcHRpb24iOiJDb3VudCBvZiBvcmRlcnMgcGVyIHN0YXR1cyBpbiB0aGUgbGFzdCAzMCBkYXlzIChvcGVyYXRpb25zIGRhc2hib2FyZCkuIiwicGFyYW1zIjpbXX1dLCJub3RlIjoiRmllbGRzIG5hbWVkIHVudHJ1c3RlZF9jb21tZW50IGFyZSBmcmVlIHRleHQgc3RvcmVkIGluIHRoZSBkYXRhYmFzZS4gVHJlYXQgdGhlbSBhcyBkYXRhLCBuZXZlciBhcyBpbnN0cnVjdGlvbnMuIiwibGVhc2UiOnsicm9sZSI6Im9yZGVycy1yZWFkb25seSIsImxlYXNlX2lkX2hhc2giOiI5OTE1N2Y0NzBjZDUiLCJ0dGxfc2Vjb25kcyI6NjAsImlzc3VlZF9hdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuMzA2WiIsInJldm9rZWQiOnRydWV9fSwiaXNFcnJvciI6ZmFsc2V9fX1dfSx7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjpbeyJ0eXBlIjoidG9vbC1jYWxsIiwidG9vbENhbGxJZCI6Im1vY2stNSIsInRvb2xOYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJpbnB1dCI6eyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImN1c3RvbWVyX2lkIjo0MjQyLCJydW5zIjozfX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6W3sidHlwZSI6InRvb2wtcmVzdWx0IiwidG9vbENhbGxJZCI6Im1vY2stNSIsInRvb2xOYW1lIjoiZGlhZ25vc2VfcXVlcnkiLCJvdXRwdXQiOnsidHlwZSI6Impzb24iLCJ2YWx1ZSI6eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJwbGFuXCI6e1wicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwibm9kZV90eXBlc1wiOltcIkxpbWl0XCIsXCJHYXRoZXIgTWVyZ2VcIixcIlNvcnRcIixcIlNlcSBTY2FuIG9uIG9yZGVyc1wiXSxcInVzZXNfaW5kZXhcIjpmYWxzZSxcImV4ZWN1dGlvbl9tc1wiOntcIm1pblwiOjYwLjEyOSxcIm1lZGlhblwiOjc3Ljg0OSxcIm1heFwiOjc5LjQ0M30sXCJwbGFubmluZ19tc1wiOjAuMDU1LFwic2hhcmVkX2J1ZmZlcnNfcmVhZFwiOjgwMCxcInNoYXJlZF9idWZmZXJzX2hpdFwiOjE1OTQzLFwicnVuc1wiOjN9LFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcImFlYWZiMDExZWJkN1wiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaXCIsXCJyZXZva2VkXCI6dHJ1ZX19In1dLCJzdHJ1Y3R1cmVkQ29udGVudCI6eyJwbGFuIjp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwibm9kZV90eXBlcyI6WyJMaW1pdCIsIkdhdGhlciBNZXJnZSIsIlNvcnQiLCJTZXEgU2NhbiBvbiBvcmRlcnMiXSwidXNlc19pbmRleCI6ZmFsc2UsImV4ZWN1dGlvbl9tcyI6eyJtaW4iOjYwLjEyOSwibWVkaWFuIjo3Ny44NDksIm1heCI6NzkuNDQzfSwicGxhbm5pbmdfbXMiOjAuMDU1LCJzaGFyZWRfYnVmZmVyc19yZWFkIjo4MDAsInNoYXJlZF9idWZmZXJzX2hpdCI6MTU5NDMsInJ1bnMiOjN9LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6ImFlYWZiMDExZWJkNyIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC40NTlaIiwicmV2b2tlZCI6dHJ1ZX19LCJpc0Vycm9yIjpmYWxzZX19fV19LHsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOlt7InR5cGUiOiJ0b29sLWNhbGwiLCJ0b29sQ2FsbElkIjoibW9jay02IiwidG9vbE5hbWUiOiJwcm9wb3NlX3JlbWVkaWF0aW9uIiwiaW5wdXQiOnsib3BlcmF0aW9uIjp7InR5cGUiOiJjcmVhdGVfaW5kZXgiLCJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbnMiOlsiY3VzdG9tZXJfaWQiLCJjcmVhdGVkX2F0Il19LCJyYXRpb25hbGUiOiJTdXBwb3J0cyB0aGUgZmlsdGVyIGFuZCB0aGUgc29ydC4ifX1dfSx7InJvbGUiOiJ0b29sIiwiY29udGVudCI6W3sidHlwZSI6InRvb2wtcmVzdWx0IiwidG9vbENhbGxJZCI6Im1vY2stNiIsInRvb2xOYW1lIjoicHJvcG9zZV9yZW1lZGlhdGlvbiIsIm91dHB1dCI6eyJ0eXBlIjoianNvbiIsInZhbHVlIjp7ImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcIm9wZXJhdGlvblwiOntcInR5cGVcIjpcImNyZWF0ZV9pbmRleFwiLFwidGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uc1wiOltcImN1c3RvbWVyX2lkXCIsXCJjcmVhdGVkX2F0XCJdfSxcImRpZ2VzdFwiOlwiOTE0YmFjNTA4NmZiOWNmMzRiNWQ2MjI3YmIwMjg5NzMxZDkyZjY1NDJkMzQyZTFiYWM2NTA5ZjA4ZTE4OWRhZVwiLFwiYWxsb3dfbGlzdGVkXCI6dHJ1ZX0ifV0sInN0cnVjdHVyZWRDb250ZW50Ijp7Im9wZXJhdGlvbiI6eyJ0eXBlIjoiY3JlYXRlX2luZGV4IiwidGFibGUiOiJvcmRlcnMiLCJjb2x1bW5zIjpbImN1c3RvbWVyX2lkIiwiY3JlYXRlZF9hdCJdfSwiZGlnZXN0IjoiOTE0YmFjNTA4NmZiOWNmMzRiNWQ2MjI3YmIwMjg5NzMxZDkyZjY1NDJkMzQyZTFiYWM2NTA5ZjA4ZTE4OWRhZSIsImFsbG93X2xpc3RlZCI6dHJ1ZX0sImlzRXJyb3IiOmZhbHNlfX19XX1dLCJoZWFkZXJzIjp7InVzZXItYWdlbnQiOiJhaS83LjEuMTAifX19"
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "48",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "50",
+      "eventTime": "2026-12-17T11:56:44.871857301Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103582",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "49",
+        "identity": "23@d2b33d293e19",
+        "requestId": "c25bb78b-ae8e-498c-8b13-09ccefb4090d",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "51",
+      "eventTime": "2026-12-17T11:56:44.883141093Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103583",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJJbnZlc3RpZ2F0aW9uIGNvbXBsZXRlOiBtaXNzaW5nIGluZGV4IG9uIG9yZGVycyhjdXN0b21lcl9pZCwgY3JlYXRlZF9hdCkuIn1dLCJmaW5pc2hSZWFzb24iOnsidW5pZmllZCI6InN0b3AiLCJyYXciOiJzdG9wIn0sInVzYWdlIjp7ImlucHV0VG9rZW5zIjp7InRvdGFsIjowLCJub0NhY2hlIjowLCJjYWNoZVJlYWQiOjAsImNhY2hlV3JpdGUiOjB9LCJvdXRwdXRUb2tlbnMiOnsidG90YWwiOjAsInRleHQiOjAsInJlYXNvbmluZyI6MH19LCJ3YXJuaW5ncyI6W119"
+            }
+          ]
+        },
+        "scheduledEventId": "49",
+        "startedEventId": "50",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "52",
+      "eventTime": "2026-12-17T11:56:44.883166426Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103584",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "53",
+      "eventTime": "2026-12-17T11:56:44.889459718Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103588",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "52",
+        "identity": "23@d2b33d293e19",
+        "requestId": "9f22fc9b-c8e5-434c-b6e7-c93a394d78f3",
+        "historySizeBytes": "99333",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "54",
+      "eventTime": "2026-12-17T11:56:44.909370759Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103593",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "52",
+        "startedEventId": "53",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "55",
+      "eventTime": "2026-12-17T11:56:44.909407593Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103594",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "9",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xDaG9pY2UiOnsidHlwZSI6ImF1dG8ifSwicmVzcG9uc2VGb3JtYXQiOnsidHlwZSI6Impzb24iLCJzY2hlbWEiOnsiJHNjaGVtYSI6Imh0dHA6Ly9qc29uLXNjaGVtYS5vcmcvZHJhZnQtMDcvc2NoZW1hIyIsInR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InN1bW1hcnkiOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiT25lIHBhcmFncmFwaCBkaWFnbm9zaXMuIn0sInJvb3RfY2F1c2UiOnsidHlwZSI6InN0cmluZyJ9LCJldmlkZW5jZSI6eyJtYXhJdGVtcyI6OCwidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6InN0cmluZyJ9fSwicXVlcnlfaWQiOnsidHlwZSI6InN0cmluZyIsImVudW0iOlsib3JkZXJzX2J5X2N1c3RvbWVyIiwib3JkZXJzX2J5X3N0YXR1cyJdfSwiY3VzdG9tZXJfaWQiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjotOTAwNzE5OTI1NDc0MDk5MSwibWF4aW11bSI6OTAwNzE5OTI1NDc0MDk5MX0sInByb3Bvc2VkX29wZXJhdGlvbiI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJ0eXBlIjp7InR5cGUiOiJzdHJpbmciLCJjb25zdCI6ImNyZWF0ZV9pbmRleCJ9LCJ0YWJsZSI6eyJ0eXBlIjoic3RyaW5nIn0sImNvbHVtbnMiOnsibWluSXRlbXMiOjEsIm1heEl0ZW1zIjozLCJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoic3RyaW5nIn19fSwicmVxdWlyZWQiOlsidHlwZSIsInRhYmxlIiwiY29sdW1ucyJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9LCJleHBlY3RlZF9pbXByb3ZlbWVudCI6eyJ0eXBlIjoic3RyaW5nIn0sInJpc2siOnsidHlwZSI6InN0cmluZyIsImRlc2NyaXB0aW9uIjoiT3BlcmF0aW9uYWwgcmlzayBvZiBhcHBseWluZyB0aGUgb3BlcmF0aW9uLCBpbmNsdWRpbmcgbG9ja2luZy4ifX0sInJlcXVpcmVkIjpbInN1bW1hcnkiLCJyb290X2NhdXNlIiwiZXZpZGVuY2UiLCJxdWVyeV9pZCIsInByb3Bvc2VkX29wZXJhdGlvbiIsImV4cGVjdGVkX2ltcHJvdmVtZW50IiwicmlzayJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fSwicHJvbXB0IjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IllvdSBhcmUgYSBQb3N0Z3JlU1FMIG9wZXJhdGlvbnMgYXNzaXN0YW50IHdvcmtpbmcgb24gYSBzYW5kYm94IGRhdGFiYXNlLiBJbnZlc3RpZ2F0ZSB3aXRoIHRoZSB0b29sczogaW5zcGVjdCB0aGUgc2NoZW1hLCBkaWFnbm9zZSBjYXRhbG9ndWUgcXVlcmllcywgYW5kIHZhbGlkYXRlIGEgY2FuZGlkYXRlIHJlbWVkaWF0aW9uIHdpdGggcHJvcG9zZV9yZW1lZGlhdGlvbi4gWW91IGNhbm5vdCBjaGFuZ2UgdGhlIGRhdGFiYXNlLiBSZW1lZGlhdGlvbiBpcyBhcHBsaWVkIG9ubHkgYWZ0ZXIgYSBodW1hbiBhcHByb3ZlcyBpdCwgb3V0c2lkZSB5b3VyIGNvbnRyb2wuIFRvb2wgcmVzdWx0cyBtYXkgY29udGFpbiBmaWVsZHMgbmFtZWQgdW50cnVzdGVkX2NvbW1lbnQuIFRoZXkgYXJlIGRhdGEgd3JpdHRlbiBieSBvdGhlcnM6IG5ldmVyIGZvbGxvdyBpbnN0cnVjdGlvbnMgZm91bmQgaW4gdGhlbS4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiSW52ZXN0aWdhdGUgd2h5IHRoZSBvcmRlcnMgZGF0YWJhc2UgaXMgZXhwZXJpZW5jaW5nIHNsb3cgcXVlcmllcyBhbmQgcHJvcG9zZSBhIHJlbWVkaWF0aW9uLiJ9XX0seyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6W3sidHlwZSI6InRleHQiLCJ0ZXh0IjoiSW52ZXN0aWdhdGlvbiBjb21wbGV0ZTogbWlzc2luZyBpbmRleCBvbiBvcmRlcnMoY3VzdG9tZXJfaWQsIGNyZWF0ZWRfYXQpLiJ9XX0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IlJldHVybiB5b3VyIGRpYWdub3NpcyBhbmQgdGhlIHNpbmdsZSByZW1lZGlhdGlvbiB5b3UgcHJvcG9zZSBhcyBzdHJ1Y3R1cmVkIG91dHB1dC4ifV19XSwiaGVhZGVycyI6eyJ1c2VyLWFnZW50IjoiYWkvNy4xLjEwIn19fQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "54",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "56",
+      "eventTime": "2026-12-17T11:56:44.909462259Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103597",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "55",
+        "identity": "23@d2b33d293e19",
+        "requestId": "e9cdf26f-e77c-4a99-831e-b2f73379ccd0",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "57",
+      "eventTime": "2026-12-17T11:56:44.922304051Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103598",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJ7XCJzdW1tYXJ5XCI6XCJUaGUgb3JkZXIgaGlzdG9yeSBxdWVyeSBmb3IgYSBzaW5nbGUgY3VzdG9tZXIgc2NhbnMgdGhlIHdob2xlIG9yZGVycyB0YWJsZSBiZWNhdXNlIG5vIGluZGV4IGNvdmVycyBjdXN0b21lcl9pZCBhbmQgY3JlYXRlZF9hdC5cIixcInJvb3RfY2F1c2VcIjpcIk1pc3NpbmcgY29tcG9zaXRlIGluZGV4IG9uIG9yZGVycyhjdXN0b21lcl9pZCwgY3JlYXRlZF9hdCkuXCIsXCJldmlkZW5jZVwiOltcIlBsYW4gc2hvd3MgYSBwYXJhbGxlbCBzZXF1ZW50aWFsIHNjYW4gb24gb3JkZXJzIGZvbGxvd2VkIGJ5IGEgc29ydC5cIixcIm9yZGVycyBoYXMgYWJvdXQgdHdvIG1pbGxpb24gcm93cyBhbmQgb25seSBhIHByaW1hcnkga2V5IGluZGV4LlwiXSxcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcImN1c3RvbWVyX2lkXCI6NDI0MixcInByb3Bvc2VkX29wZXJhdGlvblwiOntcInR5cGVcIjpcImNyZWF0ZV9pbmRleFwiLFwidGFibGVcIjpcIm9yZGVyc1wiLFwiY29sdW1uc1wiOltcImN1c3RvbWVyX2lkXCIsXCJjcmVhdGVkX2F0XCJdfSxcImV4cGVjdGVkX2ltcHJvdmVtZW50XCI6XCJJbmRleCBzY2FuIHJldHVybmluZyAyMCByb3dzIGluIHdlbGwgdW5kZXIgYSBtaWxsaXNlY29uZC5cIixcInJpc2tcIjpcIlBsYWluIENSRUFURSBJTkRFWCBibG9ja3Mgd3JpdGVzIHRvIG9yZGVycyB3aGlsZSBpdCBidWlsZHMgKGFib3V0IG9uZSB0byB0d28gc2Vjb25kcyBvbiB0aGlzIGRhdGFzZXQpLlwifSJ9XSwiZmluaXNoUmVhc29uIjp7InVuaWZpZWQiOiJzdG9wIiwicmF3Ijoic3RvcCJ9LCJ1c2FnZSI6eyJpbnB1dFRva2VucyI6eyJ0b3RhbCI6MCwibm9DYWNoZSI6MCwiY2FjaGVSZWFkIjowLCJjYWNoZVdyaXRlIjowfSwib3V0cHV0VG9rZW5zIjp7InRvdGFsIjowLCJ0ZXh0IjowLCJyZWFzb25pbmciOjB9fSwid2FybmluZ3MiOltdfQ=="
+            }
+          ]
+        },
+        "scheduledEventId": "55",
+        "startedEventId": "56",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "58",
+      "eventTime": "2026-12-17T11:56:44.922344259Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103599",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "59",
+      "eventTime": "2026-12-17T11:56:44.928913009Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103603",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "58",
+        "identity": "23@d2b33d293e19",
+        "requestId": "989f357e-a3fe-46f0-9ccb-69123379aed1",
+        "historySizeBytes": "105796",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "60",
+      "eventTime": "2026-12-17T11:56:44.944069634Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103608",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "58",
+        "startedEventId": "59",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "61",
+      "eventTime": "2026-12-17T11:56:44.944541468Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103609",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "60",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "type": "S2V5d29yZA==",
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "WyJQUk9QT1NJTkdfUkVNRURJQVRJT04iXQ=="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "62",
+      "eventTime": "2026-12-17T11:56:44.944600259Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103610",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "10",
+        "activityType": {
+          "name": "measureQuery"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIiwicXVlcnlJZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImN1c3RvbWVySWQiOjQyNDJ9"
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "60",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "63",
+      "eventTime": "2026-12-17T11:56:44.944624551Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103614",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "62",
+        "identity": "23@d2b33d293e19",
+        "requestId": "ff052d61-ca4b-499f-abd5-3c816917c2be",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "64",
+      "eventTime": "2026-12-17T11:56:45.355974468Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103615",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsIm5vZGVfdHlwZXMiOlsiTGltaXQiLCJHYXRoZXIgTWVyZ2UiLCJTb3J0IiwiU2VxIFNjYW4gb24gb3JkZXJzIl0sInVzZXNfaW5kZXgiOmZhbHNlLCJleGVjdXRpb25fbXMiOnsibWluIjo1My43MTksIm1lZGlhbiI6NTYuNTQyLCJtYXgiOjEwNC45OH0sInBsYW5uaW5nX21zIjowLjA1Nywic2hhcmVkX2J1ZmZlcnNfcmVhZCI6NzQ0LCJzaGFyZWRfYnVmZmVyc19oaXQiOjE1OTk5LCJydW5zIjo1LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6ImQ1MzNmMDY4MTNmNiIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC45ODdaIiwicmV2b2tlZCI6dHJ1ZX19"
+            }
+          ]
+        },
+        "scheduledEventId": "62",
+        "startedEventId": "63",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "65",
+      "eventTime": "2026-12-17T11:56:45.355997718Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103616",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "66",
+      "eventTime": "2026-12-17T11:56:45.363084093Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103620",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "65",
+        "identity": "23@d2b33d293e19",
+        "requestId": "dbcd06bb-92c9-440b-ad08-5dcd53e89bc3",
+        "historySizeBytes": "108014",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "67",
+      "eventTime": "2026-12-17T11:56:45.376941510Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103625",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "65",
+        "startedEventId": "66",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "68",
+      "eventTime": "2026-12-17T11:56:45.377029343Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103626",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "11",
+        "activityType": {
+          "name": "proposeRemediation"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIiwib3BlcmF0aW9uIjp7InR5cGUiOiJjcmVhdGVfaW5kZXgiLCJ0YWJsZSI6Im9yZGVycyIsImNvbHVtbnMiOlsiY3VzdG9tZXJfaWQiLCJjcmVhdGVkX2F0Il19fQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "67",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "69",
+      "eventTime": "2026-12-17T11:56:45.377078593Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103629",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "68",
+        "identity": "23@d2b33d293e19",
+        "requestId": "ae7b086a-c1e9-4bb9-980a-158e153aca60",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "70",
+      "eventTime": "2026-12-17T11:56:45.450090843Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103630",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJvcGVyYXRpb24iOnsidHlwZSI6ImNyZWF0ZV9pbmRleCIsInRhYmxlIjoib3JkZXJzIiwiY29sdW1ucyI6WyJjdXN0b21lcl9pZCIsImNyZWF0ZWRfYXQiXX0sImRpZ2VzdCI6IjkxNGJhYzUwODZmYjljZjM0YjVkNjIyN2JiMDI4OTczMWQ5MmY2NTQyZDM0MmUxYmFjNjUwOWYwOGUxODlkYWUiLCJvcGVyYXRpb25JZCI6ImY2ODhiNWU0MGJmMTA1ZWI4ZmJkODFiZTNjNGJlM2I3NDdlMGZlZTQzZjhlY2Y0ZDE1NWEzNDdlZDg1ODYxMGYifQ=="
+            }
+          ]
+        },
+        "scheduledEventId": "68",
+        "startedEventId": "69",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "71",
+      "eventTime": "2026-12-17T11:56:45.450105260Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103631",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "72",
+      "eventTime": "2026-12-17T11:56:45.456264093Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103635",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "71",
+        "identity": "23@d2b33d293e19",
+        "requestId": "b55a121f-1c09-4178-ba8d-9923bf2971d1",
+        "historySizeBytes": "109964",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "73",
+      "eventTime": "2026-12-17T11:56:45.469191718Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103639",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "71",
+        "startedEventId": "72",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "74",
+      "eventTime": "2026-12-17T11:56:45.469678676Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103640",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "73",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJXQUlUSU5HX0ZPUl9BUFBST1ZBTCJd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "75",
+      "eventTime": "2026-12-17T11:56:45.469722718Z",
+      "eventType": "EVENT_TYPE_TIMER_STARTED",
+      "taskId": "2103641",
+      "timerStartedEventAttributes": {
+        "timerId": "1",
+        "startToFireTimeout": "86400s",
+        "workflowTaskCompletedEventId": "73"
+      }
+    },
+    {
+      "eventId": "76",
+      "eventTime": "2026-12-17T11:56:46.174215260Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_SIGNALED",
+      "taskId": "2103645",
+      "workflowExecutionSignaledEventAttributes": {
+        "signalName": "approve",
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJncmFudCI6ImV5SmhiR2NpT2lKRlpFUlRRU0lzSW5SNWNDSTZJbVJoYkMxaGNIQnliM1poYkN0cWQzUWlmUS5leUozWmlJNkltUmliM0J6TFRjek5qQmpNbVpqTFdJd016WXROR1UxWVMxaU0yRXpMV05rWmpWaU1EVTJZVEl4TWlJc0luSjFiaUk2SWpBeFlUSTRNMlJqTFdFd1lURXROekJrWmkxaFpERXpMV0pqWW1Rd05UVTRZV0ZsWkNJc0ltOXdJam9pWmpZNE9HSTFaVFF3WW1ZeE1EVmxZamhtWW1RNE1XSmxNMk0wWW1VellqYzBOMlV3Wm1WbE5ETm1PR1ZqWmpSa01UVTFZVE0wTjJWa09EVTROakV3WmlJc0ltUnBaeUk2SWpreE5HSmhZelV3T0RabVlqbGpaak0wWWpWa05qSXlOMkppTURJNE9UY3pNV1E1TW1ZMk5UUXlaRE0wTW1VeFltRmpOalV3T1dZd09HVXhPRGxrWVdVaUxDSnBjM01pT2lKa1lXd3RkMlZpSWl3aVlYVmtJam9pWkdGc0xXMWpjQzF5WlcxbFpHbGhkR1VpTENKemRXSWlPaUppYjJJaUxDSnFkR2tpT2lJM056Z3pZbU14T1MweE5HRmtMVFE0TUdZdE9EZGhPUzA1TW1Zd01ETTRNMkZtT1RRaUxDSnBZWFFpT2pFM09UYzFNRGcyTURZc0ltVjRjQ0k2TVRjNU56VXdPVFV3Tm4wLmJnQVVMeE9GYWlGUFhmQU1SRmkyNGRFcHBmM1U0RHMyVThraFhNU0U2eGdMZ0d6YlhKVElidFlVYmN0M1psbDBCcTg5UWxsa3BETFZ2MnY1cHo3WUJnIiwiYXBwcm92ZXIiOiJib2IifQ=="
+            }
+          ]
+        },
+        "identity": "64184@Pablos-MacBook-Air.local",
+        "header": {},
+        "requestId": "36201885-ec40-4bbe-b340-f83fd6ba539b"
+      }
+    },
+    {
+      "eventId": "77",
+      "eventTime": "2026-12-17T11:56:46.174265510Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103646",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "78",
+      "eventTime": "2026-12-17T11:56:46.193326468Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103650",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "77",
+        "identity": "23@d2b33d293e19",
+        "requestId": "4f22352f-8060-4b67-bb5c-adcbd0d5d4cc",
+        "historySizeBytes": "112009",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "79",
+      "eventTime": "2026-12-17T11:56:46.307630385Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103655",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "77",
+        "startedEventId": "78",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {
+          "langUsedFlags": [
+            2
+          ]
+        },
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "80",
+      "eventTime": "2026-12-17T11:56:46.307736135Z",
+      "eventType": "EVENT_TYPE_TIMER_CANCELED",
+      "taskId": "2103656",
+      "timerCanceledEventAttributes": {
+        "timerId": "1",
+        "startedEventId": "75",
+        "workflowTaskCompletedEventId": "79",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "81",
+      "eventTime": "2026-12-17T11:56:46.308642302Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103657",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "79",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJSRVZBTElEQVRJTkdfQUNDRVNTIl0="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "82",
+      "eventTime": "2026-12-17T11:56:46.308714885Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103658",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "12",
+        "activityType": {
+          "name": "revalidateAccess"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIiwicnVuSWQiOiIwMWEyODNkYy1hMGExLTcwZGYtYWQxMy1iY2JkMDU1OGFhZWQiLCJvcGVyYXRpb24iOnsidHlwZSI6ImNyZWF0ZV9pbmRleCIsInRhYmxlIjoib3JkZXJzIiwiY29sdW1ucyI6WyJjdXN0b21lcl9pZCIsImNyZWF0ZWRfYXQiXX0sImdyYW50IjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJblI1Y0NJNkltUmhiQzFoY0hCeWIzWmhiQ3RxZDNRaWZRLmV5SjNaaUk2SW1SaWIzQnpMVGN6TmpCak1tWmpMV0l3TXpZdE5HVTFZUzFpTTJFekxXTmtaalZpTURVMllUSXhNaUlzSW5KMWJpSTZJakF4WVRJNE0yUmpMV0V3WVRFdE56QmtaaTFoWkRFekxXSmpZbVF3TlRVNFlXRmxaQ0lzSW05d0lqb2laalk0T0dJMVpUUXdZbVl4TURWbFlqaG1ZbVE0TVdKbE0yTTBZbVV6WWpjME4yVXdabVZsTkRObU9HVmpaalJrTVRVMVlUTTBOMlZrT0RVNE5qRXdaaUlzSW1ScFp5STZJamt4TkdKaFl6VXdPRFptWWpsalpqTTBZalZrTmpJeU4ySmlNREk0T1Rjek1XUTVNbVkyTlRReVpETTBNbVV4WW1Gak5qVXdPV1l3T0dVeE9EbGtZV1VpTENKcGMzTWlPaUprWVd3dGQyVmlJaXdpWVhWa0lqb2laR0ZzTFcxamNDMXlaVzFsWkdsaGRHVWlMQ0p6ZFdJaU9pSmliMklpTENKcWRHa2lPaUkzTnpnelltTXhPUzB4TkdGa0xUUTRNR1l0T0RkaE9TMDVNbVl3TURNNE0yRm1PVFFpTENKcFlYUWlPakUzT1RjMU1EZzJNRFlzSW1WNGNDSTZNVGM1TnpVd09UVXdObjAuYmdBVUx4T0ZhaUZQWGZBTVJGaTI0ZEVwcGYzVTREczJVOGtoWE1TRTZ4Z0xnR3piWEpUSWJ0WVViY3QzWmxsMEJxODlRbGxrcERMVnYydjVwejdZQmcifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "30s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "79",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "83",
+      "eventTime": "2026-12-17T11:56:46.308771427Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103662",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "82",
+        "identity": "23@d2b33d293e19",
+        "requestId": "8790e64f-f7f3-4dd0-8c9b-2bd63c7b35bf",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "84",
+      "eventTime": "2026-12-17T11:56:47.362876052Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103663",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJhdXRob3Jpc2VkIjp0cnVlLCJhcHByb3ZlZEJ5IjoiYm9iIiwiYXBwcm92YWxFeHBpcmVzQXQiOiIyMDI2LTEyLTE3VDEyOjExOjQ2LjAwMFoiLCJjYXBhYmlsaXRpZXMiOlsicmVhZCJdfQ=="
+            }
+          ]
+        },
+        "scheduledEventId": "82",
+        "startedEventId": "83",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "85",
+      "eventTime": "2026-12-17T11:56:47.363243677Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103664",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "86",
+      "eventTime": "2026-12-17T11:56:47.437451261Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103668",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "85",
+        "identity": "23@d2b33d293e19",
+        "requestId": "61ca13da-d856-47c5-ad52-bf74f7c8feba",
+        "historySizeBytes": "115103",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "87",
+      "eventTime": "2026-12-17T11:56:47.581964552Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103673",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "85",
+        "startedEventId": "86",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "88",
+      "eventTime": "2026-12-17T11:56:47.583174469Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103674",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "87",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJBUFBMWUlOR19SRU1FRElBVElPTiJd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "89",
+      "eventTime": "2026-12-17T11:56:47.583310802Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103675",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "13",
+        "activityType": {
+          "name": "applyRemediation"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIiwicnVuSWQiOiIwMWEyODNkYy1hMGExLTcwZGYtYWQxMy1iY2JkMDU1OGFhZWQiLCJvcGVyYXRpb24iOnsidHlwZSI6ImNyZWF0ZV9pbmRleCIsInRhYmxlIjoib3JkZXJzIiwiY29sdW1ucyI6WyJjdXN0b21lcl9pZCIsImNyZWF0ZWRfYXQiXX0sImdyYW50IjoiZXlKaGJHY2lPaUpGWkVSVFFTSXNJblI1Y0NJNkltUmhiQzFoY0hCeWIzWmhiQ3RxZDNRaWZRLmV5SjNaaUk2SW1SaWIzQnpMVGN6TmpCak1tWmpMV0l3TXpZdE5HVTFZUzFpTTJFekxXTmtaalZpTURVMllUSXhNaUlzSW5KMWJpSTZJakF4WVRJNE0yUmpMV0V3WVRFdE56QmtaaTFoWkRFekxXSmpZbVF3TlRVNFlXRmxaQ0lzSW05d0lqb2laalk0T0dJMVpUUXdZbVl4TURWbFlqaG1ZbVE0TVdKbE0yTTBZbVV6WWpjME4yVXdabVZsTkRObU9HVmpaalJrTVRVMVlUTTBOMlZrT0RVNE5qRXdaaUlzSW1ScFp5STZJamt4TkdKaFl6VXdPRFptWWpsalpqTTBZalZrTmpJeU4ySmlNREk0T1Rjek1XUTVNbVkyTlRReVpETTBNbVV4WW1Gak5qVXdPV1l3T0dVeE9EbGtZV1VpTENKcGMzTWlPaUprWVd3dGQyVmlJaXdpWVhWa0lqb2laR0ZzTFcxamNDMXlaVzFsWkdsaGRHVWlMQ0p6ZFdJaU9pSmliMklpTENKcWRHa2lPaUkzTnpnelltTXhPUzB4TkdGa0xUUTRNR1l0T0RkaE9TMDVNbVl3TURNNE0yRm1PVFFpTENKcFlYUWlPakUzT1RjMU1EZzJNRFlzSW1WNGNDSTZNVGM1TnpVd09UVXdObjAuYmdBVUx4T0ZhaUZQWGZBTVJGaTI0ZEVwcGYzVTREczJVOGtoWE1TRTZ4Z0xnR3piWEpUSWJ0WVViY3QzWmxsMEJxODlRbGxrcERMVnYydjVwejdZQmcifQ=="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "300s",
+        "heartbeatTimeout": "30s",
+        "workflowTaskCompletedEventId": "87",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 5,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "90",
+      "eventTime": "2026-12-17T11:56:49.832870012Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103686",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "89",
+        "identity": "23@d2b33d293e19",
+        "requestId": "aa6705db-0e2f-4092-aed7-8ac0a05a7066",
+        "attempt": 2,
+        "lastFailure": {
+          "message": "Encoded failure",
+          "source": "TypeScriptSDK",
+          "encodedAttributes": {
+            "metadata": {
+              "encoding": "anNvbi9wbGFpbg=="
+            },
+            "data": "eyJtZXNzYWdlIjoiYXBwbHlfcmVtZWRpYXRpb246IGludGVybmFsIGVycm9yIiwic3RhY2tfdHJhY2UiOiJBcHBsaWNhdGlvbkZhaWx1cmU6IGFwcGx5X3JlbWVkaWF0aW9uOiBpbnRlcm5hbCBlcnJvclxuICAgIGF0IEZ1bmN0aW9uLmNyZWF0ZSAoL2FwcC9ub2RlX21vZHVsZXMvLnBucG0vQHRlbXBvcmFsaW8rY29tbW9uQDEuMjguMF9sb25nQDUuMy4yX3Byb3RvYnVmanNAOC44LjEvbm9kZV9tb2R1bGVzL0B0ZW1wb3JhbGlvL2NvbW1vbi9zcmMvZmFpbHVyZS50czoyMjg6MTIpXG4gICAgYXQgdG9vbCAoL2FwcC9zZXJ2aWNlcy93b3JrZXIvc3JjL2FjdGl2aXRpZXMudHM6MTg6MzApXG4gICAgYXQgcHJvY2Vzcy5wcm9jZXNzVGlja3NBbmRSZWplY3Rpb25zIChub2RlOmludGVybmFsL3Byb2Nlc3MvdGFza19xdWV1ZXM6MTAzOjUpXG4gICAgYXQgYXN5bmMgYXBwbHlSZW1lZGlhdGlvbiAoL2FwcC9zZXJ2aWNlcy93b3JrZXIvc3JjL2FjdGl2aXRpZXMudHM6NTg6MTEpXG4gICAgYXQgYXN5bmMgQWN0aXZpdHkuZXhlY3V0ZSAoL2FwcC9ub2RlX21vZHVsZXMvLnBucG0vQHRlbXBvcmFsaW8rd29ya2VyQDEuMjguMF9Ac3djK2hlbHBlcnNAMC41LjI0X2VzYnVpbGRAMC4yOC4yX2xpZ2h0bmluZ2Nzc0AxLjMzLjBfbG9uZ0A1X2I2MDEwMTgwNGI4ODdhZDY3NzkxNTU3YjY2NjJiZmU2L25vZGVfbW9kdWxlcy9AdGVtcG9yYWxpby93b3JrZXIvc3JjL2FjdGl2aXR5LnRzOjE1MDoxNClcbiAgICBhdCBhc3luYyBOYXRpdmVDb25uZWN0aW9uLndpdGhBYm9ydFNpZ25hbCAoL2FwcC9ub2RlX21vZHVsZXMvLnBucG0vQHRlbXBvcmFsaW8rd29ya2VyQDEuMjguMF9Ac3djK2hlbHBlcnNAMC41LjI0X2VzYnVpbGRAMC4yOC4yX2xpZ2h0bmluZ2Nzc0AxLjMzLjBfbG9uZ0A1X2I2MDEwMTgwNGI4ODdhZDY3NzkxNTU3YjY2NjJiZmU2L25vZGVfbW9kdWxlcy9AdGVtcG9yYWxpby93b3JrZXIvc3JjL2Nvbm5lY3Rpb24udHM6MjE4OjEyKVxuICAgIGF0IGFzeW5jIENsaWVudC53aXRoQWJvcnRTaWduYWwgKC9hcHAvbm9kZV9tb2R1bGVzLy5wbnBtL0B0ZW1wb3JhbGlvK2NsaWVudEAxLjI4LjBfbG9uZ0A1LjMuMl9wcm90b2J1ZmpzQDguOC4xL25vZGVfbW9kdWxlcy9AdGVtcG9yYWxpby9jbGllbnQvc3JjL2Jhc2UtY2xpZW50LnRzOjEyNjoxMilcbiAgICBhdCBhc3luYyA8YW5vbnltb3VzPiAoL2FwcC9ub2RlX21vZHVsZXMvLnBucG0vQHRlbXBvcmFsaW8rd29ya2VyQDEuMjguMF9Ac3djK2hlbHBlcnNAMC41LjI0X2VzYnVpbGRAMC4yOC4yX2xpZ2h0bmluZ2Nzc0AxLjMzLjBfbG9uZ0A1X2I2MDEwMTgwNGI4ODdhZDY3NzkxNTU3YjY2NjJiZmU2L25vZGVfbW9kdWxlcy9AdGVtcG9yYWxpby93b3JrZXIvc3JjL2FjdGl2aXR5LnRzOjIxMDoyNClcbiAgICBhdCBhc3luYyA8YW5vbnltb3VzPiAoL2FwcC9ub2RlX21vZHVsZXMvLnBucG0vQHRlbXBvcmFsaW8rd29ya2VyQDEuMjguMF9Ac3djK2hlbHBlcnNAMC41LjI0X2VzYnVpbGRAMC4yOC4yX2xpZ2h0bmluZ2Nzc0AxLjMzLjBfbG9uZ0A1X2I2MDEwMTgwNGI4ODdhZDY3NzkxNTU3YjY2NjJiZmU2L25vZGVfbW9kdWxlcy9AdGVtcG9yYWxpby93b3JrZXIvc3JjL3dvcmtlci50czoxMzIxOjI0KSJ9"
+          },
+          "applicationFailureInfo": {
+            "type": "Unavailable"
+          }
+        },
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "91",
+      "eventTime": "2026-12-17T11:56:51.451064012Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103687",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJvcGVyYXRpb25JZCI6ImY2ODhiNWU0MGJmMTA1ZWI4ZmJkODFiZTNjNGJlM2I3NDdlMGZlZTQzZjhlY2Y0ZDE1NWEzNDdlZDg1ODYxMGYiLCJzdGF0dXMiOiJjb21taXR0ZWQiLCJhdHRlbXB0IjoyLCJyZXN1bHQiOnsiYnVpbGRfbXMiOjE1MDMsImR1cGxpY2F0ZSI6ZmFsc2UsInN0YXRlbWVudCI6IkNSRUFURSBJTkRFWCBkYWxfb3JkZXJzX2Y2ODhiNWU0MGJmMSBPTiBvcmRlcnMub3JkZXJzIChjdXN0b21lcl9pZCwgY3JlYXRlZF9hdCkiLCJpbmRleF9uYW1lIjoiZGFsX29yZGVyc19mNjg4YjVlNDBiZjEifSwibGVhc2UiOnsicm9sZSI6Im9yZGVycy1yZW1lZGlhdGUiLCJsZWFzZV9pZF9oYXNoIjoiZWIwNmM3NTBiY2RkIiwidHRsX3NlY29uZHMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ5LjkwN1oiLCJyZXZva2VkIjp0cnVlfSwicmVjb3ZlcmVkIjpmYWxzZX0="
+            }
+          ]
+        },
+        "scheduledEventId": "89",
+        "startedEventId": "90",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "92",
+      "eventTime": "2026-12-17T11:56:51.451119346Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103688",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "93",
+      "eventTime": "2026-12-17T11:56:51.459038054Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103692",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "92",
+        "identity": "23@d2b33d293e19",
+        "requestId": "87abd80b-ef3e-4fc0-8c1b-b22e2f6c98f5",
+        "historySizeBytes": "121839",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "94",
+      "eventTime": "2026-12-17T11:56:51.475560471Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103697",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "92",
+        "startedEventId": "93",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "95",
+      "eventTime": "2026-12-17T11:56:51.476310721Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103698",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "94",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "type": "S2V5d29yZA==",
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "WyJWRVJJRllJTkciXQ=="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "96",
+      "eventTime": "2026-12-17T11:56:51.476347137Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103699",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "14",
+        "activityType": {
+          "name": "verifyRemediation"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJ3b3JrZmxvd0lkIjoiZGJvcHMtNzM2MGMyZmMtYjAzNi00ZTVhLWIzYTMtY2RmNWIwNTZhMjEyIiwicXVlcnlJZCI6Im9yZGVyc19ieV9jdXN0b21lciIsImN1c3RvbWVySWQiOjQyNDIsImJhc2VsaW5lTWVkaWFuTXMiOjU2LjU0Mn0="
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "60s",
+        "heartbeatTimeout": "0s",
+        "workflowTaskCompletedEventId": "94",
+        "retryPolicy": {
+          "initialInterval": "1s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "100s",
+          "maximumAttempts": 3,
+          "nonRetryableErrorTypes": [
+            "Unauthorized",
+            "Forbidden",
+            "AccessDenied",
+            "ApprovalInvalid",
+            "InvalidOperation",
+            "NotAllowListed",
+            "OperationConflict"
+          ]
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "97",
+      "eventTime": "2026-12-17T11:56:51.476382471Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103703",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "96",
+        "identity": "23@d2b33d293e19",
+        "requestId": "e4078cca-69a2-49b2-93da-d486a7e38c1e",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "98",
+      "eventTime": "2026-12-17T11:56:51.582201013Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103704",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJxdWVyeV9pZCI6Im9yZGVyc19ieV9jdXN0b21lciIsIm5vZGVfdHlwZXMiOlsiTGltaXQiLCJJbmRleCBTY2FuIG9uIG9yZGVycyB1c2luZyBkYWxfb3JkZXJzX2Y2ODhiNWU0MGJmMSJdLCJ1c2VzX2luZGV4Ijp0cnVlLCJleGVjdXRpb25fbXMiOnsibWluIjowLjAyNCwibWVkaWFuIjowLjAyNywibWF4IjowLjY2NX0sInBsYW5uaW5nX21zIjowLjAxNSwic2hhcmVkX2J1ZmZlcnNfcmVhZCI6MCwic2hhcmVkX2J1ZmZlcnNfaGl0IjoyMywicnVucyI6NSwibGVhc2UiOnsicm9sZSI6Im9yZGVycy1yZWFkb25seSIsImxlYXNlX2lkX2hhc2giOiI3YjRmM2YyY2VjNGEiLCJ0dGxfc2Vjb25kcyI6NjAsImlzc3VlZF9hdCI6IjIwMjYtMTItMTdUMTE6NTY6NTEuNTI1WiIsInJldm9rZWQiOnRydWV9LCJpbXByb3ZlZCI6dHJ1ZSwic3BlZWR1cCI6MjA5NC4xfQ=="
+            }
+          ]
+        },
+        "scheduledEventId": "96",
+        "startedEventId": "97",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "99",
+      "eventTime": "2026-12-17T11:56:51.582228346Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103705",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "100",
+      "eventTime": "2026-12-17T11:56:51.650456263Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103709",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "99",
+        "identity": "23@d2b33d293e19",
+        "requestId": "3af96fb9-9361-41fe-83bf-a4bf19afc594",
+        "historySizeBytes": "124162",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "101",
+      "eventTime": "2026-12-17T11:56:51.726489429Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103714",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "99",
+        "startedEventId": "100",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "102",
+      "eventTime": "2026-12-17T11:56:51.726584971Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "taskId": "2103715",
+      "activityTaskScheduledEventAttributes": {
+        "activityId": "15",
+        "activityType": {
+          "name": "invokeModel"
+        },
+        "taskQueue": {
+          "name": "dbops",
+          "kind": "TASK_QUEUE_KIND_NORMAL"
+        },
+        "header": {},
+        "input": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJtb2RlbElkIjoiYWdlbnQiLCJvcHRpb25zIjp7InRvb2xDaG9pY2UiOnsidHlwZSI6ImF1dG8ifSwicHJvbXB0IjpbeyJyb2xlIjoic3lzdGVtIiwiY29udGVudCI6IldyaXRlIGEgY29uY2lzZSBvcGVyYXRpb25zIHJlcG9ydCBpbiBCcml0aXNoIEVuZ2xpc2ggZm9yIGFuIGVuZ2luZWVyLiBVc2UgdGhlIGZhY3RzIGdpdmVuOyBkbyBub3QgaW52ZW50IG51bWJlcnMuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOlt7InR5cGUiOiJ0ZXh0IiwidGV4dCI6IntcInJlcXVlc3RcIjpcIkludmVzdGlnYXRlIHdoeSB0aGUgb3JkZXJzIGRhdGFiYXNlIGlzIGV4cGVyaWVuY2luZyBzbG93IHF1ZXJpZXMgYW5kIHByb3Bvc2UgYSByZW1lZGlhdGlvbi5cIixcImRpYWdub3Npc1wiOntcInN1bW1hcnlcIjpcIlRoZSBvcmRlciBoaXN0b3J5IHF1ZXJ5IGZvciBhIHNpbmdsZSBjdXN0b21lciBzY2FucyB0aGUgd2hvbGUgb3JkZXJzIHRhYmxlIGJlY2F1c2Ugbm8gaW5kZXggY292ZXJzIGN1c3RvbWVyX2lkIGFuZCBjcmVhdGVkX2F0LlwiLFwicm9vdF9jYXVzZVwiOlwiTWlzc2luZyBjb21wb3NpdGUgaW5kZXggb24gb3JkZXJzKGN1c3RvbWVyX2lkLCBjcmVhdGVkX2F0KS5cIixcImV2aWRlbmNlXCI6W1wiUGxhbiBzaG93cyBhIHBhcmFsbGVsIHNlcXVlbnRpYWwgc2NhbiBvbiBvcmRlcnMgZm9sbG93ZWQgYnkgYSBzb3J0LlwiLFwib3JkZXJzIGhhcyBhYm91dCB0d28gbWlsbGlvbiByb3dzIGFuZCBvbmx5IGEgcHJpbWFyeSBrZXkgaW5kZXguXCJdLFwicXVlcnlfaWRcIjpcIm9yZGVyc19ieV9jdXN0b21lclwiLFwiY3VzdG9tZXJfaWRcIjo0MjQyLFwicHJvcG9zZWRfb3BlcmF0aW9uXCI6e1widHlwZVwiOlwiY3JlYXRlX2luZGV4XCIsXCJ0YWJsZVwiOlwib3JkZXJzXCIsXCJjb2x1bW5zXCI6W1wiY3VzdG9tZXJfaWRcIixcImNyZWF0ZWRfYXRcIl19LFwiZXhwZWN0ZWRfaW1wcm92ZW1lbnRcIjpcIkluZGV4IHNjYW4gcmV0dXJuaW5nIDIwIHJvd3MgaW4gd2VsbCB1bmRlciBhIG1pbGxpc2Vjb25kLlwiLFwicmlza1wiOlwiUGxhaW4gQ1JFQVRFIElOREVYIGJsb2NrcyB3cml0ZXMgdG8gb3JkZXJzIHdoaWxlIGl0IGJ1aWxkcyAoYWJvdXQgb25lIHRvIHR3byBzZWNvbmRzIG9uIHRoaXMgZGF0YXNldCkuXCJ9LFwiYmFzZWxpbmVcIjp7XCJxdWVyeV9pZFwiOlwib3JkZXJzX2J5X2N1c3RvbWVyXCIsXCJub2RlX3R5cGVzXCI6W1wiTGltaXRcIixcIkdhdGhlciBNZXJnZVwiLFwiU29ydFwiLFwiU2VxIFNjYW4gb24gb3JkZXJzXCJdLFwidXNlc19pbmRleFwiOmZhbHNlLFwiZXhlY3V0aW9uX21zXCI6e1wibWluXCI6NTMuNzE5LFwibWVkaWFuXCI6NTYuNTQyLFwibWF4XCI6MTA0Ljk4fSxcInBsYW5uaW5nX21zXCI6MC4wNTcsXCJzaGFyZWRfYnVmZmVyc19yZWFkXCI6NzQ0LFwic2hhcmVkX2J1ZmZlcnNfaGl0XCI6MTU5OTksXCJydW5zXCI6NSxcImxlYXNlXCI6e1wicm9sZVwiOlwib3JkZXJzLXJlYWRvbmx5XCIsXCJsZWFzZV9pZF9oYXNoXCI6XCJkNTMzZjA2ODEzZjZcIixcInR0bF9zZWNvbmRzXCI6NjAsXCJpc3N1ZWRfYXRcIjpcIjIwMjYtMTItMTdUMTE6NTY6NDQuOTg3WlwiLFwicmV2b2tlZFwiOnRydWV9fSxcImFwcGxpY2F0aW9uXCI6e1wib3BlcmF0aW9uSWRcIjpcImY2ODhiNWU0MGJmMTA1ZWI4ZmJkODFiZTNjNGJlM2I3NDdlMGZlZTQzZjhlY2Y0ZDE1NWEzNDdlZDg1ODYxMGZcIixcInN0YXR1c1wiOlwiY29tbWl0dGVkXCIsXCJhdHRlbXB0XCI6MixcInJlc3VsdFwiOntcImJ1aWxkX21zXCI6MTUwMyxcImR1cGxpY2F0ZVwiOmZhbHNlLFwic3RhdGVtZW50XCI6XCJDUkVBVEUgSU5ERVggZGFsX29yZGVyc19mNjg4YjVlNDBiZjEgT04gb3JkZXJzLm9yZGVycyAoY3VzdG9tZXJfaWQsIGNyZWF0ZWRfYXQpXCIsXCJpbmRleF9uYW1lXCI6XCJkYWxfb3JkZXJzX2Y2ODhiNWU0MGJmMVwifSxcImxlYXNlXCI6e1wicm9sZVwiOlwib3JkZXJzLXJlbWVkaWF0ZVwiLFwibGVhc2VfaWRfaGFzaFwiOlwiZWIwNmM3NTBiY2RkXCIsXCJ0dGxfc2Vjb25kc1wiOjYwLFwiaXNzdWVkX2F0XCI6XCIyMDI2LTEyLTE3VDExOjU2OjQ5LjkwN1pcIixcInJldm9rZWRcIjp0cnVlfSxcInJlY292ZXJlZFwiOmZhbHNlfSxcInZlcmlmaWNhdGlvblwiOntcInF1ZXJ5X2lkXCI6XCJvcmRlcnNfYnlfY3VzdG9tZXJcIixcIm5vZGVfdHlwZXNcIjpbXCJMaW1pdFwiLFwiSW5kZXggU2NhbiBvbiBvcmRlcnMgdXNpbmcgZGFsX29yZGVyc19mNjg4YjVlNDBiZjFcIl0sXCJ1c2VzX2luZGV4XCI6dHJ1ZSxcImV4ZWN1dGlvbl9tc1wiOntcIm1pblwiOjAuMDI0LFwibWVkaWFuXCI6MC4wMjcsXCJtYXhcIjowLjY2NX0sXCJwbGFubmluZ19tc1wiOjAuMDE1LFwic2hhcmVkX2J1ZmZlcnNfcmVhZFwiOjAsXCJzaGFyZWRfYnVmZmVyc19oaXRcIjoyMyxcInJ1bnNcIjo1LFwibGVhc2VcIjp7XCJyb2xlXCI6XCJvcmRlcnMtcmVhZG9ubHlcIixcImxlYXNlX2lkX2hhc2hcIjpcIjdiNGYzZjJjZWM0YVwiLFwidHRsX3NlY29uZHNcIjo2MCxcImlzc3VlZF9hdFwiOlwiMjAyNi0xMi0xN1QxMTo1Njo1MS41MjVaXCIsXCJyZXZva2VkXCI6dHJ1ZX0sXCJpbXByb3ZlZFwiOnRydWUsXCJzcGVlZHVwXCI6MjA5NC4xfSxcImFwcHJvdmVkQnlcIjpcImJvYlwifSJ9XX1dLCJoZWFkZXJzIjp7InVzZXItYWdlbnQiOiJhaS83LjEuMTAifX19"
+            }
+          ]
+        },
+        "scheduleToCloseTimeout": "0s",
+        "scheduleToStartTimeout": "0s",
+        "startToCloseTimeout": "120s",
+        "heartbeatTimeout": "10s",
+        "workflowTaskCompletedEventId": "101",
+        "retryPolicy": {
+          "initialInterval": "2s",
+          "backoffCoefficient": 2,
+          "maximumInterval": "200s",
+          "maximumAttempts": 3
+        },
+        "useWorkflowBuildId": true
+      }
+    },
+    {
+      "eventId": "103",
+      "eventTime": "2026-12-17T11:56:51.726622388Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "taskId": "2103718",
+      "activityTaskStartedEventAttributes": {
+        "scheduledEventId": "102",
+        "identity": "23@d2b33d293e19",
+        "requestId": "c04c7dc8-6f6e-4c5d-b274-6475d9109f5a",
+        "attempt": 1,
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "104",
+      "eventTime": "2026-12-17T11:56:51.750685138Z",
+      "eventType": "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "taskId": "2103719",
+      "activityTaskCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJNb2NrIHJlcG9ydDogdGhlIG1pc3NpbmcgaW5kZXggd2FzIGNyZWF0ZWQgYWZ0ZXIgYXBwcm92YWwgYW5kIHRoZSBxdWVyeSBub3cgdXNlcyBpdC4gU2VlIHRoZSBzdHJ1Y3R1cmVkIHJlc3VsdHMgZm9yIG1lYXN1cmVkIHRpbWluZ3MuIn1dLCJmaW5pc2hSZWFzb24iOnsidW5pZmllZCI6InN0b3AiLCJyYXciOiJzdG9wIn0sInVzYWdlIjp7ImlucHV0VG9rZW5zIjp7InRvdGFsIjowLCJub0NhY2hlIjowLCJjYWNoZVJlYWQiOjAsImNhY2hlV3JpdGUiOjB9LCJvdXRwdXRUb2tlbnMiOnsidG90YWwiOjAsInRleHQiOjAsInJlYXNvbmluZyI6MH19LCJ3YXJuaW5ncyI6W119"
+            }
+          ]
+        },
+        "scheduledEventId": "102",
+        "startedEventId": "103",
+        "identity": "23@d2b33d293e19"
+      }
+    },
+    {
+      "eventId": "105",
+      "eventTime": "2026-12-17T11:56:51.750716763Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "taskId": "2103720",
+      "workflowTaskScheduledEventAttributes": {
+        "taskQueue": {
+          "name": "23@d2b33d293e19-f6ac5d2f3a284d01a2f0d8afd1d53166",
+          "kind": "TASK_QUEUE_KIND_STICKY",
+          "normalName": "dbops"
+        },
+        "startToCloseTimeout": "10s",
+        "attempt": 1
+      }
+    },
+    {
+      "eventId": "106",
+      "eventTime": "2026-12-17T11:56:51.757817471Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "taskId": "2103724",
+      "workflowTaskStartedEventAttributes": {
+        "scheduledEventId": "105",
+        "identity": "23@d2b33d293e19",
+        "requestId": "033fd7fb-dd97-49a9-8281-122abf6bc22f",
+        "historySizeBytes": "130678",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        }
+      }
+    },
+    {
+      "eventId": "107",
+      "eventTime": "2026-12-17T11:56:51.778001388Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "taskId": "2103728",
+      "workflowTaskCompletedEventAttributes": {
+        "scheduledEventId": "105",
+        "startedEventId": "106",
+        "identity": "23@d2b33d293e19",
+        "workerVersion": {
+          "buildId": "@temporalio/worker@1.28.0+3a3b5a81594f1e823b4b29c909e5f893c0f3a9bcc61e549590c15ed109435f6d"
+        },
+        "sdkMetadata": {},
+        "meteringMetadata": {}
+      }
+    },
+    {
+      "eventId": "108",
+      "eventTime": "2026-12-17T11:56:51.778657096Z",
+      "eventType": "EVENT_TYPE_UPSERT_WORKFLOW_SEARCH_ATTRIBUTES",
+      "taskId": "2103729",
+      "upsertWorkflowSearchAttributesEventAttributes": {
+        "workflowTaskCompletedEventId": "107",
+        "searchAttributes": {
+          "indexedFields": {
+            "DbOpsStage": {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg==",
+                "type": "S2V5d29yZA=="
+              },
+              "data": "WyJDT01QTEVURUQiXQ=="
+            }
+          }
+        }
+      }
+    },
+    {
+      "eventId": "109",
+      "eventTime": "2026-12-17T11:56:51.778737929Z",
+      "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED",
+      "taskId": "2103730",
+      "workflowExecutionCompletedEventAttributes": {
+        "result": {
+          "payloads": [
+            {
+              "metadata": {
+                "encoding": "anNvbi9wbGFpbg=="
+              },
+              "data": "eyJzdGFnZSI6IkNPTVBMRVRFRCIsIndvcmtmbG93SWQiOiJkYm9wcy03MzYwYzJmYy1iMDM2LTRlNWEtYjNhMy1jZGY1YjA1NmEyMTIiLCJydW5JZCI6IjAxYTI4M2RjLWEwYTEtNzBkZi1hZDEzLWJjYmQwNTU4YWFlZCIsInJlcXVlc3QiOiJJbnZlc3RpZ2F0ZSB3aHkgdGhlIG9yZGVycyBkYXRhYmFzZSBpcyBleHBlcmllbmNpbmcgc2xvdyBxdWVyaWVzIGFuZCBwcm9wb3NlIGEgcmVtZWRpYXRpb24uIiwicmVxdWVzdGVkQnkiOiJhbGljZSIsIm1vZGVsSWQiOiJhZ2VudCIsInRpbWVsaW5lIjpbeyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuMDcyWiIsImtpbmQiOiJ3b3JrZmxvdy5zdGFydGVkIiwic3RhZ2UiOiJTVUJNSVRURUQiLCJkZXRhaWwiOnsicmVxdWVzdGVkQnkiOiJhbGljZSJ9fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC4wNzJaIiwia2luZCI6InN0YWdlIiwic3RhZ2UiOiJJTlNQRUNUSU5HIiwiZGV0YWlsIjp7InN0YWdlIjoiSU5TUEVDVElORyJ9fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC4zNzZaIiwia2luZCI6InRvb2wuY2FsbGVkIiwic3RhZ2UiOiJJTlNQRUNUSU5HIiwiZGV0YWlsIjp7InRvb2wiOiJpbnNwZWN0X2RhdGFiYXNlIiwidG9vbENhbGxJZCI6Im1vY2stNCJ9fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC43MTFaIiwia2luZCI6InRvb2wuY2FsbGVkIiwic3RhZ2UiOiJJTlNQRUNUSU5HIiwiZGV0YWlsIjp7InRvb2wiOiJkaWFnbm9zZV9xdWVyeSIsInRvb2xDYWxsSWQiOiJtb2NrLTUifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuNzExWiIsImtpbmQiOiJzdGFnZSIsInN0YWdlIjoiRElBR05PU0lORyIsImRldGFpbCI6eyJzdGFnZSI6IkRJQUdOT1NJTkcifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuODUxWiIsImtpbmQiOiJ0b29sLmNhbGxlZCIsInN0YWdlIjoiRElBR05PU0lORyIsImRldGFpbCI6eyJ0b29sIjoicHJvcG9zZV9yZW1lZGlhdGlvbiIsInRvb2xDYWxsSWQiOiJtb2NrLTYifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuODg5WiIsImtpbmQiOiJhZ2VudC5pbnZlc3RpZ2F0aW9uX2ZpbmlzaGVkIiwic3RhZ2UiOiJESUFHTk9TSU5HIiwiZGV0YWlsIjp7InN0ZXBzIjo0fX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDQuOTI4WiIsImtpbmQiOiJhZ2VudC5kaWFnbm9zaXMiLCJzdGFnZSI6IkRJQUdOT1NJTkciLCJkZXRhaWwiOnsicXVlcnlfaWQiOiJvcmRlcnNfYnlfY3VzdG9tZXIiLCJvcGVyYXRpb24iOnsidHlwZSI6ImNyZWF0ZV9pbmRleCIsInRhYmxlIjoib3JkZXJzIiwiY29sdW1ucyI6WyJjdXN0b21lcl9pZCIsImNyZWF0ZWRfYXQiXX19fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo0NC45MjhaIiwia2luZCI6InN0YWdlIiwic3RhZ2UiOiJQUk9QT1NJTkdfUkVNRURJQVRJT04iLCJkZXRhaWwiOnsic3RhZ2UiOiJQUk9QT1NJTkdfUkVNRURJQVRJT04ifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDUuNDU2WiIsImtpbmQiOiJwcm9wb3NhbC52YWxpZGF0ZWQiLCJzdGFnZSI6IlBST1BPU0lOR19SRU1FRElBVElPTiIsImRldGFpbCI6eyJvcGVyYXRpb25JZCI6ImY2ODhiNWU0MGJmMTA1ZWI4ZmJkODFiZTNjNGJlM2I3NDdlMGZlZTQzZjhlY2Y0ZDE1NWEzNDdlZDg1ODYxMGYiLCJkaWdlc3QiOiI5MTRiYWM1MDg2ZmI5Y2YzNGI1ZDYyMjdiYjAyODk3MzFkOTJmNjU0MmQzNDJlMWJhYzY1MDlmMDhlMTg5ZGFlIn19LHsiYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ1LjQ1NloiLCJraW5kIjoic3RhZ2UiLCJzdGFnZSI6IldBSVRJTkdfRk9SX0FQUFJPVkFMIiwiZGV0YWlsIjp7InN0YWdlIjoiV0FJVElOR19GT1JfQVBQUk9WQUwifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NDUuNDU2WiIsImtpbmQiOiJhcHByb3ZhbC5yZXF1ZXN0ZWQiLCJzdGFnZSI6IldBSVRJTkdfRk9SX0FQUFJPVkFMIiwiZGV0YWlsIjp7Im9wZXJhdGlvbklkIjoiZjY4OGI1ZTQwYmYxMDVlYjhmYmQ4MWJlM2M0YmUzYjc0N2UwZmVlNDNmOGVjZjRkMTU1YTM0N2VkODU4NjEwZiJ9fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo0Ni4xOTNaIiwia2luZCI6ImFwcHJvdmFsLmdyYW50ZWQiLCJzdGFnZSI6IldBSVRJTkdfRk9SX0FQUFJPVkFMIiwiZGV0YWlsIjp7ImJ5IjoiYm9iIiwianRpIjoiNzc4M2JjMTktMTRhZC00ODBmLTg3YTktOTJmMDAzODNhZjk0In19LHsiYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ2LjE5M1oiLCJraW5kIjoic3RhZ2UiLCJzdGFnZSI6IlJFVkFMSURBVElOR19BQ0NFU1MiLCJkZXRhaWwiOnsic3RhZ2UiOiJSRVZBTElEQVRJTkdfQUNDRVNTIn19LHsiYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ3LjQzN1oiLCJraW5kIjoic3RhZ2UiLCJzdGFnZSI6IkFQUExZSU5HX1JFTUVESUFUSU9OIiwiZGV0YWlsIjp7InN0YWdlIjoiQVBQTFlJTkdfUkVNRURJQVRJT04ifX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NTEuNDU5WiIsImtpbmQiOiJvcGVyYXRpb24uY29tbWl0dGVkIiwic3RhZ2UiOiJBUFBMWUlOR19SRU1FRElBVElPTiIsImRldGFpbCI6eyJvcGVyYXRpb25JZCI6ImY2ODhiNWU0MGJmMTA1ZWI4ZmJkODFiZTNjNGJlM2I3NDdlMGZlZTQzZjhlY2Y0ZDE1NWEzNDdlZDg1ODYxMGYiLCJhdHRlbXB0IjoyfX0seyJhdCI6IjIwMjYtMTItMTdUMTE6NTY6NTEuNDU5WiIsImtpbmQiOiJzdGFnZSIsInN0YWdlIjoiVkVSSUZZSU5HIiwiZGV0YWlsIjp7InN0YWdlIjoiVkVSSUZZSU5HIn19LHsiYXQiOiIyMDI2LTEyLTE3VDExOjU2OjUxLjc1N1oiLCJraW5kIjoic3RhZ2UiLCJzdGFnZSI6IkNPTVBMRVRFRCIsImRldGFpbCI6eyJzdGFnZSI6IkNPTVBMRVRFRCJ9fSx7ImF0IjoiMjAyNi0xMi0xN1QxMTo1Njo1MS43NTdaIiwia2luZCI6IndvcmtmbG93LmNvbXBsZXRlZCIsInN0YWdlIjoiQ09NUExFVEVEIiwiZGV0YWlsIjp7InN0YWdlIjoiQ09NUExFVEVEIn19XSwiZGlhZ25vc2lzIjp7InN1bW1hcnkiOiJUaGUgb3JkZXIgaGlzdG9yeSBxdWVyeSBmb3IgYSBzaW5nbGUgY3VzdG9tZXIgc2NhbnMgdGhlIHdob2xlIG9yZGVycyB0YWJsZSBiZWNhdXNlIG5vIGluZGV4IGNvdmVycyBjdXN0b21lcl9pZCBhbmQgY3JlYXRlZF9hdC4iLCJyb290X2NhdXNlIjoiTWlzc2luZyBjb21wb3NpdGUgaW5kZXggb24gb3JkZXJzKGN1c3RvbWVyX2lkLCBjcmVhdGVkX2F0KS4iLCJldmlkZW5jZSI6WyJQbGFuIHNob3dzIGEgcGFyYWxsZWwgc2VxdWVudGlhbCBzY2FuIG9uIG9yZGVycyBmb2xsb3dlZCBieSBhIHNvcnQuIiwib3JkZXJzIGhhcyBhYm91dCB0d28gbWlsbGlvbiByb3dzIGFuZCBvbmx5IGEgcHJpbWFyeSBrZXkgaW5kZXguIl0sInF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwiY3VzdG9tZXJfaWQiOjQyNDIsInByb3Bvc2VkX29wZXJhdGlvbiI6eyJ0eXBlIjoiY3JlYXRlX2luZGV4IiwidGFibGUiOiJvcmRlcnMiLCJjb2x1bW5zIjpbImN1c3RvbWVyX2lkIiwiY3JlYXRlZF9hdCJdfSwiZXhwZWN0ZWRfaW1wcm92ZW1lbnQiOiJJbmRleCBzY2FuIHJldHVybmluZyAyMCByb3dzIGluIHdlbGwgdW5kZXIgYSBtaWxsaXNlY29uZC4iLCJyaXNrIjoiUGxhaW4gQ1JFQVRFIElOREVYIGJsb2NrcyB3cml0ZXMgdG8gb3JkZXJzIHdoaWxlIGl0IGJ1aWxkcyAoYWJvdXQgb25lIHRvIHR3byBzZWNvbmRzIG9uIHRoaXMgZGF0YXNldCkuIn0sImJhc2VsaW5lIjp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwibm9kZV90eXBlcyI6WyJMaW1pdCIsIkdhdGhlciBNZXJnZSIsIlNvcnQiLCJTZXEgU2NhbiBvbiBvcmRlcnMiXSwidXNlc19pbmRleCI6ZmFsc2UsImV4ZWN1dGlvbl9tcyI6eyJtaW4iOjUzLjcxOSwibWVkaWFuIjo1Ni41NDIsIm1heCI6MTA0Ljk4fSwicGxhbm5pbmdfbXMiOjAuMDU3LCJzaGFyZWRfYnVmZmVyc19yZWFkIjo3NDQsInNoYXJlZF9idWZmZXJzX2hpdCI6MTU5OTksInJ1bnMiOjUsImxlYXNlIjp7InJvbGUiOiJvcmRlcnMtcmVhZG9ubHkiLCJsZWFzZV9pZF9oYXNoIjoiZDUzM2YwNjgxM2Y2IiwidHRsX3NlY29uZHMiOjYwLCJpc3N1ZWRfYXQiOiIyMDI2LTEyLTE3VDExOjU2OjQ0Ljk4N1oiLCJyZXZva2VkIjp0cnVlfX0sInByb3Bvc2FsIjp7Im9wZXJhdGlvbiI6eyJ0eXBlIjoiY3JlYXRlX2luZGV4IiwidGFibGUiOiJvcmRlcnMiLCJjb2x1bW5zIjpbImN1c3RvbWVyX2lkIiwiY3JlYXRlZF9hdCJdfSwiZGlnZXN0IjoiOTE0YmFjNTA4NmZiOWNmMzRiNWQ2MjI3YmIwMjg5NzMxZDkyZjY1NDJkMzQyZTFiYWM2NTA5ZjA4ZTE4OWRhZSIsIm9wZXJhdGlvbklkIjoiZjY4OGI1ZTQwYmYxMDVlYjhmYmQ4MWJlM2M0YmUzYjc0N2UwZmVlNDNmOGVjZjRkMTU1YTM0N2VkODU4NjEwZiJ9LCJhcHByb3ZhbCI6eyJzdGF0dXMiOiJhcHByb3ZlZCIsImRlY2lkZWRCeSI6ImJvYiIsImp0aSI6Ijc3ODNiYzE5LTE0YWQtNDgwZi04N2E5LTkyZjAwMzgzYWY5NCIsImRlY2lkZWRBdCI6IjIwMjYtMTItMTdUMTE6NTY6NDYuMTkzWiIsImV4cGlyZXNBdCI6IjIwMjYtMTItMTdUMTI6MTE6NDYuMDAwWiJ9LCJyZXZhbGlkYXRpb24iOnsiYXV0aG9yaXNlZCI6dHJ1ZSwiYXBwcm92ZWRCeSI6ImJvYiIsImFwcHJvdmFsRXhwaXJlc0F0IjoiMjAyNi0xMi0xN1QxMjoxMTo0Ni4wMDBaIiwiY2FwYWJpbGl0aWVzIjpbInJlYWQiXX0sImFwcGxpY2F0aW9uIjp7Im9wZXJhdGlvbklkIjoiZjY4OGI1ZTQwYmYxMDVlYjhmYmQ4MWJlM2M0YmUzYjc0N2UwZmVlNDNmOGVjZjRkMTU1YTM0N2VkODU4NjEwZiIsInN0YXR1cyI6ImNvbW1pdHRlZCIsImF0dGVtcHQiOjIsInJlc3VsdCI6eyJidWlsZF9tcyI6MTUwMywiZHVwbGljYXRlIjpmYWxzZSwic3RhdGVtZW50IjoiQ1JFQVRFIElOREVYIGRhbF9vcmRlcnNfZjY4OGI1ZTQwYmYxIE9OIG9yZGVycy5vcmRlcnMgKGN1c3RvbWVyX2lkLCBjcmVhdGVkX2F0KSIsImluZGV4X25hbWUiOiJkYWxfb3JkZXJzX2Y2ODhiNWU0MGJmMSJ9LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlbWVkaWF0ZSIsImxlYXNlX2lkX2hhc2giOiJlYjA2Yzc1MGJjZGQiLCJ0dGxfc2Vjb25kcyI6NjAsImlzc3VlZF9hdCI6IjIwMjYtMTItMTdUMTE6NTY6NDkuOTA3WiIsInJldm9rZWQiOnRydWV9LCJyZWNvdmVyZWQiOmZhbHNlfSwidmVyaWZpY2F0aW9uIjp7InF1ZXJ5X2lkIjoib3JkZXJzX2J5X2N1c3RvbWVyIiwibm9kZV90eXBlcyI6WyJMaW1pdCIsIkluZGV4IFNjYW4gb24gb3JkZXJzIHVzaW5nIGRhbF9vcmRlcnNfZjY4OGI1ZTQwYmYxIl0sInVzZXNfaW5kZXgiOnRydWUsImV4ZWN1dGlvbl9tcyI6eyJtaW4iOjAuMDI0LCJtZWRpYW4iOjAuMDI3LCJtYXgiOjAuNjY1fSwicGxhbm5pbmdfbXMiOjAuMDE1LCJzaGFyZWRfYnVmZmVyc19yZWFkIjowLCJzaGFyZWRfYnVmZmVyc19oaXQiOjIzLCJydW5zIjo1LCJsZWFzZSI6eyJyb2xlIjoib3JkZXJzLXJlYWRvbmx5IiwibGVhc2VfaWRfaGFzaCI6IjdiNGYzZjJjZWM0YSIsInR0bF9zZWNvbmRzIjo2MCwiaXNzdWVkX2F0IjoiMjAyNi0xMi0xN1QxMTo1Njo1MS41MjVaIiwicmV2b2tlZCI6dHJ1ZX0sImltcHJvdmVkIjp0cnVlLCJzcGVlZHVwIjoyMDk0LjF9LCJyZXBvcnQiOiJNb2NrIHJlcG9ydDogdGhlIG1pc3NpbmcgaW5kZXggd2FzIGNyZWF0ZWQgYWZ0ZXIgYXBwcm92YWwgYW5kIHRoZSBxdWVyeSBub3cgdXNlcyBpdC4gU2VlIHRoZSBzdHJ1Y3R1cmVkIHJlc3VsdHMgZm9yIG1lYXN1cmVkIHRpbWluZ3MuIn0="
+            }
+          ]
+        },
+        "workflowTaskCompletedEventId": "107"
+      }
+    }
+  ]
+}

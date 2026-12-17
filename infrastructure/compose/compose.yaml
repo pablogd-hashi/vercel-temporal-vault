@@ -38,6 +38,8 @@ services:
       KC_MCP_INSPECT_SECRET: ${KC_MCP_INSPECT_SECRET:?}
       KC_MCP_REMEDIATE_SECRET: ${KC_MCP_REMEDIATE_SECRET:?}
       KC_WEB_SECRET: ${KC_WEB_SECRET:?}
+      KC_WORKER_CODEC_SECRET: ${KC_WORKER_CODEC_SECRET:?}
+      KC_WEB_CODEC_SECRET: ${KC_WEB_CODEC_SECRET:?}
       KC_ALICE_PASSWORD: ${KC_ALICE_PASSWORD:?}
       KC_BOB_PASSWORD: ${KC_BOB_PASSWORD:?}
     volumes:
@@ -141,6 +143,10 @@ services:
       TEMPORAL_ADDRESS: temporal:7233
       OAUTH_TOKEN_URL: http://keycloak:8080/realms/lab/protocol/openid-connect/token
       WORKER_CLIENT_SECRET: ${KC_WORKER_SECRET:?}
+      # Payload encryption (Phase 6). A separate identity from the MCP-facing client: Transit only.
+      PAYLOAD_CODEC: ${PAYLOAD_CODEC:-vault-transit}
+      VAULT_ADDR: http://vault:8200
+      KC_WORKER_CODEC_SECRET: ${KC_WORKER_CODEC_SECRET:?}
       MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
       MODEL_ID: ${MODEL_ID:-}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}

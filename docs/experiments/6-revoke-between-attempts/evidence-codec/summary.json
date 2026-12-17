@@ -1,0 +1,117 @@
+{
+  "experiment": 6,
+  "started": "2026-12-17T11:56:35.099Z",
+  "finished": "2026-12-17T11:56:53.254Z",
+  "checks": [
+    {
+      "name": "A: attempt 1 failed with the injected retryable error",
+      "pass": true,
+      "observed": {
+        "pendingAtRevocation": {
+          "type": "applyRemediation",
+          "state": "2",
+          "attempt": 2,
+          "activityId": "13"
+        },
+        "lastFailure": "Encoded failure"
+      }
+    },
+    {
+      "name": "A: attempt 2 was denied by Vault and not retried",
+      "pass": true,
+      "observed": {
+        "apply": {
+          "attempt": 2,
+          "outcome": "failed"
+        },
+        "error": {
+          "code": "AccessDenied",
+          "message": "apply_remediation: vault denied credentials for orders-remediate"
+        },
+        "vaultDenials": 1
+      }
+    },
+    {
+      "name": "A: Workflow ends ACCESS_DENIED after checking the ledger (nothing recorded)",
+      "pass": true,
+      "observed": "ACCESS_DENIED"
+    },
+    {
+      "name": "A: no remediation credential issued, no ledger row, no index",
+      "pass": true,
+      "observed": {
+        "leases": 0,
+        "ledger": [],
+        "indexes": 0
+      }
+    },
+    {
+      "name": "A: policy restored",
+      "pass": true,
+      "observed": "restored"
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "B: attempt 1 was waiting inside apply_create_index when the leases were revoked",
+      "pass": true,
+      "observed": {
+        "wait": "Lock"
+      }
+    },
+    {
+      "name": "B: revocation terminated the in-flight session",
+      "pass": true,
+      "observed": {
+        "sessionStillPresent": 0
+      }
+    },
+    {
+      "name": "B: attempt 1 failed and attempt 2 committed",
+      "pass": true,
+      "observed": {
+        "apply": {
+          "attempt": 2,
+          "lastFailure": "Encoded failure"
+        },
+        "application": {
+          "status": "committed",
+          "attempt": 2
+        }
+      }
+    },
+    {
+      "name": "B: each attempt had its own remediation credential",
+      "pass": true,
+      "observed": [
+        "1ae9c68906f4",
+        "eb06c750bcdd"
+      ]
+    },
+    {
+      "name": "B: one ledger row (attempt 2) and one index",
+      "pass": true,
+      "observed": {
+        "ledger": [
+          {
+            "attempt": 2
+          }
+        ],
+        "indexes": 1
+      }
+    },
+    {
+      "name": "B: Workflow completes",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    }
+  ]
+}

@@ -243,6 +243,52 @@
         "pkce.code.challenge.method": "S256",
         "post.logout.redirect.uris": "http://localhost:3000/*"
       }
+    },
+    {
+      "clientId": "dbops-worker-codec",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KC_WORKER_CODEC_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "vault"
+      ],
+      "attributes": {
+        "access.token.lifespan": "300"
+      },
+      "description": "Payload codec identity (Phase 6): may obtain a token with audience vault, for Transit only"
+    },
+    {
+      "clientId": "web-codec",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KC_WEB_CODEC_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "vault"
+      ],
+      "attributes": {
+        "access.token.lifespan": "300"
+      },
+      "description": "Payload codec identity (Phase 6): may obtain a token with audience vault, for Transit only"
     }
   ],
   "users": [

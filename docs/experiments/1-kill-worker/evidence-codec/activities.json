@@ -1,0 +1,325 @@
+{
+  "A": [
+    {
+      "type": "inspect-listTools",
+      "scheduledAt": "2026-12-17T11:50:07.636884376Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:50:07.707584501Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:50:07.734625710Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:50:07.747098918Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:50:07.768372168Z",
+      "attempt": 2,
+      "lastFailure": "activity StartToClose timeout",
+      "closedAt": "2026-12-17T11:51:09.068767460Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:09.111796543Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.126945793Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:09.150255627Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.442436460Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:09.471071877Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.499072460Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:09.529196210Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.599703002Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:09.624539210Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.637458044Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:09.673334252Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:09.700201960Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "measureQuery",
+      "scheduledAt": "2026-12-17T11:51:09.723270460Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:10.202827919Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "proposeRemediation",
+      "scheduledAt": "2026-12-17T11:51:10.220719752Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:10.280267627Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "revalidateAccess",
+      "scheduledAt": "2026-12-17T11:51:10.382190627Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:10.451940544Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "applyRemediation",
+      "scheduledAt": "2026-12-17T11:51:10.469385169Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:11.679688045Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "verifyRemediation",
+      "scheduledAt": "2026-12-17T11:51:11.699655711Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:11.760781545Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:11.785236628Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:11.794295545Z",
+      "outcome": "completed"
+    }
+  ],
+  "B": [
+    {
+      "type": "inspect-listTools",
+      "scheduledAt": "2026-12-17T11:51:12.942105837Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:12.991429295Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:13.015121045Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.025053295Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:13.045861629Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.110432129Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:13.139019004Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.150466170Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:13.170012462Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.389148546Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:13.413354254Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.439511171Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:13.471515296Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.526785671Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:13.550866004Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.561933712Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:13.585560796Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:13.595239962Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "measureQuery",
+      "scheduledAt": "2026-12-17T11:51:13.615731421Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:14.018034671Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "proposeRemediation",
+      "scheduledAt": "2026-12-17T11:51:14.044271838Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:14.107886921Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "revalidateAccess",
+      "scheduledAt": "2026-12-17T11:51:31.557177971Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:31.710080638Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "applyRemediation",
+      "scheduledAt": "2026-12-17T11:51:31.736391054Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:34.655002791Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "verifyRemediation",
+      "scheduledAt": "2026-12-17T11:51:34.694090916Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:34.885324500Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:34.909995166Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:34.925174875Z",
+      "outcome": "completed"
+    }
+  ],
+  "C": [
+    {
+      "type": "inspect-listTools",
+      "scheduledAt": "2026-12-17T11:51:36.012151625Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.086365167Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:36.114986750Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.144928250Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:36.164996042Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.229611834Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:36.253272334Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.263863959Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:36.287225125Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.561825084Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:36.593069876Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.604242584Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "inspect-callTool",
+      "scheduledAt": "2026-12-17T11:51:36.624092876Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.688771709Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:36.711253876Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.721091959Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:51:36.747458667Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:36.756572584Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "measureQuery",
+      "scheduledAt": "2026-12-17T11:51:36.777147126Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:37.111960459Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "proposeRemediation",
+      "scheduledAt": "2026-12-17T11:51:37.128785126Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:37.181301584Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "revalidateAccess",
+      "scheduledAt": "2026-12-17T11:51:37.659531626Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:51:37.711902751Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "applyRemediation",
+      "scheduledAt": "2026-12-17T11:51:37.729979251Z",
+      "attempt": 2,
+      "lastFailure": "activity Heartbeat timeout",
+      "closedAt": "2026-12-17T11:52:12.040362128Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "verifyRemediation",
+      "scheduledAt": "2026-12-17T11:52:12.073391920Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:52:12.210382503Z",
+      "outcome": "completed"
+    },
+    {
+      "type": "invokeModel",
+      "scheduledAt": "2026-12-17T11:52:12.254535212Z",
+      "attempt": 1,
+      "closedAt": "2026-12-17T11:52:12.268420003Z",
+      "outcome": "completed"
+    }
+  ]
+}

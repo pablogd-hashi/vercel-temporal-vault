@@ -1,0 +1,498 @@
+{
+  "A": [
+    {
+      "time": "2026-12-17T11:51:08.981Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=3;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:51:09.010Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=3;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:51:09.054Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=3;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:51:09.166Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.175Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.437Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.545Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.553Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.591Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.751Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:09.760Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.190Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.238Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.247Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.275Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.436Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.446Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.491Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:10.501Z",
+      "server": "mcp-remediate",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:11.673Z",
+      "server": "mcp-remediate",
+      "event": "operation.committed",
+      "attempt": 1,
+      "operationId": "a64fb1ce63ab39b8a46d9580566ff7ea2bc24afbc1b293f7eb4a91380b76d744"
+    },
+    {
+      "time": "2026-12-17T11:51:11.673Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:11.721Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:11.734Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:11.756Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-29c9573b-8efc-4eb8-91ea-178914f1fd39;act=14;attempt=1"
+    }
+  ],
+  "B": [
+    {
+      "time": "2026-12-17T11:51:13.058Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.070Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.106Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.182Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.190Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.385Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.486Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.494Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.523Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.634Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:13.642Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:14.011Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:14.066Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:14.074Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:14.104Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:31.666Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:31.698Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:31.757Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:31.771Z",
+      "server": "mcp-remediate",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:34.638Z",
+      "server": "mcp-remediate",
+      "event": "operation.committed",
+      "attempt": 1,
+      "operationId": "16662ac44477d5d15c711a1d83edef202260216283600fc09df4d81bf97b6e85"
+    },
+    {
+      "time": "2026-12-17T11:51:34.638Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=13;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:34.833Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:34.849Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:34.880Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-656183d6-11cc-470c-a3a6-a0a6b4e14c73;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:52:12.028Z",
+      "server": "mcp-remediate",
+      "event": "operation.committed",
+      "attempt": 2,
+      "operationId": "9633f6a70d96dfae5746b131a9e9781c3ecd403b689e0356fb86eb593f7d93b9"
+    }
+  ],
+  "C": [
+    {
+      "time": "2026-12-17T11:51:36.178Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.188Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.223Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "inspect_database",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=3;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.342Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.350Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.557Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=5;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.641Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.653Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.684Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=7;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.800Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:36.817Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.107Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "diagnose_query",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=10;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.142Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.149Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.177Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "propose_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=11;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.701Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:51:37.707Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "revalidate_access",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=12;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:52:10.881Z",
+      "server": "mcp-remediate",
+      "event": "tool.invoked",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=13;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:52:10.904Z",
+      "server": "mcp-remediate",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=13;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:52:12.028Z",
+      "server": "mcp-remediate",
+      "event": "operation.committed",
+      "attempt": 2,
+      "operationId": "9633f6a70d96dfae5746b131a9e9781c3ecd403b689e0356fb86eb593f7d93b9"
+    },
+    {
+      "time": "2026-12-17T11:52:12.028Z",
+      "server": "mcp-remediate",
+      "event": "tool.completed",
+      "tool": "apply_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=13;attempt=2"
+    },
+    {
+      "time": "2026-12-17T11:52:12.158Z",
+      "server": "mcp-inspect",
+      "event": "tool.invoked",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:52:12.174Z",
+      "server": "mcp-inspect",
+      "event": "credential.issued",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=14;attempt=1"
+    },
+    {
+      "time": "2026-12-17T11:52:12.203Z",
+      "server": "mcp-inspect",
+      "event": "tool.completed",
+      "tool": "verify_remediation",
+      "correlationId": "wf=dbops-b8821911-279e-432e-bce0-022880d5bca9;act=14;attempt=1"
+    }
+  ]
+}

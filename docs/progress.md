@@ -15,11 +15,12 @@ Resume point for any new session. Update at the end of every work block. Newest 
   - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
-- **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Experiment 4 real-model variant waits on a provider choice.
+- **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Real-model variants of Experiments 0 and 4 run with a local model (`qwen2:7b` through Ollama).
 - **Phase 5: frontend.** Done locally. `apps/web` (Next.js 16): Keycloak login (code + PKCE), runs list, run view with tool measurements separated from model output, approval signing with separation of duties, read-only experiments page, dark and light themes. Verified in a browser: alice started a run, bob approved it, it completed. Vercel deployment waits on a decision (`docs/deployment.md`).
+- **Phase 6: payload encryption.** Done. Vault Transit codec on by default (ADR 0009); Worker and Web each have a Transit-only Vault identity. Experiment 7 (codec outage, identity limits, key rotation) passes; finding: a codec refusal makes the Worker process exit, so it needs a supervisor.
 
 ## Open decisions for Pablo
-1. LLM provider and API key for real-model runs (default: mock model only).
+1. ~~LLM provider for real-model runs.~~ Decided 2026-12-17: local `qwen2:7b` through Ollama. A frontier model would need a paid key.
 2. Vercel to Temporal connectivity for Phase 5 (Temporal Cloud is paid after free credits).
 3. Keycloak as the authorisation server (ADR 0003) is a new component; flagged for review.
 
@@ -39,3 +40,5 @@ See `research.md` section 9.
 - 2026-12-17: Phase 5 frontend working locally. Finding: a Query to a completed Workflow also needs a Worker; Web reads the Workflow result instead.
 - 2026-12-17: Docker Desktop was restarted after the disk filled; lab Vault re-bootstrapped (dev mode loses state), 51/51 tests pass.
 - 2026-12-17: Local model provider `MODEL_PROVIDER=ollama` added (`@ai-sdk/openai-compatible`). Real-model runs with `qwen2:7b`: Experiment 0, 3 of 4 runs completed, 1 failed safely on an out-of-range model value ([results](experiments/0-baseline-ollama/)); Experiment 4, the model followed the injection in 2 of 3 runs and the approval gate stopped it every time ([results](experiments/4-prompt-injection-ollama/)).
+- 2026-12-17: Phase 6: Vault Transit payload codec, Experiment 7. Experiment 0 now checks stored history is ciphertext.
+- 2026-12-17: Experiments 1 to 6 rerun with the payload codec on (`evidence-codec/` in each folder): all pass. Experiment 5's first rerun failed case B because the Mac's clock was about 50 s ahead of the Docker VM's, which extended a 20 s grant; documented in its README.

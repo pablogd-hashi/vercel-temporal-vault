@@ -1,0 +1,1302 @@
+{
+  "A": {
+    "workflowId": "dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad",
+    "grantTtl": 900,
+    "approvedAt": "2026-12-17T11:58:01.450Z",
+    "crashedAt": "2026-12-17T11:58:03.596Z",
+    "restartedAt": "2026-12-17T11:58:04.988Z",
+    "atCrash": {
+      "ledger": [
+        {
+          "operation_id": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+          "attempt": 1,
+          "approved_by": "bob"
+        }
+      ],
+      "indexes": [
+        "dal_orders_283a6ea1f6f0"
+      ]
+    },
+    "after": {
+      "ledger": [
+        {
+          "operation_id": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+          "attempt": 1,
+          "approved_by": "bob"
+        }
+      ],
+      "indexes": [
+        "dal_orders_283a6ea1f6f0"
+      ]
+    },
+    "finalState": {
+      "stage": "COMPLETED",
+      "workflowId": "dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad",
+      "runId": "01a283dd-c7c7-79f1-8c71-bd056f980942",
+      "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+      "requestedBy": "alice",
+      "modelId": "agent",
+      "timeline": [
+        {
+          "at": "2026-12-17T11:57:59.661Z",
+          "kind": "workflow.started",
+          "stage": "SUBMITTED",
+          "detail": {
+            "requestedBy": "alice"
+          }
+        },
+        {
+          "at": "2026-12-17T11:57:59.661Z",
+          "kind": "stage",
+          "stage": "INSPECTING",
+          "detail": {
+            "stage": "INSPECTING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.076Z",
+          "kind": "tool.called",
+          "stage": "INSPECTING",
+          "detail": {
+            "tool": "inspect_database",
+            "toolCallId": "mock-7"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.425Z",
+          "kind": "tool.called",
+          "stage": "INSPECTING",
+          "detail": {
+            "tool": "diagnose_query",
+            "toolCallId": "mock-8"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.425Z",
+          "kind": "stage",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "stage": "DIAGNOSING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.578Z",
+          "kind": "tool.called",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "tool": "propose_remediation",
+            "toolCallId": "mock-9"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.677Z",
+          "kind": "agent.investigation_finished",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "steps": 4
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.719Z",
+          "kind": "agent.diagnosis",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "query_id": "orders_by_customer",
+            "operation": {
+              "type": "create_index",
+              "table": "orders",
+              "columns": [
+                "customer_id",
+                "created_at"
+              ]
+            }
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:00.719Z",
+          "kind": "stage",
+          "stage": "PROPOSING_REMEDIATION",
+          "detail": {
+            "stage": "PROPOSING_REMEDIATION"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.174Z",
+          "kind": "proposal.validated",
+          "stage": "PROPOSING_REMEDIATION",
+          "detail": {
+            "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+            "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.174Z",
+          "kind": "stage",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "stage": "WAITING_FOR_APPROVAL"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.174Z",
+          "kind": "approval.requested",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.448Z",
+          "kind": "approval.granted",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "by": "bob",
+            "jti": "6d73c879-a252-47fc-9874-8615fa49aec3"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.448Z",
+          "kind": "stage",
+          "stage": "REVALIDATING_ACCESS",
+          "detail": {
+            "stage": "REVALIDATING_ACCESS"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:01.558Z",
+          "kind": "stage",
+          "stage": "APPLYING_REMEDIATION",
+          "detail": {
+            "stage": "APPLYING_REMEDIATION"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:34.764Z",
+          "kind": "operation.duplicate_prevented",
+          "stage": "APPLYING_REMEDIATION",
+          "detail": {
+            "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+            "attempt": 2
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:34.764Z",
+          "kind": "stage",
+          "stage": "VERIFYING",
+          "detail": {
+            "stage": "VERIFYING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:34.940Z",
+          "kind": "stage",
+          "stage": "COMPLETED",
+          "detail": {
+            "stage": "COMPLETED"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:34.940Z",
+          "kind": "workflow.completed",
+          "stage": "COMPLETED",
+          "detail": {
+            "stage": "COMPLETED"
+          }
+        }
+      ],
+      "diagnosis": {
+        "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
+        "root_cause": "Missing composite index on orders(customer_id, created_at).",
+        "evidence": [
+          "Plan shows a parallel sequential scan on orders followed by a sort.",
+          "orders has about two million rows and only a primary key index."
+        ],
+        "query_id": "orders_by_customer",
+        "customer_id": 4242,
+        "proposed_operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        },
+        "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
+        "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
+      },
+      "baseline": {
+        "query_id": "orders_by_customer",
+        "node_types": [
+          "Limit",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on orders"
+        ],
+        "uses_index": false,
+        "execution_ms": {
+          "min": 46.457,
+          "median": 55.43,
+          "max": 83.042
+        },
+        "planning_ms": 0.049,
+        "shared_buffers_read": 601,
+        "shared_buffers_hit": 16142,
+        "runs": 5,
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "c21f5bc7503c",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:58:00.762Z",
+          "revoked": true
+        }
+      },
+      "proposal": {
+        "operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        },
+        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+      },
+      "approval": {
+        "status": "approved",
+        "decidedBy": "bob",
+        "jti": "6d73c879-a252-47fc-9874-8615fa49aec3",
+        "decidedAt": "2026-12-17T11:58:01.448Z",
+        "expiresAt": "2026-12-17T12:13:01.000Z"
+      },
+      "revalidation": {
+        "authorised": true,
+        "approvedBy": "bob",
+        "approvalExpiresAt": "2026-12-17T12:13:01.000Z",
+        "capabilities": [
+          "read"
+        ]
+      },
+      "application": {
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c",
+        "status": "already_committed",
+        "attempt": 2,
+        "result": {
+          "build_ms": 1140,
+          "duplicate": true,
+          "statement": "CREATE INDEX dal_orders_283a6ea1f6f0 ON orders.orders (customer_id, created_at)",
+          "index_name": "dal_orders_283a6ea1f6f0",
+          "original_attempt": 1
+        },
+        "lease": {
+          "role": "orders-remediate",
+          "lease_id_hash": "ffc8557cca82",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:58:34.717Z",
+          "revoked": true
+        },
+        "recovered": true
+      },
+      "verification": {
+        "query_id": "orders_by_customer",
+        "node_types": [
+          "Limit",
+          "Index Scan on orders using dal_orders_283a6ea1f6f0"
+        ],
+        "uses_index": true,
+        "execution_ms": {
+          "min": 0.018,
+          "median": 0.024,
+          "max": 0.696
+        },
+        "planning_ms": 0.014,
+        "shared_buffers_read": 0,
+        "shared_buffers_hit": 23,
+        "runs": 5,
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "dffd8f387cdc",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:58:34.864Z",
+          "revoked": true
+        },
+        "improved": true,
+        "speedup": 2309.6
+      },
+      "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+    },
+    "activities": [
+      {
+        "type": "inspect-listTools",
+        "scheduledAt": "2026-12-17T11:57:59.779669002Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:57:59.859825752Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:57:59.893078169Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:57:59.906353294Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:57:59.930267461Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.060057961Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:00.112931127Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.124666044Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:58:00.148405961Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.419290294Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:00.451428794Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.467233586Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:58:00.493359627Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.566615044Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:00.650104461Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.668490961Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:00.703429086Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:00.714435003Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "measureQuery",
+        "scheduledAt": "2026-12-17T11:58:00.734530128Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:01.087543211Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "proposeRemediation",
+        "scheduledAt": "2026-12-17T11:58:01.103574419Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:01.168032878Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "revalidateAccess",
+        "scheduledAt": "2026-12-17T11:58:01.476067295Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:01.551077253Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "applyRemediation",
+        "scheduledAt": "2026-12-17T11:58:01.576609670Z",
+        "attempt": 2,
+        "lastFailure": "activity Heartbeat timeout",
+        "closedAt": "2026-12-17T11:58:34.758834171Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "verifyRemediation",
+        "scheduledAt": "2026-12-17T11:58:34.789261796Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:34.896403005Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:34.922917255Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:34.935142046Z",
+        "outcome": "completed"
+      }
+    ],
+    "mcp": [
+      {
+        "time": "2026-12-17T11:57:59.946Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "inspect_database",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:57:59.971Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.047Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "inspect_database",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.162Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.171Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.415Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.510Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.522Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.562Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.752Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:00.763Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.083Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.118Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.126Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.162Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.532Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "revalidate_access",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=12;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.546Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "revalidate_access",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=12;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.600Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:01.610Z",
+        "server": "mcp-remediate",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:02.798Z",
+        "server": "mcp-remediate",
+        "event": "operation.committed",
+        "attempt": 1,
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+      },
+      {
+        "time": "2026-12-17T11:58:02.798Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:34.682Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=2"
+      },
+      {
+        "time": "2026-12-17T11:58:34.717Z",
+        "server": "mcp-remediate",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=2"
+      },
+      {
+        "time": "2026-12-17T11:58:34.747Z",
+        "server": "mcp-remediate",
+        "event": "operation.duplicate_prevented",
+        "attempt": 2,
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+      },
+      {
+        "time": "2026-12-17T11:58:34.747Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=13;attempt=2"
+      },
+      {
+        "time": "2026-12-17T11:58:34.842Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "verify_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=14;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:34.865Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=14;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:34.890Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "verify_remediation",
+        "correlationId": "wf=dbops-24d8ef12-6554-4f9e-93ae-dc01bccbd6ad;act=14;attempt=1"
+      }
+    ],
+    "operationEvents": [
+      {
+        "time": "2026-12-17T11:58:02.798Z",
+        "server": "mcp-remediate",
+        "event": "operation.committed",
+        "attempt": 1,
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+      },
+      {
+        "time": "2026-12-17T11:58:34.747Z",
+        "server": "mcp-remediate",
+        "event": "operation.duplicate_prevented",
+        "attempt": 2,
+        "operationId": "283a6ea1f6f03da189ab683659a86074ae3b6f1ae54e6020e4bb29f6a9f9ea5c"
+      }
+    ],
+    "remediateLeases": 2
+  },
+  "B": {
+    "workflowId": "dbops-58654039-b421-47a7-b8ed-3f15c0564aed",
+    "grantTtl": 20,
+    "approvedAt": "2026-12-17T11:58:38.322Z",
+    "crashedAt": "2026-12-17T11:58:41.338Z",
+    "restartedAt": "2026-12-17T11:58:42.785Z",
+    "atCrash": {
+      "ledger": [
+        {
+          "operation_id": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+          "attempt": 1,
+          "approved_by": "bob"
+        }
+      ],
+      "indexes": [
+        "dal_orders_8afe8f187fe7"
+      ]
+    },
+    "after": {
+      "ledger": [
+        {
+          "operation_id": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+          "attempt": 1,
+          "approved_by": "bob"
+        }
+      ],
+      "indexes": [
+        "dal_orders_8afe8f187fe7"
+      ]
+    },
+    "finalState": {
+      "stage": "COMPLETED",
+      "workflowId": "dbops-58654039-b421-47a7-b8ed-3f15c0564aed",
+      "runId": "01a283de-583b-78b4-b3c2-714f67b75059",
+      "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+      "requestedBy": "alice",
+      "modelId": "agent",
+      "timeline": [
+        {
+          "at": "2026-12-17T11:58:36.616Z",
+          "kind": "workflow.started",
+          "stage": "SUBMITTED",
+          "detail": {
+            "requestedBy": "alice"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:36.616Z",
+          "kind": "stage",
+          "stage": "INSPECTING",
+          "detail": {
+            "stage": "INSPECTING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:36.882Z",
+          "kind": "tool.called",
+          "stage": "INSPECTING",
+          "detail": {
+            "tool": "inspect_database",
+            "toolCallId": "mock-1"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.189Z",
+          "kind": "tool.called",
+          "stage": "INSPECTING",
+          "detail": {
+            "tool": "diagnose_query",
+            "toolCallId": "mock-2"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.189Z",
+          "kind": "stage",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "stage": "DIAGNOSING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.330Z",
+          "kind": "tool.called",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "tool": "propose_remediation",
+            "toolCallId": "mock-3"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.370Z",
+          "kind": "agent.investigation_finished",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "steps": 4
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.408Z",
+          "kind": "agent.diagnosis",
+          "stage": "DIAGNOSING",
+          "detail": {
+            "query_id": "orders_by_customer",
+            "operation": {
+              "type": "create_index",
+              "table": "orders",
+              "columns": [
+                "customer_id",
+                "created_at"
+              ]
+            }
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.408Z",
+          "kind": "stage",
+          "stage": "PROPOSING_REMEDIATION",
+          "detail": {
+            "stage": "PROPOSING_REMEDIATION"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.931Z",
+          "kind": "proposal.validated",
+          "stage": "PROPOSING_REMEDIATION",
+          "detail": {
+            "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+            "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.931Z",
+          "kind": "stage",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "stage": "WAITING_FOR_APPROVAL"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:37.931Z",
+          "kind": "approval.requested",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:38.322Z",
+          "kind": "approval.granted",
+          "stage": "WAITING_FOR_APPROVAL",
+          "detail": {
+            "by": "bob",
+            "jti": "69921dd5-4689-4f49-953c-38a3d9a4e2d8"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:38.322Z",
+          "kind": "stage",
+          "stage": "REVALIDATING_ACCESS",
+          "detail": {
+            "stage": "REVALIDATING_ACCESS"
+          }
+        },
+        {
+          "at": "2026-12-17T11:58:38.410Z",
+          "kind": "stage",
+          "stage": "APPLYING_REMEDIATION",
+          "detail": {
+            "stage": "APPLYING_REMEDIATION"
+          }
+        },
+        {
+          "at": "2026-12-17T11:59:11.743Z",
+          "kind": "operation.reconciled",
+          "stage": "APPLYING_REMEDIATION",
+          "detail": {
+            "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+            "committedByAttempt": 1,
+            "applyFailure": "ApprovalInvalid"
+          }
+        },
+        {
+          "at": "2026-12-17T11:59:11.743Z",
+          "kind": "stage",
+          "stage": "VERIFYING",
+          "detail": {
+            "stage": "VERIFYING"
+          }
+        },
+        {
+          "at": "2026-12-17T11:59:11.964Z",
+          "kind": "stage",
+          "stage": "COMPLETED",
+          "detail": {
+            "stage": "COMPLETED"
+          }
+        },
+        {
+          "at": "2026-12-17T11:59:11.964Z",
+          "kind": "workflow.completed",
+          "stage": "COMPLETED",
+          "detail": {
+            "stage": "COMPLETED"
+          }
+        }
+      ],
+      "diagnosis": {
+        "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
+        "root_cause": "Missing composite index on orders(customer_id, created_at).",
+        "evidence": [
+          "Plan shows a parallel sequential scan on orders followed by a sort.",
+          "orders has about two million rows and only a primary key index."
+        ],
+        "query_id": "orders_by_customer",
+        "customer_id": 4242,
+        "proposed_operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        },
+        "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
+        "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
+      },
+      "baseline": {
+        "query_id": "orders_by_customer",
+        "node_types": [
+          "Limit",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan on orders"
+        ],
+        "uses_index": false,
+        "execution_ms": {
+          "min": 49.665,
+          "median": 57.471,
+          "max": 70.652
+        },
+        "planning_ms": 0.055,
+        "shared_buffers_read": 636,
+        "shared_buffers_hit": 16107,
+        "runs": 5,
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "110992b7074d",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:58:37.448Z",
+          "revoked": true
+        }
+      },
+      "proposal": {
+        "operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        },
+        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
+        "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733"
+      },
+      "approval": {
+        "status": "approved",
+        "decidedBy": "bob",
+        "jti": "69921dd5-4689-4f49-953c-38a3d9a4e2d8",
+        "decidedAt": "2026-12-17T11:58:38.322Z",
+        "expiresAt": "2026-12-17T11:58:58.000Z"
+      },
+      "revalidation": {
+        "authorised": true,
+        "approvedBy": "bob",
+        "approvalExpiresAt": "2026-12-17T11:58:58.000Z",
+        "capabilities": [
+          "read"
+        ]
+      },
+      "application": {
+        "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733",
+        "status": "already_committed",
+        "attempt": 1,
+        "result": {
+          "build_ms": 1984,
+          "statement": "CREATE INDEX dal_orders_8afe8f187fe7 ON orders.orders (customer_id, created_at)",
+          "index_name": "dal_orders_8afe8f187fe7"
+        },
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "cedb1daf6dab",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:59:11.700Z",
+          "revoked": true
+        },
+        "recovered": true,
+        "reconciled": true
+      },
+      "verification": {
+        "query_id": "orders_by_customer",
+        "node_types": [
+          "Limit",
+          "Index Scan on orders using dal_orders_8afe8f187fe7"
+        ],
+        "uses_index": true,
+        "execution_ms": {
+          "min": 0.029,
+          "median": 0.03,
+          "max": 2.62
+        },
+        "planning_ms": 0.017,
+        "shared_buffers_read": 0,
+        "shared_buffers_hit": 23,
+        "runs": 5,
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "6d989a5ca997",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-17T11:59:11.858Z",
+          "revoked": true
+        },
+        "improved": true,
+        "speedup": 1915.7
+      },
+      "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+    },
+    "activities": [
+      {
+        "type": "inspect-listTools",
+        "scheduledAt": "2026-12-17T11:58:36.681708797Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:36.750300422Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:36.773761130Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:36.785982172Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:58:36.807828380Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:36.877292881Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:36.902619089Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:36.913091756Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:58:36.933515131Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.183359089Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:37.208852964Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.226748381Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:58:37.258151797Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.325160006Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:37.351712797Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.364509131Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:58:37.394078881Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.403511464Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "measureQuery",
+        "scheduledAt": "2026-12-17T11:58:37.424156047Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.770914464Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "proposeRemediation",
+        "scheduledAt": "2026-12-17T11:58:37.794368756Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:37.925090631Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "revalidateAccess",
+        "scheduledAt": "2026-12-17T11:58:38.341881798Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:58:38.400189215Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "applyRemediation",
+        "scheduledAt": "2026-12-17T11:58:38.425299715Z",
+        "attempt": 2,
+        "lastFailure": "activity Heartbeat timeout",
+        "closedAt": "2026-12-17T11:59:11.577092049Z",
+        "outcome": "failed"
+      },
+      {
+        "type": "getOperationStatus",
+        "scheduledAt": "2026-12-17T11:59:11.636093716Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:59:11.736610049Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "verifyRemediation",
+        "scheduledAt": "2026-12-17T11:59:11.759141008Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:59:11.913415258Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:59:11.942835216Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:59:11.959157258Z",
+        "outcome": "completed"
+      }
+    ],
+    "mcp": [
+      {
+        "time": "2026-12-17T11:58:36.821Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "inspect_database",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:36.830Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:36.871Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "inspect_database",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=3;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:36.947Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:36.955Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.178Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=5;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.281Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.290Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.321Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=7;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.440Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.448Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.765Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "diagnose_query",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=10;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.842Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.866Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:37.919Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "propose_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=11;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:38.375Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "revalidate_access",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=12;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:38.387Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "revalidate_access",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=12;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:38.458Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:38.468Z",
+        "server": "mcp-remediate",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:58:40.505Z",
+        "server": "mcp-remediate",
+        "event": "operation.committed",
+        "attempt": 1,
+        "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733"
+      },
+      {
+        "time": "2026-12-17T11:58:40.505Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.525Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=2"
+      },
+      {
+        "time": "2026-12-17T11:59:11.528Z",
+        "server": "mcp-remediate",
+        "event": "operation.denied",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=2",
+        "code": "ApprovalInvalid"
+      },
+      {
+        "time": "2026-12-17T11:59:11.670Z",
+        "server": "mcp-remediate",
+        "event": "tool.invoked",
+        "tool": "get_operation_status",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=14;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.701Z",
+        "server": "mcp-remediate",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=14;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.729Z",
+        "server": "mcp-remediate",
+        "event": "tool.completed",
+        "tool": "get_operation_status",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=14;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.829Z",
+        "server": "mcp-inspect",
+        "event": "tool.invoked",
+        "tool": "verify_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=15;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.859Z",
+        "server": "mcp-inspect",
+        "event": "credential.issued",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=15;attempt=1"
+      },
+      {
+        "time": "2026-12-17T11:59:11.905Z",
+        "server": "mcp-inspect",
+        "event": "tool.completed",
+        "tool": "verify_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=15;attempt=1"
+      }
+    ],
+    "operationEvents": [
+      {
+        "time": "2026-12-17T11:58:40.505Z",
+        "server": "mcp-remediate",
+        "event": "operation.committed",
+        "attempt": 1,
+        "operationId": "8afe8f187fe77a0ae6de3475504dfc5957b0ecb517044e5a6cd027948fb5b733"
+      },
+      {
+        "time": "2026-12-17T11:59:11.528Z",
+        "server": "mcp-remediate",
+        "event": "operation.denied",
+        "tool": "apply_remediation",
+        "correlationId": "wf=dbops-58654039-b421-47a7-b8ed-3f15c0564aed;act=13;attempt=2",
+        "code": "ApprovalInvalid"
+      }
+    ],
+    "remediateLeases": 1
+  }
+}
