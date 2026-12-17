@@ -1,6 +1,6 @@
 # Experiment 0, real model: baseline with a local model
 
-Date: 2026-12-17. Script: [`experiments/exp0-baseline.ts`](../../../experiments/exp0-baseline.ts), run with `MODEL_PROVIDER=ollama MODEL_ID=qwen2:7b make worker-up`, then `EXP0_DIR=0-baseline-ollama/run-N EXP_MODEL='ollama qwen2:7b' make exp-0`. Evidence: `run-0/` to `run-3/`.
+Date: 2026-12-17. Script: [`experiments/exp0-baseline.ts`](../../../experiments/exp0-baseline.ts), run with `MODEL_PROVIDER=ollama MODEL_ID=qwen2:7b task worker-up`, then `EXP0_DIR=0-baseline-ollama/run-N EXP_MODEL='ollama qwen2:7b' task exp-0`. Evidence: `run-0/` to `run-3/`.
 
 The reference result for Experiment 0 uses the scripted model: see [`../0-baseline/`](../0-baseline/). This page records what happened when a real model drove the same Workflow.
 

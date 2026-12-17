@@ -9,7 +9,7 @@ import { startAgent, waitForStage, approve, history, rawHistory, encryptionSumma
 const EXP = '7-payload-codec';
 const checks: Check[] = [];
 const OUTAGE_MS = 30_000;
-if (!workerRunning()) throw new Error('start the Worker container first: make worker-up');
+if (!workerRunning()) throw new Error('start the Worker container first: task worker-up');
 if (codecs.length === 0) throw new Error('PAYLOAD_CODEC must be vault-transit for this experiment');
 clearFaults();
 const started = new Date().toISOString();

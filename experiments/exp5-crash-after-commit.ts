@@ -8,7 +8,7 @@ import { startAgent, waitForStage, approve, history, scanHistory, vaultAudit, wr
 
 const EXP = '5-crash-after-commit';
 const checks: Check[] = [];
-if (!workerRunning()) throw new Error('start the Worker container first: make worker-up');
+if (!workerRunning()) throw new Error('start the Worker container first: task worker-up');
 clearFaults();
 const TERMINAL = ['COMPLETED', 'FAILED', 'ACCESS_DENIED', 'REJECTED'];
 const started = new Date().toISOString();

@@ -22,7 +22,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
   }
   let runs: Awaited<ReturnType<typeof listRuns>> = [];
   let temporalError: string | null = null;
-  try { runs = await listRuns(); } catch { temporalError = 'Temporal is not reachable. Start the stack with make up.'; }
+  try { runs = await listRuns(); } catch { temporalError = 'Temporal is not reachable. Start the stack with task up.'; }
   return (
     <>
       <h1>Runs</h1>

@@ -5,11 +5,11 @@ This lab runs locally. This page covers the local setup and what is needed to pu
 ## Local (the reference setup)
 
 ```shell
-make bootstrap-secrets   # .env.local, mode 600
-make up                  # Temporal, Keycloak, Vault, PostgreSQL, both MCP servers
-make bootstrap           # Terraform: Vault auth, policies, database secrets engine; rotate root
-make worker-up           # Worker container (control network only)
-make web                 # Next.js on http://127.0.0.1:3000
+task bootstrap-secrets   # .env.local, mode 600
+task up                  # Temporal, Keycloak, Vault, PostgreSQL, both MCP servers
+task bootstrap           # Terraform: Vault auth, policies, database secrets engine; rotate root
+task worker-up           # Worker container (control network only)
+task web                 # Next.js on http://127.0.0.1:3000
 ```
 
 Sign in as `alice` (requester) or `bob` (requester and approver). Their passwords are in `.env.local`. To see the full flow, start a run as `alice` and approve it as `bob`, because a requester cannot approve their own run.

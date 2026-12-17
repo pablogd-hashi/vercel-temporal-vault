@@ -14,7 +14,7 @@ const checks: Check[] = [];
 const ms = (a: string, b: string) => new Date(b).getTime() - new Date(a).getTime();
 const DOWN_MS = 10_000;
 
-if (!workerRunning()) throw new Error('start the Worker container first: make worker-up');
+if (!workerRunning()) throw new Error('start the Worker container first: task worker-up');
 clearFaults();
 
 async function ledgerFor(wf: string) {

@@ -15,7 +15,7 @@ terraform -chdir=infrastructure/terraform apply -input=false -auto-approve
 
 # Rotate vault_admin's password: afterwards only Vault knows it (ADR 0006).
 # Vault dev mode loses this configuration on restart, so a fresh Vault needs a fresh ordersdb
-# volume (make reset) or a manual password reset of vault_admin.
+# volume (task reset) or a manual password reset of vault_admin.
 curl -fsS -X POST -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/database/rotate-root/ordersdb" >/dev/null
 echo "bootstrap complete: database root credential rotated"
 

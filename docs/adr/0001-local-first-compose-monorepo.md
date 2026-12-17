@@ -12,7 +12,7 @@ The brief requires a reproducible local environment before any Vercel deployment
 - Temporal's persistence is SQLite inside the Temporal container, so it is physically separate from the protected `ordersdb`.
 
 ## Consequences
-- One `make up` brings up the lab. The dev server is not a production Temporal deployment; that is acceptable because the experiments target Worker, Activity and Workflow semantics, not server high availability.
+- One `task up` brings up the lab. The dev server is not a production Temporal deployment; that is acceptable because the experiments target Worker, Activity and Workflow semantics, not server high availability.
 - Killing the Worker container (Experiment 1) does not touch Temporal state.
 
 ## Alternatives

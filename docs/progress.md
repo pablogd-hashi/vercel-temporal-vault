@@ -7,12 +7,12 @@ Resume point for any new session. Update at the end of every work block. Newest 
 - **Phase 0: research and design.** Done, pending Pablo's review.
   - `docs/research.md`, `docs/architecture.md` (Figure 1), `docs/threat-model.md`, `docs/adr/0001-0008`, `docs/implementation-plan.md`.
 - **Phase 1: infrastructure.** Done.
-  - `make up` (Compose: Temporal dev server, Keycloak 26.8.3, Vault 2.2.2 dev, PostgreSQL 18.7), `make bootstrap` (Terraform + root rotation), `make spikes` (9 checks, all pass).
+  - `task up` (Compose: Temporal dev server, Keycloak 26.8.3, Vault 2.2.2 dev, PostgreSQL 18.7), `task bootstrap` (Terraform + root rotation), `task spikes` (9 checks, all pass).
   - Results: `docs/experiments/phase-1-spikes/README.md`. Key findings: sessions survive `VALID UNTIL` and default revocation; default revocation fails on the hardened schema; remediation role moved to an allow-listed `SECURITY DEFINER` function.
   - Host ports are in the 2xxxx range (other local stacks use 8200, 55432).
 - **Phase 2: secure MCP server.** Done.
   - `services/mcp-server` runs as two containers, `mcp-inspect` (port 23001) and `mcp-remediate` (port 23002), loopback-only on the host.
-  - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
+  - `task test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
 - **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Real-model variants of Experiments 0 and 4 run with a local model (`qwen2:7b` through Ollama).

@@ -10,7 +10,7 @@ import { startAgent, waitForStage, approve, history, scanHistory, vaultAudit, wr
 const EXP = '2-outlive-credentials';
 const checks: Check[] = [];
 const WAIT_MS = 90_000; // longer than the 60 s lease TTL and the 60 s default TTL of the database role
-if (!workerRunning()) throw new Error('start the Worker container first: make worker-up');
+if (!workerRunning()) throw new Error('start the Worker container first: task worker-up');
 clearFaults();
 
 // Vault-generated roles and sessions, names hashed. A role left by an earlier failed revocation (the

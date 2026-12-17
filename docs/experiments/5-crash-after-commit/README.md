@@ -1,6 +1,6 @@
 # Experiment 5: Crash after commit
 
-Date: 2026-12-17. Script: [`experiments/exp5-crash-after-commit.ts`](../../../experiments/exp5-crash-after-commit.ts) (`make worker-up && make exp-5`). Evidence: [`evidence/`](evidence/), first run in [`evidence/run-1/`](evidence/run-1/). Model: deterministic mock.
+Date: 2026-12-17. Script: [`experiments/exp5-crash-after-commit.ts`](../../../experiments/exp5-crash-after-commit.ts) (`task worker-up && task exp-5`). Evidence: [`evidence/`](evidence/), first run in [`evidence/run-1/`](evidence/run-1/). Model: deterministic mock.
 
 ## Hypothesis
 

@@ -1,6 +1,6 @@
 # Experiment 6: Revoke between attempts
 
-Date: 2026-12-17. Script: [`experiments/exp6-revoke-between-attempts.ts`](../../../experiments/exp6-revoke-between-attempts.ts) (`make worker-up && make exp-6`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
+Date: 2026-12-17. Script: [`experiments/exp6-revoke-between-attempts.ts`](../../../experiments/exp6-revoke-between-attempts.ts) (`task worker-up && task exp-6`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
 
 ## Hypothesis
 

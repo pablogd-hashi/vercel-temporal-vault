@@ -1,6 +1,6 @@
 # Experiment 1: Kill the Worker
 
-Date: 2026-12-17. Script: [`experiments/exp1-kill-worker.ts`](../../../experiments/exp1-kill-worker.ts) (`make worker-up && make exp-1`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
+Date: 2026-12-17. Script: [`experiments/exp1-kill-worker.ts`](../../../experiments/exp1-kill-worker.ts) (`task worker-up && task exp-1`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
 
 ## Hypothesis
 

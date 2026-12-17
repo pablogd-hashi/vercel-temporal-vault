@@ -1,6 +1,6 @@
 # Experiment 7: Payload encryption with Vault Transit
 
-Date: 2026-12-17. Script: [`experiments/exp7-codec.ts`](../../../experiments/exp7-codec.ts) (`make worker-up && make exp-7`). Evidence: [`evidence/`](evidence/), first run in [`run-1/`](run-1/). Model: deterministic mock. Design: [ADR 0009](../../adr/0009-vault-transit-payload-codec.md).
+Date: 2026-12-17. Script: [`experiments/exp7-codec.ts`](../../../experiments/exp7-codec.ts) (`task worker-up && task exp-7`). Evidence: [`evidence/`](evidence/), first run in [`run-1/`](run-1/). Model: deterministic mock. Design: [ADR 0009](../../adr/0009-vault-transit-payload-codec.md).
 
 ## Hypothesis
 

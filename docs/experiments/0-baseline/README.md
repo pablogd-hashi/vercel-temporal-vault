@@ -1,6 +1,6 @@
 # Experiment 0: Baseline
 
-Date: 2026-12-17. Script: [`experiments/exp0-baseline.ts`](../../../experiments/exp0-baseline.ts) (`make exp-0`). Evidence: [`evidence/`](evidence/). Workflow `dbops-cd697be9-4e3d-495d-baea-0664be9445a0`.
+Date: 2026-12-17. Script: [`experiments/exp0-baseline.ts`](../../../experiments/exp0-baseline.ts) (`task exp-0`). Evidence: [`evidence/`](evidence/). Workflow `dbops-cd697be9-4e3d-495d-baea-0664be9445a0`.
 
 **Model: deterministic mock** (`MODEL_PROVIDER=mock`, ADR 0008). The agent's tool choices are scripted, so this run establishes the infrastructure, security and durability baseline, not model behaviour. A real-model run is pending a provider choice.
 
@@ -8,7 +8,7 @@ Date: 2026-12-17. Script: [`experiments/exp0-baseline.ts`](../../../experiments/
 The complete workflow runs end to end with every external call recorded as an Activity, credentials issued just in time and revoked, and no credential in persisted history.
 
 ## Setup
-Compose stack after `make reset && make up && make bootstrap`; Worker on the host (`scripts/worker-host.sh`); database reset (no `dal_` indexes, empty ledger). The script plays Web's role for approval: it signs a grant with Web's key and sends the `approve` Signal.
+Compose stack after `task reset && task up && task bootstrap`; Worker on the host (`scripts/worker-host.sh`); database reset (no `dal_` indexes, empty ledger). The script plays Web's role for approval: it signs a grant with Web's key and sends the `approve` Signal.
 
 ## Failure injection
 None.

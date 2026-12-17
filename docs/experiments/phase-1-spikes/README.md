@@ -1,6 +1,6 @@
 # Phase 1 verification spikes
 
-Date: 2026-12-17. Script: [`experiments/phase1-spikes.ts`](../../../experiments/phase1-spikes.ts) (`make spikes`). Evidence: [`evidence/`](evidence/).
+Date: 2026-12-17. Script: [`experiments/phase1-spikes.ts`](../../../experiments/phase1-spikes.ts) (`task spikes`). Evidence: [`evidence/`](evidence/).
 
 Stack: Vault 2.2.2 (dev mode), Keycloak 26.8.3 (`--features=resource-indicators`), PostgreSQL 18.7, Docker Compose on macOS (Docker 24.0.5).
 

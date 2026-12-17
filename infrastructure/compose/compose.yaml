@@ -30,7 +30,7 @@ services:
     command: start-dev --import-realm --features=resource-indicators --health-enabled=true
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run make bootstrap-secrets}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run task bootstrap-secrets}
       # Tokens carry this issuer whether they were requested from the host or the Docker network.
       KC_HOSTNAME: http://localhost:${KEYCLOAK_HOST_PORT:-28180}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"

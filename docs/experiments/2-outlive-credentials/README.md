@@ -1,6 +1,6 @@
 # Experiment 2: Outlive the credentials
 
-Date: 2026-12-17. Script: [`experiments/exp2-outlive-credentials.ts`](../../../experiments/exp2-outlive-credentials.ts) (`make worker-up && make exp-2`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
+Date: 2026-12-17. Script: [`experiments/exp2-outlive-credentials.ts`](../../../experiments/exp2-outlive-credentials.ts) (`task worker-up && task exp-2`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
 
 ## Hypothesis
 

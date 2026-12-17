@@ -6,7 +6,7 @@ rnd() { openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 32; }
 if [[ -f .env.local ]]; then
   # Add secrets introduced after the file was generated; never change existing ones.
   for v in WEB_SESSION_SECRET KC_WORKER_CODEC_SECRET KC_WEB_CODEC_SECRET; do grep -q "^$v=" .env.local || { echo "$v=$(rnd)" >> .env.local; echo "added $v"; }; done
-  echo ".env.local exists; delete it (make reset) to regenerate"; exit 0
+  echo ".env.local exists; delete it (task reset) to regenerate"; exit 0
 fi
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 openssl genpkey -algorithm ed25519 -out "$tmp/priv.pem" 2>/dev/null

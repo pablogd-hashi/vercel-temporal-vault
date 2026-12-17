@@ -10,7 +10,7 @@ import { startAgent, waitForStage, approve, history, scanHistory, vaultAudit, wr
 
 const EXP = '3-revoke-while-waiting';
 const checks: Check[] = [];
-if (!workerRunning()) throw new Error('start the Worker container first: make worker-up');
+if (!workerRunning()) throw new Error('start the Worker container first: task worker-up');
 clearFaults();
 const TERMINAL = ['COMPLETED', 'FAILED', 'ACCESS_DENIED', 'REJECTED'];
 const ledgerFor = (wf: string) => superuser(async (c) => (await c.query('SELECT attempt, approved_by FROM ops.operation_ledger WHERE workflow_id = $1', [wf])).rows);

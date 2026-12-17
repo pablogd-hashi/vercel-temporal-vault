@@ -1,4 +1,4 @@
-// Shared helpers for integration tests against the local Compose stack (make up && make bootstrap).
+// Shared helpers for integration tests against the local Compose stack (task up && task bootstrap).
 import { readFileSync } from 'node:fs';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';

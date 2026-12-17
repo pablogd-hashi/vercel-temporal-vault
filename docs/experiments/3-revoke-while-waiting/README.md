@@ -1,6 +1,6 @@
 # Experiment 3: Revoke access while waiting
 
-Date: 2026-12-17. Script: [`experiments/exp3-revoke-while-waiting.ts`](../../../experiments/exp3-revoke-while-waiting.ts) (`make worker-up && make exp-3`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
+Date: 2026-12-17. Script: [`experiments/exp3-revoke-while-waiting.ts`](../../../experiments/exp3-revoke-while-waiting.ts) (`task worker-up && task exp-3`). Evidence: [`evidence/`](evidence/). Model: deterministic mock.
 
 ## Hypothesis
 
