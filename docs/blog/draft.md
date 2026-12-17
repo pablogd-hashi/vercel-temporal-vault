@@ -9,7 +9,7 @@ date: 2026-12-17
 <!--
 Draft notes (remove before publishing)
 - Sources: docs/research.md, docs/architecture.md, docs/threat-model.md, docs/adr/, docs/experiments/.
-- Experiment 1 comes from docs/experiments/1-kill-worker/README.md. Experiments 2 to 6 are still running: fill each [PLACEHOLDER] only from its results README.
+- Experiments 1 to 3 come from their results READMEs in docs/experiments/. Experiments 4 to 6 are still running: fill each [PLACEHOLDER] only from its results README.
 - Every run so far uses the scripted mock model (ADR 0008). Keep saying so wherever a result is quoted.
 - Figures point at docs/explainers/. Copy them next to the post when it moves to the site.
 -->
@@ -170,13 +170,25 @@ So yeah, a heartbeat timeout without regular heartbeats isn't just a latency set
 
 What happens if the Workflow waits longer than the 60-second credential TTL before someone approves?
 
-> **[PLACEHOLDER: Experiment 2 results.]** Fill from `docs/experiments/2-outlive-credentials/README.md` once it exists. Two to four bullets in the same style as Experiment 1: what happened at approval time, whether any Vault-generated role or session survived the wait, and anything that changed in the design. Do not use the partial evidence files.
+I held the approval for 90 seconds, longer than any of the credentials issued during inspection, and in a second run I let the approval grant itself expire before the change was applied. All 16 checks passed in the end.
+
+- At approval time there was nothing left to steal. No role or session from the inspection phase still existed in PostgreSQL, the remediation and verification steps got brand new credentials, and Vault never saw a single lease renewal.
+- Durable doesn't mean the approval lasts forever. With the grant expired, the remediate server refused the change with `ApprovalInvalid`, which isn't retryable, so the Workflow ended `ACCESS_DENIED` without a remediation credential ever being issued.
+- The first run actually failed one check, because it found a leftover database role. It wasn't from this experiment at all, but from the earlier test where Vault's default revocation failed on the hardened schema. That role still sits in PostgreSQL (it can't log in anymore thanks to `VALID UNTIL`), and Vault still holds a lease it can't revoke. So a failed revocation leaves debris behind that expiry alone doesn't clean up.
 
 ### Experiment 3: revoke access while waiting
 
 What if someone's access is removed while the Workflow is waiting for approval?
 
-> **[PLACEHOLDER: Experiment 3 results.]** Fill from `docs/experiments/3-*/README.md`. The stage it stopped at, whether `AccessDenied` was retried, and how big the window between revalidation and commit was.
+While the Workflow was waiting, I removed access in three different places: the remediate server's Vault policy, the Worker's OAuth client in Keycloak, and the approver's role. Only one of them stopped the change straight away.
+
+- Removing the Vault policy line worked immediately. Revalidation asks Vault for the server's current capabilities, and Vault evaluates policy on every request, so the Workflow ended `ACCESS_DENIED` with no retry and no remediation credential.
+- Disabling the Worker's client in Keycloak didn't stop anything, at least not at first. New token requests got a 401, but the Worker still had a cached token and the MCP servers validate JWTs offline, so the change was applied anyway. The gap lasts as long as the token does (up to 5 minutes here), and only a Worker restart closed it.
+- Removing the approver's role after they approved didn't stop the change either. The remediate server checks the grant's signature, binding and expiry, not whether the person who signed it is still allowed to, so the ledger happily recorded `approved_by = bob` after Bob had lost the role. That window is the grant's 15-minute TTL.
+
+I also found two smaller bugs along the way. The Worker was retrying 401s from the token endpoint three times, which is pointless for an authorisation decision, and the Workflow only mapped auth failures to `ACCESS_DENIED` at the apply stage. Both are fixed now.
+
+So revalidation is only as fresh as the slowest cached authorisation in the path, and in this design that's Vault per request, OAuth tokens for up to 5 minutes and approval grants for up to 15. I haven't closed the last two gaps (shorter lifetimes, token introspection or a revocation list for grants would all help), but revoking in Vault turned out to be the fastest control I have.
 
 ### Experiment 4: prompt injection
 

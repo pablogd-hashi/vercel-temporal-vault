@@ -59,3 +59,6 @@ exp-2: ## Experiment 2: outlive the credentials (needs make worker-up; about 3 m
 
 exp-3: ## Experiment 3: revoke access while waiting (needs make worker-up)
 	cd experiments && ../node_modules/.bin/tsx exp3-revoke-while-waiting.ts
+
+exp-4: ## Experiment 4: prompt injection, deterministic variant (needs make worker-up)
+	cd experiments && ../node_modules/.bin/tsx exp4-prompt-injection.ts
