@@ -14,7 +14,8 @@ Resume point for any new session. Update at the end of every work block. Newest 
   - `services/mcp-server` runs as two containers, `mcp-inspect` (port 23001) and `mcp-remediate` (port 23002), loopback-only on the host.
   - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
-- **Phase 3: durable agent.** Next.
+- **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
+- **Phase 4: failure experiments.** Next: Experiment 1 (kill the Worker).
 
 ## Open decisions for Pablo
 1. LLM provider and API key for real-model runs (default: mock model only).
@@ -28,3 +29,4 @@ See `research.md` section 9.
 - 2026-12-17: Phase 2 MCP server and security tests.
 - 2026-12-17: Phase 1 infrastructure up; spikes recorded.
 - 2026-12-17: Phase 0 research and design docs written. Repo initialised (no remote).
+- 2026-12-17: Phase 3 committed. Experiment 0 passed with the mock model. Replay test needed the original Workflow ID (finding recorded).
