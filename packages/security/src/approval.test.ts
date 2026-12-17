@@ -8,7 +8,7 @@ import { RemediationOperation } from '@dal/contracts';
 const { privateKey, publicKey } = generateKeyPairSync('ed25519');
 const priv = Buffer.from(privateKey.export({ type: 'pkcs8', format: 'pem' }) as string).toString('base64');
 const pub = Buffer.from(publicKey.export({ type: 'spki', format: 'pem' }) as string).toString('base64');
-const op = { type: 'create_index', table: 'orders', columns: ['customer_id', 'created_at'] } as const;
+const op: RemediationOperation = { type: 'create_index', table: 'orders', columns: ['customer_id', 'created_at'] };
 const wf = 'wf-1', run = 'run-1', dig = operationDigest(op), opId = operationId(wf, dig);
 const grant = (o = {}) => signApprovalGrant(priv, { approver: 'bob', workflowId: wf, runId: run, digest: dig, operationId: opId, ...o });
 
