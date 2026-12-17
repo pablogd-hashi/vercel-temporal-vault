@@ -17,6 +17,8 @@ Resume point for any new session. Update at the end of every work block. Newest 
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
 - **Phase 4: failure experiments.** Done for the deterministic model: Experiments 0 to 6 pass. Real-model variants of Experiments 0 and 4 run with a local model (`qwen2:7b` through Ollama).
 - **Phase 5: frontend.** Done locally. `apps/web` (Next.js 16): Keycloak login (code + PKCE), runs list, run view with tool measurements separated from model output, approval signing with separation of duties, read-only experiments page, dark and light themes. Verified in a browser: alice started a run, bob approved it, it completed. Vercel deployment waits on a decision (`docs/deployment.md`).
+- **Phase 7: interactive playground (Priority 1).** Done locally, not yet reviewed by Pablo. `task lab` runs the frontend in lab mode with `services/lab-admin` on 127.0.0.1 (ADR 0010). Run page: overview (Workflow state apart from Worker pollers), timeline from Temporal history plus MCP, Worker, Vault audit and PostgreSQL logs, security controls with real lab actions, guided Scenario 3 with an evidence-based outcome, approval while no Worker runs (proposal read from Event History). Scenario 3 ran end to end twice, 6 of 6 checks held. `task test` 94/94 (23 new). Demo guide `docs/demo-guide.md`.
+  - Not done: Worker image rebuild (Docker hung loading image metadata, probably a macOS Keychain prompt), so `oauth.token.*` events are not yet in the timeline; Priority 2 (credential lifecycle view, step lists and outcome checks for Scenarios 2 and 4 to 8).
 - **Phase 6: payload encryption.** Done. Vault Transit codec on by default (ADR 0009); Worker and Web each have a Transit-only Vault identity. Experiment 7 (codec outage, identity limits, key rotation) passes; finding: a codec refusal makes the Worker process exit, so it needs a supervisor.
 
 ## Open decisions for Pablo
@@ -28,6 +30,7 @@ Resume point for any new session. Update at the end of every work block. Newest 
 See `research.md` section 9.
 
 ## Log
+- 2026-12-17: Phase 7 playground Priority 1. Finding: Approve must work without a Worker (Queries need one), so Web reads the proposal from Event History and signs the same bound grant.
 - 2026-12-17: Phase 2 MCP server and security tests.
 - 2026-12-17: Phase 1 infrastructure up; spikes recorded.
 - 2026-12-17: Phase 0 research and design docs written. Repo initialised (no remote).

@@ -1,0 +1,9 @@
+{
+  "name": "@dal/lab-admin",
+  "private": true,
+  "type": "module",
+  "description": "Local lab administration: failure injection, observed state and reset. Never deployed.",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  }
+}

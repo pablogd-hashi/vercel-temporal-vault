@@ -6,6 +6,7 @@ import { signApprovalGrant } from '@dal/security/approval';
 import type { DbOpsState } from '@dal/workflows';
 import { temporal } from './temporal';
 import { config } from './config';
+import { proposalFromHistory } from './execution';
 
 export const TASK_QUEUE = 'dbops';
 const ID = /^dbops-[0-9a-f-]{36}$/;
@@ -68,16 +69,32 @@ export class RunError extends Error { constructor(message: string, readonly stat
 export async function approveRun(workflowId: string, approver: string) {
   const view = await readRun(workflowId);
   if (!view) throw new RunError('run not found', 404);
-  if (!view.live) throw new RunError('the proposal cannot be re-read while no Worker is running; try again shortly', 409);
-  const s = view.state;
-  if (s.stage !== 'WAITING_FOR_APPROVAL' || !s.proposal) throw new RunError(`run is ${s.stage}, not waiting for approval`, 409);
+  let runId: string, requestedBy: string | undefined, proposal: DbOpsState['proposal'];
+  let source: 'workflow-query' | 'event-history';
+  if (view.live) {
+    const s = view.state;
+    if (s.stage !== 'WAITING_FOR_APPROVAL' || !s.proposal) throw new RunError(`run is ${s.stage}, not waiting for approval`, 409);
+    ({ runId, requestedBy, proposal } = { runId: s.runId, requestedBy: s.requestedBy, proposal: s.proposal });
+    source = 'workflow-query';
+  } else {
+    // No Worker answered. The proposal is the recorded result of the proposeRemediation Activity in Event
+    // History, which Temporal serves without a Worker. The Workflow checks the grant's binding against its
+    // own state when a Worker returns, and the remediate server verifies the signature, so nothing here
+    // relaxes either check. A Signal sent now is recorded by Temporal and processed on recovery.
+    const h = await proposalFromHistory(workflowId);
+    if (!h || h.status !== 'RUNNING') throw new RunError('run is not running', 409);
+    if (h.stage !== 'WAITING_FOR_APPROVAL' || !h.proposal) throw new RunError(`run is ${h.stage ?? 'unknown'}, not waiting for approval`, 409);
+    if (h.decided) throw new RunError('a decision has already been recorded for this run; it is processed when a Worker returns', 409);
+    ({ runId, requestedBy, proposal } = { runId: h.runId, requestedBy: h.requestedBy, proposal: h.proposal });
+    source = 'event-history';
+  }
   // Separation of duties: the person who asked for the change cannot approve it.
-  if (s.requestedBy === approver) throw new RunError('the requester cannot approve their own run', 403);
+  if (!requestedBy || requestedBy === approver) throw new RunError('the requester cannot approve their own run', 403);
   // The grant binds this execution and the exact operation the Workflow proposed (ADR 0004).
-  const grant = await signApprovalGrant(config.approvalKey, { approver, workflowId, runId: s.runId, digest: s.proposal.digest,
-    operationId: s.proposal.operationId, ttlSeconds: config.approvalTtlSeconds });
+  const grant = await signApprovalGrant(config.approvalKey, { approver, workflowId, runId, digest: proposal!.digest,
+    operationId: proposal!.operationId, ttlSeconds: config.approvalTtlSeconds });
   await (await temporal()).workflow.getHandle(workflowId).signal('approve', { grant, approver });
-  return { operationId: s.proposal.operationId, expiresInSeconds: config.approvalTtlSeconds };
+  return { operationId: proposal!.operationId, expiresInSeconds: config.approvalTtlSeconds, proposalReadFrom: source };
 }
 
 export async function rejectRun(workflowId: string, approver: string, reason: string) {

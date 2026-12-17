@@ -1,6 +1,6 @@
-# When AI agents meet distributed systems
+# Durable Agent Lab
 
-An engineering experiment in durable execution and secure tool access for AI agents, using the Vercel AI SDK, Temporal, the Model Context Protocol (MCP), HashiCorp Vault and PostgreSQL.
+An interactive playground for exploring execution durability, MCP security and credential lifecycle in AI agents, built with the Vercel AI SDK, Temporal, the Model Context Protocol (MCP), HashiCorp Vault and PostgreSQL.
 
 > Hypothesis: execution state should be durable; access to protected resources should be ephemeral and continuously authorised.
 
@@ -37,19 +37,51 @@ task setup
 Check that everything works:
 
 ```bash
-task test     # 71 tests against the running stack, no LLM calls
+task test     # 94 tests against the running stack, no LLM calls
 task exp-0    # one full run: diagnose, propose, approve, apply, verify
 ```
 
 `task exp-0` approves the change itself, as a stand-in for a person. It prints a link to the run in the Temporal UI.
 
-### Use the frontend
+### Open the playground
 
 ```bash
-task web
+task lab
 ```
 
-Open <http://localhost:3000> and sign in as `alice`, who can request a run. Then sign out and sign in as `bob`, who can approve it. Their passwords are `KC_ALICE_PASSWORD` and `KC_BOB_PASSWORD` in `.env.local`. A requester cannot approve their own run.
+Open <http://localhost:3000>. Sign in as `alice` to start a run, then as `bob` to approve it and to use the lab controls. Their passwords are `KC_ALICE_PASSWORD` and `KC_BOB_PASSWORD` in `.env.local`. A requester cannot approve their own run.
+
+For a 90-second walkthrough of the default scenario, see the [demo guide](docs/demo-guide.md). `task web` runs the same frontend without lab controls. `task lab-reset` puts the lab back in its starting state without deleting any run.
+
+![The playground after Scenario 3: the Workflow recovered, Vault refused the remediation credential](docs/images/playground-3-access-denied.png)
+
+The run page shows:
+
+- **Overview.** The Workflow state from Temporal, and, separately, whether a Worker is polling. A stopped Worker pauses a run; it does not fail it.
+- **Execution timeline.** Events from Temporal Event History, the MCP servers, the Worker, Vault's audit log and PostgreSQL's log, joined to the run. Events matched to a run by time rather than by ID say so. Model output is shown as a claim, never as reasoning.
+- **Security controls.** What each control looks like right now: Worker, OAuth client, approver role, approval grant, Vault policy, database leases and sessions, Transit, table metadata. A value the lab cannot observe shows as unknown.
+- **Guided scenario.** Steps for one failure, with buttons for the lab actions it needs. The outcome panel checks each expected result against the evidence and reports held, did not hold or inconclusive. Nothing in it is hardcoded.
+
+### Lab controls
+
+The lab controls are real. Stopping the Worker kills its container; removing the remediation permission rewrites the Vault policy. They run in `lab-admin`, a separate local process that listens on `127.0.0.1` only. Web calls it only in lab mode and only for a user with the `dbops-lab-operator` role. Every action is one of fifteen named actions; none takes a command, a path, a policy or SQL. Actions that change security or infrastructure need confirmation. See [ADR 0010](docs/adr/0010-local-lab-admin-service.md).
+
+Never expose lab mode outside your machine.
+
+### Scenarios
+
+| # | Scenario | Guided in the playground |
+|---|---|---|
+| 1 | Kill the Worker | Yes |
+| 2 | Outlive the credentials | Description and evidence links |
+| **3** | **Recover execution but deny access (default)** | **Yes, with a checked outcome** |
+| 4 | Revoking credentials versus revoking permissions | Description and evidence links |
+| 5 | Stale authorisation (a known limitation, not fixed) | Description and evidence links |
+| 6 | Prompt injection | Description and evidence links |
+| 7 | Crash after commit | Description and evidence links |
+| 8 | Encryption introduces an availability dependency | Description and evidence links |
+
+The other scenarios' controls work from the security controls panel; only their step lists and outcome checks are not built yet. The scripted experiments below cover all of them.
 
 ### Use a local model
 
@@ -68,6 +100,8 @@ To use a different model, run `MODEL_ID=<model> task worker-ollama`. The model m
 | Task | What it does |
 |---|---|
 | `task --list` | Lists every task |
+| `task lab` | Runs the playground with lab controls on 127.0.0.1 |
+| `task lab-reset` | Restores policies, clients, roles and table metadata, and starts the Worker |
 | `task exp-1` … `task exp-7` | Runs a failure experiment (see [Experiments](#experiments)) |
 | `task logs -- worker` | Follows a service's logs |
 | `task down` | Stops the containers and keeps the data |
@@ -133,6 +167,7 @@ Each experiment injects a failure and records what happened, including failures.
 
 ## Documents
 
+- [Demo guide](docs/demo-guide.md)
 - [Progress](docs/progress.md)
 - [Research findings](docs/research.md)
 - [Architecture](docs/architecture.md)

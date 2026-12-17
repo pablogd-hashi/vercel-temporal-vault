@@ -145,6 +145,10 @@
       },
       {
         "name": "dbops-approver"
+      },
+      {
+        "name": "dbops-lab-operator",
+        "description": "Local lab only: may use failure injection and reset through the Web lab panel."
       }
     ]
   },
@@ -326,7 +330,8 @@
       ],
       "realmRoles": [
         "dbops-requester",
-        "dbops-approver"
+        "dbops-approver",
+        "dbops-lab-operator"
       ]
     }
   ]

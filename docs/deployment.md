@@ -28,7 +28,7 @@ All host ports are bound to `127.0.0.1`. The dev server binds to loopback too.
 
 - **No access beyond that:** Web has no database or MCP access, and its only Vault access is the payload key. It cannot change what a proposal contains, because the digest is computed by the inspect MCP server. It cannot skip revalidation.
 - **What a compromised Web can do:** it can approve any proposal that exists (T14).
-- **Faults:** Web has no failure-injection endpoint. Faults are files in a folder mounted only into the local Worker container.
+- **Faults:** a deployed Web has no failure-injection endpoint. The playground's lab controls need `LAB_MODE=true`, which only `task lab` sets, and they reach a separate `lab-admin` process on `127.0.0.1` that holds operator credentials ([ADR 0010](adr/0010-local-lab-admin-service.md)). Never set `LAB_MODE` or `LAB_ADMIN_TOKEN` in a Vercel project. Without them the lab routes answer that lab mode is off.
 - **Origin checks:** state-changing routes check the `Origin` header. Session cookies are `HttpOnly` and `SameSite=Lax`, and `Secure` when `APP_URL` is HTTPS.
 - **Separation of duties:** the approve route refuses an approval from the person who requested the run.
 - **Defence in depth:** before returning run state, the API refuses any response that contains a credential-shaped value.

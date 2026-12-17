@@ -6,6 +6,8 @@ const config: NextConfig = {
   // The Temporal client uses native gRPC modules; keep it out of the bundle.
   serverExternalPackages: ['@temporalio/client', '@temporalio/common', '@temporalio/proto', '@grpc/grpc-js', 'pino'],
   poweredByHeader: false,
+  // No dev-mode overlay button: the playground is recorded for screenshots and demos.
+  devIndicators: false,
   // Do not generate AGENTS.md files in the repository.
   agentRules: false,
   experimental: { agentUpgrade: false },

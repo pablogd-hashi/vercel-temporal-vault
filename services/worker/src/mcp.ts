@@ -7,13 +7,16 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ClientCredentialsSource } from '@dal/security/oauth';
 import { config } from './config.ts';
+import { log } from './log.ts';
 import { maybePauseBeforeMcp, maybeFailOnceBeforeMcp } from './faults.ts';
 
 type Server = typeof config.inspect;
 const sources = new Map<string, ClientCredentialsSource>();
 function source(s: Server) {
   if (!sources.has(s.resource)) sources.set(s.resource, new ClientCredentialsSource({
-    tokenUrl: config.tokenUrl, clientId: config.clientId, clientSecret: config.clientSecret, scope: s.scope, resource: s.resource }));
+    tokenUrl: config.tokenUrl, clientId: config.clientId, clientSecret: config.clientSecret, scope: s.scope, resource: s.resource,
+    // Metadata only: the token itself is never logged.
+    onEvent: (e) => log.info({ ...e, correlationId: correlationId() }, e.event) }));
   return sources.get(s.resource)!;
 }
 

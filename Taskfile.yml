@@ -87,6 +87,16 @@ tasks:
     desc: Run the Next.js frontend on http://localhost:3000
     cmds: [./scripts/web-dev.sh]
 
+  lab:
+    desc: 'Run the playground in local lab mode: lab-admin on 127.0.0.1:28400 and the frontend with failure injection'
+    deps: [bootstrap-secrets]
+    cmds: [./scripts/lab.sh]
+
+  lab-reset:
+    desc: 'Return the disposable lab to its starting state (policies, Keycloak client and role, faults, metadata, lab indexes, ledger, Worker). Keeps Workflows.'
+    dir: services/lab-admin
+    cmds: ['../../node_modules/.bin/tsx src/reset-cli.ts']
+
   # ---- Checks ------------------------------------------------------------------
   test:
     desc: Run unit and integration tests against the running stack (no paid LLM calls)

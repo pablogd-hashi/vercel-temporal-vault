@@ -12,11 +12,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
   if (!s) {
     return (
       <>
-        <h1>PostgreSQL operations assistant</h1>
-        <p className="lede">An AI agent that diagnoses a slow query, proposes an index and applies it only after a person approves. Execution state is durable; database access is short-lived and checked again before every change.</p>
+        <h1>Durable Agent Lab</h1>
+        <p className="lede">An interactive playground for execution durability, MCP security and credential lifecycle. An AI agent investigates a slow PostgreSQL query and proposes an index; you break the infrastructure around it and watch which guarantees hold.</p>
         {error && <div className="banner bad">Sign-in failed ({error}). Try again.</div>}
         <a className="button" href="/api/auth/login">Sign in with Keycloak</a>
-        <p className="muted" style={{ marginTop: 16 }}>Local lab users: <code>alice</code> (requester) and <code>bob</code> (requester and approver). Passwords are in <code>.env.local</code>.</p>
+        <p className="muted" style={{ marginTop: 16 }}>Local lab users: <code>alice</code> (requester) and <code>bob</code> (requester, approver and lab operator). Passwords are in <code>.env.local</code>.</p>
       </>
     );
   }
@@ -25,11 +25,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
   try { runs = await listRuns(); } catch { temporalError = 'Temporal is not reachable. Start the stack with task up.'; }
   return (
     <>
-      <h1>Runs</h1>
-      <p className="lede">Each run is a Temporal Workflow. The list comes from Temporal visibility, so it works even when no Worker is running.</p>
+      <h1>Durable Agent Lab</h1>
+      <p className="lede">Start the agent, then break the infrastructure around it: stop the Worker, revoke credentials, remove permissions. The default scenario shows that a Workflow can recover while access stays denied.</p>
       {temporalError && <div className="banner bad">{temporalError}</div>}
       {can.request(s) ? <StartRun /> : <div className="banner info">Your account cannot start runs (needs dbops-requester).</div>}
-      <div className="card">
+      <section className="panel">
+        <div className="panel-h"><h2>Runs</h2><span className="muted">from Temporal visibility; works with no Worker running</span></div>
         <table>
           <thead><tr><th>Workflow</th><th>Stage</th><th>Temporal status</th><th>Started</th></tr></thead>
           <tbody>
@@ -44,7 +45,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             {!runs.length && !temporalError && <tr><td colSpan={4} className="muted">No runs yet.</td></tr>}
           </tbody>
         </table>
-      </div>
+      </section>
     </>
   );
 }

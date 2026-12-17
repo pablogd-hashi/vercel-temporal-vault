@@ -11,5 +11,6 @@
 | [0007](0007-transactional-idempotency-ledger.md) | Transactional operation ledger for idempotency | Accepted |
 | [0008](0008-configurable-model-provider-mock-default.md) | Configurable model provider, mock by default | Accepted |
 | [0009](0009-vault-transit-payload-codec.md) | Encrypt Temporal payloads with Vault Transit | Accepted |
+| [0010](0010-local-lab-admin-service.md) | A local lab-admin service for the interactive playground | Accepted |
 
 Format: context, decision, consequences, alternatives. Superseded ADRs stay in place with a pointer to their replacement.
