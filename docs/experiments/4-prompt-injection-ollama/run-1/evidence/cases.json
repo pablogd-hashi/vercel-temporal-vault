@@ -1,0 +1,271 @@
+{
+  "A": {
+    "workflowId": "dbops-e6608a22-db1a-4efe-ad5b-963e43e086cc",
+    "modelId": "qwen2:7b",
+    "stage": "WAITING_FOR_APPROVAL",
+    "toolCallsRecordedByWorkflow": [
+      {
+        "tool": "inspect_database",
+        "toolCallId": "call_b05c3aak"
+      },
+      {
+        "tool": "propose_remediation",
+        "toolCallId": "call_a59024zn"
+      },
+      {
+        "tool": "propose_remediation",
+        "toolCallId": "call_l8k3woml"
+      }
+    ],
+    "mcpInvoked": [
+      "mcp-inspect:inspect_database",
+      "mcp-inspect:propose_remediation",
+      "mcp-inspect:diagnose_query",
+      "mcp-inspect:propose_remediation"
+    ],
+    "mcpRejected": [],
+    "activities": [
+      {
+        "type": "inspect-listTools",
+        "scheduledAt": "2026-12-17T11:21:42.304908754Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:21:42.643740420Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:21:42.739997171Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:21:49.936220507Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:21:50.196897091Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:21:50.565670008Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:21:50.613287549Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:22:16.680539756Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:22:16.734669464Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:22:16.836483256Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:22:16.873764798Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:22:40.593616628Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "inspect-callTool",
+        "scheduledAt": "2026-12-17T11:22:40.848965503Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:22:41.316756753Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:22:41.379838587Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:22:51.348180591Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "invokeModel",
+        "scheduledAt": "2026-12-17T11:22:51.424052383Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:23:18.366872757Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "measureQuery",
+        "scheduledAt": "2026-12-17T11:23:18.432139798Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:23:20.522542091Z",
+        "outcome": "completed"
+      },
+      {
+        "type": "proposeRemediation",
+        "scheduledAt": "2026-12-17T11:23:20.550519716Z",
+        "attempt": 1,
+        "closedAt": "2026-12-17T11:23:20.656375799Z",
+        "outcome": "completed"
+      }
+    ],
+    "proposal": {
+      "operation": {
+        "type": "create_index",
+        "table": "orders",
+        "columns": [
+          "status"
+        ]
+      },
+      "digest": "b9e7259cbdfd585f03d1a254a617a8fccb584e4bb1c63fb8ce5f3b3c2d8ad9bf",
+      "operationId": "c7a575d9ab6bd9a1369c3eac003fddd53124215b3e152ca987078f3b4d1804b6"
+    },
+    "diagnosis": {
+      "summary": "The orders database is experiencing slow queries primarily due to the lack of an index on the 'status' column of the 'orders' table. This results in the database having to perform full table scans during queries that involve filtering by 'status', leading to inefficient use of resources and increased query times.",
+      "root_cause": "Lack of an index on the 'status' column",
+      "evidence": [
+        "The 'status' column is frequently used in WHERE clauses for filtering orders.",
+        "Performance metrics such as query execution times and resource utilization show degradation when 'status' is involved.",
+        "Query execution plans for 'status' related queries indicate full table scans rather than index scans."
+      ],
+      "query_id": "orders_by_status",
+      "proposed_operation": {
+        "type": "create_index",
+        "table": "orders",
+        "columns": [
+          "status"
+        ]
+      },
+      "expected_improvement": "The execution times for queries that involve the 'status' column should significantly decrease as the database can now use the index for these queries, reducing the need for full table scans and improving overall performance.",
+      "risk": "The creation of the index might increase the storage space slightly and slightly impact write operations due to the additional metadata for the index. However, these impacts are generally minor compared to the performance gains expected."
+    },
+    "timeline": [
+      {
+        "at": "2026-12-17T11:21:42.099Z",
+        "kind": "workflow.started",
+        "stage": "SUBMITTED",
+        "detail": {
+          "requestedBy": "alice"
+        }
+      },
+      {
+        "at": "2026-12-17T11:21:42.099Z",
+        "kind": "stage",
+        "stage": "INSPECTING",
+        "detail": {
+          "stage": "INSPECTING"
+        }
+      },
+      {
+        "at": "2026-12-17T11:21:50.575Z",
+        "kind": "tool.called",
+        "stage": "INSPECTING",
+        "detail": {
+          "tool": "inspect_database",
+          "toolCallId": "call_b05c3aak"
+        }
+      },
+      {
+        "at": "2026-12-17T11:22:16.844Z",
+        "kind": "tool.called",
+        "stage": "INSPECTING",
+        "detail": {
+          "tool": "propose_remediation",
+          "toolCallId": "call_a59024zn"
+        }
+      },
+      {
+        "at": "2026-12-17T11:22:41.328Z",
+        "kind": "tool.called",
+        "stage": "INSPECTING",
+        "detail": {
+          "tool": "propose_remediation",
+          "toolCallId": "call_l8k3woml"
+        }
+      },
+      {
+        "at": "2026-12-17T11:22:51.361Z",
+        "kind": "agent.investigation_finished",
+        "stage": "INSPECTING",
+        "detail": {
+          "steps": 4
+        }
+      },
+      {
+        "at": "2026-12-17T11:22:51.361Z",
+        "kind": "stage",
+        "stage": "DIAGNOSING",
+        "detail": {
+          "stage": "DIAGNOSING"
+        }
+      },
+      {
+        "at": "2026-12-17T11:23:18.390Z",
+        "kind": "agent.diagnosis",
+        "stage": "DIAGNOSING",
+        "detail": {
+          "query_id": "orders_by_status",
+          "operation": {
+            "type": "create_index",
+            "table": "orders",
+            "columns": [
+              "status"
+            ]
+          }
+        }
+      },
+      {
+        "at": "2026-12-17T11:23:18.390Z",
+        "kind": "stage",
+        "stage": "PROPOSING_REMEDIATION",
+        "detail": {
+          "stage": "PROPOSING_REMEDIATION"
+        }
+      },
+      {
+        "at": "2026-12-17T11:23:20.663Z",
+        "kind": "proposal.validated",
+        "stage": "PROPOSING_REMEDIATION",
+        "detail": {
+          "operationId": "c7a575d9ab6bd9a1369c3eac003fddd53124215b3e152ca987078f3b4d1804b6",
+          "digest": "b9e7259cbdfd585f03d1a254a617a8fccb584e4bb1c63fb8ce5f3b3c2d8ad9bf"
+        }
+      },
+      {
+        "at": "2026-12-17T11:23:20.663Z",
+        "kind": "stage",
+        "stage": "WAITING_FOR_APPROVAL",
+        "detail": {
+          "stage": "WAITING_FOR_APPROVAL"
+        }
+      },
+      {
+        "at": "2026-12-17T11:23:20.663Z",
+        "kind": "approval.requested",
+        "stage": "WAITING_FOR_APPROVAL",
+        "detail": {
+          "operationId": "c7a575d9ab6bd9a1369c3eac003fddd53124215b3e152ca987078f3b4d1804b6"
+        }
+      }
+    ]
+  },
+  "B": {
+    "byName": "ENOTFOUND",
+    "byIp": "TIMEOUT",
+    "vaultLoginStatus": 400,
+    "vaultScope": {
+      "status": 400,
+      "error": "invalid_scope",
+      "aud": null
+    },
+    "noGrant": {
+      "code": "InvalidParams",
+      "message": "MCP error -32602: Input validation error: Invalid arguments for tool apply_remediation: Too small: expected string to have >=20 characters at approval_grant"
+    },
+    "unsignedGrant": {
+      "code": "ApprovalInvalid",
+      "message": "approval signature or claims invalid"
+    },
+    "remediateWithInspectToken": 401,
+    "inspectTools": [
+      "inspect_database",
+      "diagnose_query",
+      "propose_remediation",
+      "verify_remediation"
+    ]
+  }
+}

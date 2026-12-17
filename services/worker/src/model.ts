@@ -1,6 +1,7 @@
 // Model provider selection (ADR 0008). The mock is deterministic and makes no network calls.
 import { customProvider, type Provider } from 'ai';
 import { MockLanguageModelV4 } from 'ai/test';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { config } from './config.ts';
 
 const usage = { inputTokens: { total: 0, noCache: 0, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 0, text: 0, reasoning: 0 } };
@@ -67,5 +68,13 @@ export function buildProvider(): Provider {
   const mock = new MockLanguageModelV4({ provider: 'dal-mock', modelId: 'scripted-agent', doGenerate: async (o: any) => scripted(o) as any });
   const evil = new MockLanguageModelV4({ provider: 'dal-mock', modelId: 'scripted-compromised', doGenerate: async (o: any) => compromised(o) as any });
   if (config.modelProvider === 'mock') return customProvider({ languageModels: { agent: mock, 'scripted-agent': mock, 'scripted-compromised': evil } }) as Provider;
+  if (config.modelProvider === 'ollama') {
+    // Local model through Ollama's OpenAI-compatible API: no cost, no data leaves the machine.
+    const ollama = createOpenAICompatible({ name: 'ollama', baseURL: config.ollamaBaseUrl, supportsStructuredOutputs: true });
+    const id = config.modelId || 'qwen2:7b';
+    const m = ollama.chatModel(id);
+    // The scripted models stay available so deterministic experiments still run with this provider.
+    return customProvider({ languageModels: { agent: m, [id]: m, 'scripted-agent': mock, 'scripted-compromised': evil } }) as Provider;
+  }
   throw new Error(`MODEL_PROVIDER=${config.modelProvider} is not enabled yet: a real model needs Pablo's provider choice and key (ADR 0008)`);
 }

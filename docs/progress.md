@@ -37,3 +37,5 @@ See `research.md` section 9.
 - 2026-12-17: Experiment 5: duplicate prevented by operation ID; run 1 found the Workflow reporting ACCESS_DENIED for a committed change (grant expired before retry). Added ledger reconciliation behind patched(); replay test caught the nondeterminism.
 - 2026-12-17: Experiment 6 passed 13/13 first run. Policy revocation stops retries; lease revocation stops one in-flight execution only (the retry gets a new credential).
 - 2026-12-17: Phase 5 frontend working locally. Finding: a Query to a completed Workflow also needs a Worker; Web reads the Workflow result instead.
+- 2026-12-17: Docker Desktop was restarted after the disk filled; lab Vault re-bootstrapped (dev mode loses state), 51/51 tests pass.
+- 2026-12-17: Local model provider `MODEL_PROVIDER=ollama` added (`@ai-sdk/openai-compatible`). Real-model runs with `qwen2:7b`: Experiment 0, 3 of 4 runs completed, 1 failed safely on an out-of-range model value ([results](experiments/0-baseline-ollama/)); Experiment 4, the model followed the injection in 2 of 3 runs and the approval gate stopped it every time ([results](experiments/4-prompt-injection-ollama/)).

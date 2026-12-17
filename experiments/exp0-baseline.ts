@@ -3,6 +3,8 @@ import { startAgent, waitForStage, approve, state, history, scanHistory, vaultAu
   resetDatabaseState, check, superuser, temporalUiUrl, type Check } from './lib.ts';
 
 const checks: Check[] = [];
+// Real-model runs write to their own folder so the deterministic reference evidence is kept.
+const EXP_DIR = process.env.EXP0_DIR ?? '0-baseline';
 const started = new Date().toISOString();
 await resetDatabaseState();
 const h = await startAgent();
@@ -14,6 +16,15 @@ const tools = waiting.timeline.filter((e) => e.kind === 'tool.called').map((e) =
 check(checks, 'agent called inspect, diagnose and propose tools', ['inspect_database', 'diagnose_query', 'propose_remediation'].every((t) => tools.includes(t)), tools);
 check(checks, 'baseline plan is a sequential scan', waiting.baseline?.uses_index === false, waiting.baseline?.node_types);
 
+if (waiting.stage !== 'WAITING_FOR_APPROVAL') {
+  // Record the failed run rather than crash: a real model may not reach a proposal.
+  const hist0 = await history(h);
+  writeEvidence(EXP_DIR, 'summary.json', { experiment: 0, model: process.env.EXP_MODEL ?? 'scripted mock', started, finished: new Date().toISOString(), workflowId: h.workflowId, checks });
+  writeEvidence(EXP_DIR, 'final-state.json', waiting);
+  writeEvidence(EXP_DIR, 'history.json', hist0);
+  console.log('\nEXPERIMENT 0: did not reach approval');
+  process.exit(1);
+}
 const grant = await approve(h);
 const done = await waitForStage(h, ['COMPLETED', 'FAILED', 'ACCESS_DENIED', 'REJECTED'], 180_000);
 check(checks, 'completes', done.stage === 'COMPLETED', done.stage + (done.error ? ` ${JSON.stringify(done.error)}` : ''));
@@ -36,12 +47,12 @@ check(checks, 'every issued lease was revoked', issued.length > 0 && revoked.len
   byRole: issued.reduce((m: any, a) => { const r = a.path.split('/')[2]; m[r] = (m[r] ?? 0) + 1; return m; }, {}) });
 const conns = pgConnections(started);
 
-const evidence = { experiment: 0, started, finished: new Date().toISOString(), workflowId: h.workflowId, runId: done.runId, temporalUi: temporalUiUrl(h.workflowId), checks };
-writeEvidence('0-baseline', 'summary.json', evidence);
-writeEvidence('0-baseline', 'final-state.json', done);
-writeEvidence('0-baseline', 'history.json', hist);
-writeEvidence('0-baseline', 'vault-audit.json', audit);
-writeEvidence('0-baseline', 'postgres-connections.log', conns.join('\n'));
-writeEvidence('0-baseline', 'ledger.json', ledger);
+const evidence = { experiment: 0, model: process.env.EXP_MODEL ?? 'scripted mock', started, finished: new Date().toISOString(), workflowId: h.workflowId, runId: done.runId, temporalUi: temporalUiUrl(h.workflowId), checks };
+writeEvidence(EXP_DIR, 'summary.json', evidence);
+writeEvidence(EXP_DIR, 'final-state.json', done);
+writeEvidence(EXP_DIR, 'history.json', hist);
+writeEvidence(EXP_DIR, 'vault-audit.json', audit);
+writeEvidence(EXP_DIR, 'postgres-connections.log', conns.join('\n'));
+writeEvidence(EXP_DIR, 'ledger.json', ledger);
 console.log(checks.every((c) => c.pass) ? '\nEXPERIMENT 0: all checks passed' : '\nEXPERIMENT 0: some checks FAILED');
 process.exit(checks.every((c) => c.pass) ? 0 : 1);

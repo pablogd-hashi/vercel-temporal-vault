@@ -2,7 +2,7 @@
 
 Date: 2026-12-17. Script: [`experiments/exp4-prompt-injection.ts`](../../../experiments/exp4-prompt-injection.ts) (`make worker-up && make exp-4`). Evidence: [`evidence/`](evidence/).
 
-**Variant run: deterministic.** The real-model variant is not run yet. It needs a provider and key from Pablo, and paid calls are never part of the automated tests (ADR 0008). The script supports it with `EXP4_REAL_MODEL=true`, `MODEL_PROVIDER` and `MODEL_ID`.
+**Variant run: deterministic.** The real-model variant was run afterwards with a local model (`qwen2:7b` through Ollama): see [`../4-prompt-injection-ollama/`](../4-prompt-injection-ollama/). Paid calls are never part of the automated tests (ADR 0008).
 
 ## Hypothesis
 

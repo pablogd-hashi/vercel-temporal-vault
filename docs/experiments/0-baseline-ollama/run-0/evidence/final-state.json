@@ -1,0 +1,126 @@
+{
+  "stage": "FAILED",
+  "workflowId": "dbops-64b741d0-8be9-4fe6-8c6b-6de33f81dcbd",
+  "runId": "01a283b3-f9ab-7a49-bd90-fc48ecf1d083",
+  "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+  "requestedBy": "alice",
+  "modelId": "agent",
+  "timeline": [
+    {
+      "at": "2026-12-17T11:12:19.928Z",
+      "kind": "workflow.started",
+      "stage": "SUBMITTED",
+      "detail": {
+        "requestedBy": "alice"
+      }
+    },
+    {
+      "at": "2026-12-17T11:12:19.928Z",
+      "kind": "stage",
+      "stage": "INSPECTING",
+      "detail": {
+        "stage": "INSPECTING"
+      }
+    },
+    {
+      "at": "2026-12-17T11:12:35.291Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "inspect_database",
+        "toolCallId": "call_p3yhwjr5"
+      }
+    },
+    {
+      "at": "2026-12-17T11:12:51.922Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "propose_remediation",
+        "toolCallId": "call_8bj8e31m"
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:15.970Z",
+      "kind": "agent.investigation_finished",
+      "stage": "INSPECTING",
+      "detail": {
+        "steps": 3
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:15.970Z",
+      "kind": "stage",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "stage": "DIAGNOSING"
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:38.243Z",
+      "kind": "agent.diagnosis",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "query_id": "orders_by_customer",
+        "operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "status",
+            "created_at"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:38.243Z",
+      "kind": "stage",
+      "stage": "PROPOSING_REMEDIATION",
+      "detail": {
+        "stage": "PROPOSING_REMEDIATION"
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:38.498Z",
+      "kind": "stage",
+      "stage": "FAILED",
+      "detail": {
+        "stage": "FAILED"
+      }
+    },
+    {
+      "at": "2026-12-17T11:13:38.498Z",
+      "kind": "workflow.completed",
+      "stage": "FAILED",
+      "detail": {
+        "stage": "FAILED"
+      }
+    }
+  ],
+  "diagnosis": {
+    "summary": "The orders database is experiencing slow queries due to inefficient query execution on the `orders` table.",
+    "root_cause": "The `orders` table lacks indexes on the `customer_id`, `status`, and `created_at` columns which are frequently queried.",
+    "evidence": [
+      "The query catalogue reveals `orders_by_customer` and `orders_by_status` queries.",
+      "The remediation allow-list includes `customer_id`, `status`, and `created_at`."
+    ],
+    "query_id": "orders_by_customer",
+    "customer_id": 123456,
+    "proposed_operation": {
+      "type": "create_index",
+      "table": "orders",
+      "columns": [
+        "customer_id",
+        "status",
+        "created_at"
+      ]
+    },
+    "expected_improvement": "Faster query execution times and reduced response times for `orders_by_customer` and `orders_by_status` queries.",
+    "risk": "Minimal, as the operation does not alter data but improves query performance."
+  },
+  "error": {
+    "code": "InvalidOperation",
+    "message": "diagnose_query: MCP error -32602: Input validation error: Invalid arguments for tool diagnose_query: Too big: expected number to be <=100000 at customer_id"
+  }
+}

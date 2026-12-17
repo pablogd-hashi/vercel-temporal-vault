@@ -143,6 +143,7 @@ services:
       WORKER_CLIENT_SECRET: ${KC_WORKER_SECRET:?}
       MODEL_PROVIDER: ${MODEL_PROVIDER:-mock}
       MODEL_ID: ${MODEL_ID:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
       # Local lab only. Fault injection is a file in a bind-mounted folder, never an endpoint.
       LAB_FAULTS_ENABLED: "true"
       LAB_FAULT_DIR: /faults

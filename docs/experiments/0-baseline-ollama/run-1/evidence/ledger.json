@@ -1,0 +1,12 @@
+[
+  {
+    "operation_id": "137cb6e29d100f315600bfe0fbf94999abb5b2db5b6564eb43990c9d03b27ba3",
+    "attempt": 1,
+    "approved_by": "bob",
+    "result": {
+      "build_ms": 732,
+      "statement": "CREATE INDEX dal_orders_137cb6e29d10 ON orders.orders (customer_id)",
+      "index_name": "dal_orders_137cb6e29d10"
+    }
+  }
+]

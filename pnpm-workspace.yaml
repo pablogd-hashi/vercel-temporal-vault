@@ -29,3 +29,4 @@ minimumReleaseAgeExclude:
   - '@next/swc-win32-arm64-msvc@16.5.3'
   - '@next/swc-win32-x64-msvc@16.5.3'
   - next@16.5.3
+  - '@ai-sdk/openai-compatible@3.0.107'

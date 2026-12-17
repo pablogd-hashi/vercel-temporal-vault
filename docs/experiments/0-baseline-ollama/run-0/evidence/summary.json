@@ -1,0 +1,22 @@
+{
+  "experiment": 0,
+  "model": "ollama qwen2:7b",
+  "workflowId": "dbops-64b741d0-8be9-4fe6-8c6b-6de33f81dcbd",
+  "note": "Script crashed before writing evidence (it assumed a proposal); evidence saved afterwards from Temporal.",
+  "checks": [
+    {
+      "name": "reaches WAITING_FOR_APPROVAL",
+      "pass": false,
+      "observed": "FAILED"
+    },
+    {
+      "name": "no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    }
+  ],
+  "error": {
+    "code": "InvalidOperation",
+    "message": "diagnose_query: MCP error -32602: Input validation error: Invalid arguments for tool diagnose_query: Too big: expected number to be <=100000 at customer_id"
+  }
+}
