@@ -21,4 +21,4 @@ Engineering experiment: durable AI agents (Vercel AI SDK + Temporal) with secure
 - `infrastructure/{compose,terraform,postgres,keycloak}`. `experiments/` scripts. `docs/experiments/` results.
 
 ## Commands
-See `Makefile` (`make help`).
+See `Taskfile.yml` (`task --list`). Requires go-task 3.x.

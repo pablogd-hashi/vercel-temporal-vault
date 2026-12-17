@@ -1,0 +1,31 @@
+# Figure for README.md, section "How Vault Transit encrypts Temporal's data" (steps 1-4).
+# Vendor marks: Vercel and Vault use their Flight icons. Flight has no Temporal or Keycloak mark,
+# so those use neutral icons (history, identity-service), as in the architecture figure.
+figure:
+  stem: payload-encryption
+  title: "Payload encryption with Vault Transit"
+  alt: >-
+    Web and the Worker each run a payload codec. Each gets a Keycloak token with the Vault audience
+    using its own codec client, and logs in to Vault with it; Vault checks the token against
+    Keycloak's keys. The codec sends payloads to Vault Transit, which encrypts and decrypts them with
+    the key dal-payloads. Only ciphertext goes to the Temporal Service.
+  width: 960
+  height: 470
+
+elements:
+  - header: {x: 40, w: 240, label: Identity and secrets}
+  - header: {x: 360, w: 240, label: Temporal clients}
+  - header: {x: 680, w: 240, label: Temporal}
+
+  - boundary: {name: codec, x: 380, y: 84, w: 200, h: 340, label: Payload codec}
+
+  - conn: {name: client-credentials, pts: [[380, 144], [184, 144]], label: client credentials, at: [282, 130], label_anchor: middle, dotted: true, to: keycloak}
+  - conn: {name: transit, pts: [[380, 324], [184, 324]], label: encrypt / decrypt, at: [282, 310], label_anchor: middle, to: vault}
+  - conn: {name: jwks, pts: [[160, 300], [160, 200]], label: JWKS, at: [172, 250], dotted: true, from: vault, to: keycloak}
+  - conn: {name: ciphertext, pts: [[580, 234], [776, 234]], label: ciphertext only, at: [678, 220], label_anchor: middle, to: temporal}
+
+  - tile: {name: keycloak, cx: 160, y: 120, icon: identity-service, caption: Keycloak, badge: 2}
+  - tile: {name: vault, cx: 160, y: 300, icon: vault-color, caption: [Vault, Transit], badge: 3}
+  - tile: {name: web, cx: 480, y: 120, icon: vercel, caption: Web}
+  - tile: {name: worker, cx: 480, y: 300, icon: robot, caption: Worker, badge: 1}
+  - tile: {name: temporal, cx: 800, y: 210, icon: history, caption: [Temporal, Service], badge: 4}

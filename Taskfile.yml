@@ -1,0 +1,135 @@
+# Durable agent lab. Run `task` (or `task --list`) to see every task.
+# Requires go-task 3.x: https://taskfile.dev
+version: '3'
+
+vars:
+  COMPOSE: docker compose -f infrastructure/compose/compose.yaml --env-file .env.local
+  TSX: ../node_modules/.bin/tsx
+
+tasks:
+  default:
+    desc: List tasks
+    silent: true
+    cmds: [task --list]
+
+  # ---- Quick start -------------------------------------------------------------
+  setup:
+    desc: 'Everything from a fresh clone: install, start the stack, configure Vault, start the Worker'
+    cmds:
+      - task: install
+      - task: up
+      - task: bootstrap
+      - task: worker-up
+
+  install:
+    desc: Install Node dependencies
+    cmds: [pnpm install]
+
+  # ---- Stack -------------------------------------------------------------------
+  bootstrap-secrets:
+    desc: Generate .env.local with local bootstrap secrets (git-ignored)
+    cmds: [./scripts/bootstrap-secrets.sh]
+
+  up:
+    desc: Start the local stack and wait for health checks
+    deps: [bootstrap-secrets]
+    cmds: ['{{.COMPOSE}} up -d --wait']
+
+  bootstrap:
+    desc: Configure Vault with Terraform (database secrets, JWT auth, Transit key) and rotate the database root credential
+    cmds: [./scripts/bootstrap.sh]
+
+  down:
+    desc: Stop containers, keep volumes
+    cmds: ['{{.COMPOSE}} down']
+
+  reset:
+    desc: Destroy this lab's containers, volumes, Terraform state and .env.local
+    cmds:
+      - cmd: '{{.COMPOSE}} --profile worker down -v --remove-orphans'
+        ignore_error: true
+      - rm -rf infrastructure/terraform/terraform.tfstate* infrastructure/terraform/.terraform .env.local
+
+  ps:
+    desc: Show container status
+    cmds: ['{{.COMPOSE}} --profile worker ps']
+
+  logs:
+    desc: 'Follow logs (task logs -- worker)'
+    cmds: ['{{.COMPOSE}} --profile worker logs -f {{.CLI_ARGS}}']
+
+  # ---- Worker ------------------------------------------------------------------
+  worker-up:
+    desc: 'Build and start the Worker container (MODEL_PROVIDER=mock by default; PAYLOAD_CODEC=vault-transit by default)'
+    cmds:
+      - mkdir -p experiments/out/faults
+      - '{{.COMPOSE}} --profile worker up -d --build --wait worker'
+
+  worker-ollama:
+    desc: 'Restart the Worker with a local model through Ollama (MODEL_ID defaults to qwen2:7b)'
+    env:
+      MODEL_PROVIDER: ollama
+      MODEL_ID: '{{.MODEL_ID | default "qwen2:7b"}}'
+    cmds:
+      - mkdir -p experiments/out/faults
+      - '{{.COMPOSE}} --profile worker up -d --build --wait --force-recreate worker'
+
+  worker-down:
+    desc: Stop the Worker container
+    cmds: ['{{.COMPOSE}} --profile worker stop worker']
+
+  worker-host:
+    desc: Run the Temporal Worker on the host (development; stop the container first)
+    cmds: [./scripts/worker-host.sh]
+
+  # ---- Frontend ----------------------------------------------------------------
+  web:
+    desc: Run the Next.js frontend on http://localhost:3000
+    cmds: [./scripts/web-dev.sh]
+
+  # ---- Checks ------------------------------------------------------------------
+  test:
+    desc: Run unit and integration tests against the running stack (no paid LLM calls)
+    cmds: [pnpm exec vitest run]
+
+  typecheck:
+    desc: Type-check all workspace packages
+    cmds: [pnpm -r typecheck]
+
+  spikes:
+    desc: Run the Phase 1 verification spikes
+    cmds: [./scripts/phase1-spikes.sh]
+
+  # ---- Experiments (need the Worker container: task worker-up) -----------------
+  exp-0:
+    desc: 'Experiment 0: baseline run'
+    dir: experiments
+    cmds: ['{{.TSX}} exp0-baseline.ts']
+  exp-1:
+    desc: 'Experiment 1: kill the Worker'
+    dir: experiments
+    cmds: ['{{.TSX}} exp1-kill-worker.ts']
+  exp-2:
+    desc: 'Experiment 2: outlive the credentials (about 3 minutes)'
+    dir: experiments
+    cmds: ['{{.TSX}} exp2-outlive-credentials.ts']
+  exp-3:
+    desc: 'Experiment 3: revoke access while waiting'
+    dir: experiments
+    cmds: ['{{.TSX}} exp3-revoke-while-waiting.ts']
+  exp-4:
+    desc: 'Experiment 4: prompt injection (deterministic; EXP4_REAL_MODEL=true with task worker-ollama for a real model)'
+    dir: experiments
+    cmds: ['{{.TSX}} exp4-prompt-injection.ts']
+  exp-5:
+    desc: 'Experiment 5: crash after commit'
+    dir: experiments
+    cmds: ['{{.TSX}} exp5-crash-after-commit.ts']
+  exp-6:
+    desc: 'Experiment 6: revoke between attempts'
+    dir: experiments
+    cmds: ['{{.TSX}} exp6-revoke-between-attempts.ts']
+  exp-7:
+    desc: 'Experiment 7: payload encryption with Vault Transit'
+    dir: experiments
+    cmds: ['{{.TSX}} exp7-codec.ts']

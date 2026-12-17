@@ -9,7 +9,7 @@ Each phase ends with its tests passing and `docs/progress.md` updated. A phase i
 - [ ] Diagrams in HVD style (hvd-diagram skill): logical architecture, identities and boundaries, workflow sequence, state machine
 
 ## Phase 1: Infrastructure
-1. Root workspace: `package.json`, `pnpm-workspace.yaml`, pinned versions, `tsconfig.base.json`, `.gitignore`, `.env.example`, `Makefile`.
+1. Root workspace: `package.json`, `pnpm-workspace.yaml`, pinned versions, `tsconfig.base.json`, `.gitignore`, `.env.example`, `Makefile` (replaced by `Taskfile.yml` on 2026-12-17).
 2. Compose: `temporal` (dev server + UI, SQLite volume, `DbOpsStage` search attribute), `keycloak` (realm import), `vault` (dev, audit volume), `ordersdb` (PostgreSQL 18.7, `log_connections`, `log_disconnections`, `pg_stat_statements`). Health checks on all.
 3. `infrastructure/postgres`: schema `orders` (customers, orders, order_items), seed generator (~2 to 5 million orders, deterministic seed), roles `orders_owner` (NOLOGIN), `vault_admin`, schema `ops` with `operation_ledger`, and a malicious-comment toggle for Experiment 4.
 4. `infrastructure/keycloak/realm-lab.json`: clients, scopes, audience mappers, users `alice` (requester) and `bob` (approver), experimental RFC 8707 feature flag.
