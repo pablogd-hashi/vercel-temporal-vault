@@ -2,6 +2,7 @@
 // RFC 8707 resource indicator, are held only in this process, and are attached per HTTP request by a
 // fetch wrapper. They never appear in Activity inputs or results (and so never in Event History).
 import { Context } from '@temporalio/activity';
+import { ApplicationFailure } from '@temporalio/common';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ClientCredentialsSource } from '@dal/security/oauth';
@@ -29,7 +30,12 @@ export function authorisedFetch(s: Server): typeof fetch {
   return async (input, init) => {
     await maybePauseBeforeMcp();
     const headers = new Headers(init?.headers);
-    headers.set('authorization', `Bearer ${await source(s).token()}`);
+    let token: string;
+    try { token = await source(s).token(); } catch (e) {
+      if ((e as { authorisation?: boolean }).authorisation) throw ApplicationFailure.nonRetryable((e as Error).message, 'Unauthorized');
+      throw e;
+    }
+    headers.set('authorization', `Bearer ${token}`);
     headers.set('x-correlation-id', correlationId());
     const res = await fetch(input, { ...init, headers });
     if (res.status === 401) source(s).invalidate();

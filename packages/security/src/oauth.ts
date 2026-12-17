@@ -28,7 +28,13 @@ export class ClientCredentialsSource {
       headers: { authorization: 'Basic ' + Buffer.from(`${encodeURIComponent(this.cfg.clientId)}:${encodeURIComponent(this.cfg.clientSecret)}`).toString('base64') },
     });
     const json = (await res.json()) as { access_token?: string; expires_in?: number; error?: string };
-    if (!res.ok || !json.access_token) throw new Error(`token request failed: ${res.status} ${json.error ?? ''}`);
+    if (!res.ok || !json.access_token) {
+      // 4xx from the token endpoint is an authorisation decision (for example a disabled client): mark it
+      // so callers do not retry it. 5xx and network errors stay retryable.
+      const err = new Error(`token request failed: ${res.status} ${json.error ?? ''}`) as Error & { authorisation?: boolean };
+      err.authorisation = res.status >= 400 && res.status < 500;
+      throw err;
+    }
     this.cached = { token: json.access_token, exp: now + (json.expires_in ?? 60) };
     return json.access_token;
   }

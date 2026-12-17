@@ -187,3 +187,32 @@ export function activitySummary(hist: any) {
   }
   return [...byId.values()];
 }
+
+// ---- Operator actions (Experiment 3). These stand in for a human administrator. They use the Vault
+// dev root token and the Keycloak bootstrap admin, which no service ever uses. Responses are not logged. ----
+export async function vaultOperator(method: string, path: string, body?: unknown) {
+  const r = await fetch(`http://127.0.0.1:${env.VAULT_HOST_PORT ?? 28200}/v1/${path}`, {
+    method, headers: { 'x-vault-token': env.VAULT_DEV_ROOT_TOKEN, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(`vault ${method} ${path}: HTTP ${r.status}`);
+  return r.status === 204 ? undefined : r.json();
+}
+const KC = () => `http://localhost:${env.KEYCLOAK_HOST_PORT ?? 28180}`;
+async function kcAdminToken() {
+  const r = await fetch(`${KC()}/realms/master/protocol/openid-connect/token`, { method: 'POST',
+    body: new URLSearchParams({ grant_type: 'password', client_id: 'admin-cli', username: 'admin', password: env.KC_ADMIN_PASSWORD }) });
+  if (!r.ok) throw new Error(`keycloak admin token: HTTP ${r.status}`);
+  return (await r.json()).access_token as string;
+}
+export async function keycloakAdmin(method: string, path: string, body?: unknown) {
+  const r = await fetch(`${KC()}/admin/realms/lab/${path}`, { method,
+    headers: { authorization: `Bearer ${await kcAdminToken()}`, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(`keycloak ${method} ${path}: HTTP ${r.status}`);
+  return r.status === 204 || r.headers.get('content-length') === '0' ? undefined : r.json();
+}
+/** Try a client-credentials token for the Worker's client. Returns the HTTP status and OAuth error code only. */
+export async function tryWorkerToken() {
+  const r = await fetch(`${KC()}/realms/lab/protocol/openid-connect/token`, { method: 'POST',
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: 'dbops-worker', client_secret: env.KC_WORKER_SECRET, scope: 'mcp:remediate', resource: 'http://mcp-remediate:3002/mcp' }) });
+  const j: any = await r.json().catch(() => ({}));
+  return { status: r.status, error: j.error ?? null };
+}

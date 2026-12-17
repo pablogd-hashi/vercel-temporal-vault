@@ -1,0 +1,108 @@
+{
+  "experiment": 3,
+  "started": "2026-12-17T09:37:26.260Z",
+  "finished": "2026-12-17T09:38:12.027Z",
+  "checks": [
+    {
+      "name": "A: Workflow ends ACCESS_DENIED at revalidation",
+      "pass": true,
+      "observed": {
+        "stage": "ACCESS_DENIED",
+        "error": {
+          "code": "AccessDenied",
+          "message": "revalidate_access: remediation credentials not permitted by current Vault policy"
+        }
+      }
+    },
+    {
+      "name": "A: denial is AccessDenied from the current Vault policy, not retried",
+      "pass": true,
+      "observed": {
+        "code": "AccessDenied",
+        "message": "revalidate_access: remediation credentials not permitted by current Vault policy"
+      }
+    },
+    {
+      "name": "A: no remediation credential issued, nothing applied",
+      "pass": true,
+      "observed": {
+        "remediateLeases": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "name": "A: policy restored",
+      "pass": true,
+      "observed": "restored"
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "B: a new token request for the disabled client is refused",
+      "pass": true,
+      "observed": {
+        "status": 401,
+        "error": "invalid_client"
+      }
+    },
+    {
+      "name": "B: (observation) the approved Workflow still completed, using a token issued before the client was disabled",
+      "pass": true,
+      "observed": {
+        "stage": "COMPLETED",
+        "ledgerRows": 1,
+        "remediateLeases": 1
+      }
+    },
+    {
+      "name": "B2: with an empty token cache, a new Workflow cannot use the MCP servers and issues no database credential",
+      "pass": true,
+      "observed": {
+        "stage": "ACCESS_DENIED",
+        "error": {
+          "code": "Unauthorized",
+          "message": "token request failed: 401 invalid_client"
+        },
+        "databaseLeases": 0,
+        "toolInvocations": 0
+      }
+    },
+    {
+      "name": "B: client re-enabled",
+      "pass": true,
+      "observed": "enabled"
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "C: (observation) the change was applied although the approver no longer holds the approver role",
+      "pass": true,
+      "observed": {
+        "stage": "COMPLETED",
+        "ledger": [
+          {
+            "attempt": 1,
+            "approved_by": "bob"
+          }
+        ],
+        "remediateLeases": 1
+      }
+    },
+    {
+      "name": "C: approver role restored",
+      "pass": true,
+      "observed": "restored"
+    },
+    {
+      "name": "C: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    }
+  ]
+}

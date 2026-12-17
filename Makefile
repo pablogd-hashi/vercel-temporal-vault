@@ -56,3 +56,6 @@ exp-1: ## Experiment 1: kill the Worker (needs make worker-up)
 
 exp-2: ## Experiment 2: outlive the credentials (needs make worker-up; about 3 minutes)
 	cd experiments && ../node_modules/.bin/tsx exp2-outlive-credentials.ts
+
+exp-3: ## Experiment 3: revoke access while waiting (needs make worker-up)
+	cd experiments && ../node_modules/.bin/tsx exp3-revoke-while-waiting.ts

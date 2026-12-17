@@ -91,6 +91,9 @@ const applyActs = proxyActivities<DbOpsActivities>({
   heartbeatTimeout: '30 seconds',
   retry: { maximumAttempts: 5, initialInterval: '2s', backoffCoefficient: 2, nonRetryableErrorTypes: NON_RETRYABLE },
 });
+/** Failure codes that mean authorisation was refused; the Workflow ends ACCESS_DENIED rather than FAILED. */
+const AUTH_CODES = ['AccessDenied', 'ApprovalInvalid', 'Forbidden', 'Unauthorized'];
+
 const modelActivityOptions: ActivityOptions = {
   startToCloseTimeout: '2 minutes',
   retry: { maximumAttempts: 3, initialInterval: '2s' },
@@ -238,7 +241,7 @@ export async function dbOpsAgentWorkflow(input: DbOpsInput): Promise<DbOpsState>
     } catch (e) {
       const f = failureCode(e);
       event('operation.denied', { stage: 'APPLYING_REMEDIATION', ...f });
-      return finish(['AccessDenied', 'ApprovalInvalid', 'Forbidden', 'Unauthorized'].includes(f.code) ? 'ACCESS_DENIED' : 'FAILED', f);
+      return finish(AUTH_CODES.includes(f.code) ? 'ACCESS_DENIED' : 'FAILED', f);
     }
     event(state.application.status === 'committed' ? 'operation.committed' : 'operation.duplicate_prevented', { operationId: state.application.operationId, attempt: state.application.attempt });
 
@@ -260,7 +263,7 @@ export async function dbOpsAgentWorkflow(input: DbOpsInput): Promise<DbOpsState>
     }
     const f = failureCode(e);
     log.error('workflow failed', { ...f });
-    return finish(f.code === 'AccessDenied' ? 'ACCESS_DENIED' : 'FAILED', f);
+    return finish(AUTH_CODES.includes(f.code) ? 'ACCESS_DENIED' : 'FAILED', f);
   }
 }
 
