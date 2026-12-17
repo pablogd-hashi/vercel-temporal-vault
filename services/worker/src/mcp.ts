@@ -7,7 +7,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { ClientCredentialsSource } from '@dal/security/oauth';
 import { config } from './config.ts';
-import { maybePauseBeforeMcp } from './faults.ts';
+import { maybePauseBeforeMcp, maybeFailOnceBeforeMcp } from './faults.ts';
 
 type Server = typeof config.inspect;
 const sources = new Map<string, ClientCredentialsSource>();
@@ -28,6 +28,7 @@ export function correlationId(): string {
 /** fetch that adds a fresh bearer token and the correlation header to every MCP request. */
 export function authorisedFetch(s: Server): typeof fetch {
   return async (input, init) => {
+    maybeFailOnceBeforeMcp();
     await maybePauseBeforeMcp();
     const headers = new Headers(init?.headers);
     let token: string;

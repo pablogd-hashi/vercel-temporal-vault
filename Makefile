@@ -65,3 +65,6 @@ exp-4: ## Experiment 4: prompt injection, deterministic variant (needs make work
 
 exp-5: ## Experiment 5: crash after commit (needs make worker-up)
 	cd experiments && ../node_modules/.bin/tsx exp5-crash-after-commit.ts
+
+exp-6: ## Experiment 6: revoke between attempts (needs make worker-up)
+	cd experiments && ../node_modules/.bin/tsx exp6-revoke-between-attempts.ts
