@@ -5,6 +5,7 @@ Each phase ends with its tests passing and `docs/progress.md` updated. A phase i
 ## Phase 0: Research and design (done when reviewed)
 - [x] Verify versions and integration maturity ([research.md](research.md))
 - [x] Architecture, threat model, ADRs 0001 to 0008
+- [x] Figure 1 in HVD style (further figures as phases need them)
 - [ ] Diagrams in HVD style (hvd-diagram skill): logical architecture, identities and boundaries, workflow sequence, state machine
 
 ## Phase 1: Infrastructure

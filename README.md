@@ -9,7 +9,7 @@ This repository is a disposable lab. It is not production-ready and must never b
 ![Architecture](docs/diagrams/architecture.svg)
 
 ## Status
-Phase 0 (research and design) is complete. See [`docs/progress.md`](docs/progress.md).
+Phase 0 (research and design) and Phase 1 (local infrastructure) are complete. See [`docs/progress.md`](docs/progress.md).
 
 ## Documents
 - [Research findings](docs/research.md)
@@ -20,4 +20,13 @@ Phase 0 (research and design) is complete. See [`docs/progress.md`](docs/progres
 - Experiments: [`docs/experiments/`](docs/experiments/)
 
 ## Quick start
-Instructions arrive with Phase 1 (`make up`, `make bootstrap`, `make exp-0`).
+Requires Docker, Node 22+, pnpm and Terraform 1.11+.
+
+```bash
+pnpm install
+make up          # generates .env.local and starts the stack
+make bootstrap   # configures Vault with Terraform
+make spikes      # Phase 1 verification checks
+```
+
+`make reset` destroys everything, including generated secrets.

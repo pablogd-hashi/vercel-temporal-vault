@@ -76,8 +76,8 @@ The **approval grant** is a seventh artefact: a bound, single-use authorisation 
 
 - Credentials are requested just in time, per tool invocation, used for one connection, and the lease is revoked when the connection closes (best effort; expiry is the backstop).
 - Read-only role: `pg_read_all_stats`, `SELECT` on schema `orders`, `default_transaction_read_only = on`, statement timeout.
-- Remediation role: member of `NOLOGIN` role `orders_owner` (the owner of the `orders` tables) and `INSERT` on `ops.operation_ledger`. It can create indexes on `orders` tables; it cannot read `ops` audit tables beyond the ledger.
-- Custom revocation statements terminate the role's open sessions before dropping it (ADR 0005). Experiment 2 compares this with the plugin default.
+- Remediation role: member of `NOLOGIN` role `orders_remediator`, whose only privilege is `EXECUTE` on `ops.apply_create_index`. That `SECURITY DEFINER` function (owned by the table owner) checks a database-side allow-list, creates the index and writes the ledger row in the caller's transaction. Direct DDL, `DROP TABLE` and ledger reads are denied (Phase 1 spike S5). An earlier design that made the role a member of the table owner was dropped because ownership also allows `DROP TABLE`.
+- Custom revocation statements terminate the role's open sessions before dropping it (ADR 0005). Phase 1 spikes showed that neither `VALID UNTIL` nor Vault's default revocation disconnects an open session, and that the default revocation fails outright on this hardened schema ([spike results](experiments/phase-1-spikes/README.md)).
 - Credentials and connection strings never leave the server process. Tool results carry lease metadata only (`lease_id` prefix hash, TTL, issue time), never the username, password or full lease ID.
 
 ## 5. Tools

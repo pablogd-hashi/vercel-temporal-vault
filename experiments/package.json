@@ -1,0 +1,15 @@
+{
+  "name": "@dal/experiments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "spikes": "tsx phase1-spikes.ts"
+  },
+  "dependencies": {
+    "jose": "6.3.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}

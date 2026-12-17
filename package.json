@@ -1,0 +1,19 @@
+{
+  "name": "durable-agent-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.15.1",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -12,6 +12,7 @@ The brief asks whether the inspection path can obtain remediation credentials, a
   - `mcp-remediate` -> `database/creds/orders-remediate`
 - The model is connected only to `mcp-inspect`.
 - Revocation statements for both database roles terminate the role's backends before dropping it.
+- The remediation database role can only execute the allow-listed `ops.apply_create_index` function (amended 2026-12-17 after Phase 1 spike S5; it was previously a member of the table owner role, which also allowed `DROP TABLE`).
 
 ## Consequences
 - The model has no tool that reaches `mcp-remediate`. The Worker's Keycloak client can still request `mcp:remediate` scope, because the Workflow legitimately calls that server. Approval enforcement on the server is therefore the control for a compromised Worker, not token scope. This is stated in the threat model (T15).

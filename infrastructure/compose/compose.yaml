@@ -1,0 +1,96 @@
+# Durable agent lab: disposable local environment. Not production configuration.
+# Host ports are bound to 127.0.0.1 only and default to the 2xxxx range to avoid clashes.
+name: dal
+
+x-healthcheck: &hc
+  interval: 5s
+  timeout: 5s
+  retries: 60
+
+services:
+  temporal:
+    image: temporalio/temporal:1.10.2
+    command: >-
+      server start-dev --ip 0.0.0.0 --ui-ip 0.0.0.0 --ui-port 8233
+      --db-filename /data/temporal.db
+      --search-attribute DbOpsStage=Keyword
+      --namespace default
+    user: "0:0"   # write the SQLite file into the named volume
+    volumes: [temporal-data:/data]
+    ports:
+      - "127.0.0.1:${TEMPORAL_HOST_PORT:-27233}:7233"
+      - "127.0.0.1:${TEMPORAL_UI_HOST_PORT:-28233}:8233"
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "temporal", "operator", "cluster", "health", "--address", "127.0.0.1:7233"]
+    networks: [control]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: start-dev --import-realm --features=resource-indicators --health-enabled=true
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run make bootstrap-secrets}
+      # Tokens carry this issuer whether they were requested from the host or the Docker network.
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_HOST_PORT:-28180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_WORKER_SECRET: ${KC_WORKER_SECRET:?}
+      KC_MCP_INSPECT_SECRET: ${KC_MCP_INSPECT_SECRET:?}
+      KC_MCP_REMEDIATE_SECRET: ${KC_MCP_REMEDIATE_SECRET:?}
+      KC_WEB_SECRET: ${KC_WEB_SECRET:?}
+      KC_ALICE_PASSWORD: ${KC_ALICE_PASSWORD:?}
+      KC_BOB_PASSWORD: ${KC_BOB_PASSWORD:?}
+    volumes:
+      - ../keycloak/realm-lab.json:/opt/keycloak/data/import/realm-lab.json:ro
+    ports: ["127.0.0.1:${KEYCLOAK_HOST_PORT:-28180}:8080"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+    networks: [control]
+
+  vault:
+    image: hashicorp/vault:2.2.2
+    # Dev mode: in-memory, auto-unsealed, known root token, plain HTTP. Disposable lab only (ADR 0006).
+    command: server -dev -dev-listen-address=0.0.0.0:8200
+    environment:
+      VAULT_DEV_ROOT_TOKEN_ID: ${VAULT_DEV_ROOT_TOKEN:?}
+      VAULT_ADDR: http://127.0.0.1:8200
+    cap_add: [IPC_LOCK]
+    volumes: [vault-audit:/vault/logs]
+    ports: ["127.0.0.1:${VAULT_HOST_PORT:-28200}:8200"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD", "vault", "status"]
+    networks: [control, data]
+
+  ordersdb:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: ordersdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?}
+      VAULT_ADMIN_PASSWORD: ${VAULT_ADMIN_BOOTSTRAP_PASSWORD:?}
+    command: >-
+      postgres
+      -c shared_preload_libraries=pg_stat_statements
+      -c log_connections=on
+      -c log_disconnections=on
+      -c log_line_prefix='%m [%p] user=%u app=%a '
+      -c password_encryption=scram-sha-256
+    volumes:
+      - ordersdb-data:/var/lib/postgresql
+      - ../postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:${ORDERSDB_HOST_PORT:-25432}:5432"]
+    healthcheck:
+      <<: *hc
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ordersdb && psql -U postgres -d ordersdb -tAc \"select count(*) from orders.orders\" | grep -q 2000000"]
+    networks: [data]
+
+networks:
+  control: {}
+  data: {}
+
+volumes:
+  temporal-data: {}
+  vault-audit: {}
+  ordersdb-data: {}

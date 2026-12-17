@@ -6,7 +6,11 @@ Resume point for any new session. Update at the end of every work block. Newest 
 
 - **Phase 0: research and design.** Done, pending Pablo's review.
   - `docs/research.md`, `docs/architecture.md` (Figure 1), `docs/threat-model.md`, `docs/adr/0001-0008`, `docs/implementation-plan.md`.
-- **Phase 1: infrastructure.** In progress. See checklist in `implementation-plan.md`.
+- **Phase 1: infrastructure.** Done.
+  - `make up` (Compose: Temporal dev server, Keycloak 26.8.3, Vault 2.2.2 dev, PostgreSQL 18.7), `make bootstrap` (Terraform + root rotation), `make spikes` (9 checks, all pass).
+  - Results: `docs/experiments/phase-1-spikes/README.md`. Key findings: sessions survive `VALID UNTIL` and default revocation; default revocation fails on the hardened schema; remediation role moved to an allow-listed `SECURITY DEFINER` function.
+  - Host ports are in the 2xxxx range (other local stacks use 8200, 55432).
+- **Phase 2: secure MCP server.** Next.
 
 ## Open decisions for Pablo
 1. LLM provider and API key for real-model runs (default: mock model only).
@@ -17,4 +21,5 @@ Resume point for any new session. Update at the end of every work block. Newest 
 See `research.md` section 9.
 
 ## Log
+- 2026-12-17: Phase 1 infrastructure up; spikes recorded.
 - 2026-12-17: Phase 0 research and design docs written. Repo initialised (no remote).

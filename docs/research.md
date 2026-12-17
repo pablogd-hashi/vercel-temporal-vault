@@ -19,7 +19,7 @@ Phase 0 research for *When AI agents meet distributed systems*. Researched on 20
 | PostgreSQL | 18.7 (image `postgres:18.7-alpine`) | postgresql.org, Docker Hub | PostgreSQL 19 was released on 2026-11-19; 18 was chosen as the more settled major. |
 | Next.js | 16.5.3 | npm | Requires Node `>=20.9.0`. |
 | Zod | 4.x | npm | Schemas shared between MCP server, worker and web. |
-| TypeScript | to be pinned in Phase 1 | npm dist-tags | `latest` is 7.0.2 (the native Go compiler). Compatibility with the Temporal workflow bundler and `tsx` is **unverified**; Phase 1 will pin whichever version the toolchain accepts and record it. |
+| TypeScript | 5.9.3 | npm dist-tags | `latest` is 7.0.2 (the native Go compiler). Pinned to 5.9 to avoid an untested compiler change under the Temporal workflow bundler; revisit after Phase 3. |
 | Terraform | 1.16.0 (local) | `terraform version` | Vault provider version pinned in Phase 1. |
 
 ## 2. Temporal integration with the AI SDK
@@ -94,7 +94,7 @@ Dynamic PostgreSQL credentials:
 
 - `creation_statements` are required. The documented pattern is `CREATE ROLE "{{name}}" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'` followed by grants.
 - When `revocation_statements` are not set, the plugin's `defaultDeleteUser` (verified in source) runs: `REVOKE ALL PRIVILEGES ON ALL TABLES` and `SEQUENCES` in each schema, `REVOKE USAGE ON SCHEMA`, `REVOKE CONNECT ON DATABASE`, then `DROP ROLE IF EXISTS`. **It does not call `pg_terminate_backend`.**
-- PostgreSQL documents `VALID UNTIL` as a password expiry checked at login. Neither the Vault nor the PostgreSQL documentation says what happens to an **already-open** session when the password expires or the role is dropped. Our hypothesis is that open sessions survive both. **This is tested in Phase 1 and Experiment 2 rather than assumed.**
+- PostgreSQL documents `VALID UNTIL` as a password expiry checked at login. Neither the Vault nor the PostgreSQL documentation says what happens to an **already-open** session when the password expires or the role is dropped. Our hypothesis is that open sessions survive both. **Measured in Phase 1 ([spikes](experiments/phase-1-spikes/README.md)): open sessions survive `VALID UNTIL` expiry (S6) and survive the default `DROP ROLE` while losing their privileges (S7b). The default revocation fails entirely when `vault_admin` lacks `USAGE` on schema `public` (S7).**
 - `password_authentication=scram-sha-256` lets Vault hash the password before sending it (PostgreSQL 10+).
 - Lease defaults: TTL 1 h, max TTL 24 h unless set on the role. Expired leases are revoked automatically. `sys/leases/revoke` revokes immediately (queued unless `sync=true`). `revoke-prefix` requires `sudo`.
 
@@ -145,8 +145,9 @@ Phase 1 to 4 use option 3. The deployment choice is deferred to Phase 5 and will
 | A cached MCP client always presents a valid token. | The integration reuses connections for 5 minutes by default. |
 | The MCP core spec defines machine-to-machine auth. | It is a separate Stable extension. |
 | Keycloak supports RFC 8707 out of the box. | Experimental and must be enabled; fallback is a per-server audience mapper. |
-| Vault revocation terminates PostgreSQL sessions. | The default revocation SQL does not terminate sessions. To be tested. |
-| `VALID UNTIL` disconnects users at expiry. | Documented only as a login-time password check. To be tested. |
+| Vault revocation terminates PostgreSQL sessions. | It does not. Measured: sessions stay connected (S7b); on a hardened schema the default revocation fails and the credential stays valid (S7). |
+| `VALID UNTIL` disconnects users at expiry. | It does not. Measured: open session keeps working, new logins fail (S6). |
+| Membership of the table owner is a safe way to allow `CREATE INDEX`. | It also allows `DROP TABLE`. Replaced with an allow-listed `SECURITY DEFINER` function (S5). |
 | Atomic idempotency record plus `CREATE INDEX CONCURRENTLY`. | Not possible in one transaction. |
 | Vault has a built-in MCP server to use here. | Vault's MCP server is Enterprise and beta. Not used. |
 | Vercel can privately reach a self-hosted network. | Only with Enterprise Secure Compute. |
@@ -154,8 +155,8 @@ Phase 1 to 4 use option 3. The deployment choice is deferred to Phase 5 and will
 
 ## 9. Open questions carried into implementation
 
-1. Does Keycloak 26.8.3 honour `resource` for the client credentials grant when the experimental feature is enabled? (Phase 2)
-2. Do PostgreSQL sessions survive password expiry and `DROP ROLE`? (Phase 1 spike, Experiment 2)
-3. Does TypeScript 7 work with the Temporal Workflow bundler? (Phase 1)
+1. ~~Does Keycloak 26.8.3 honour `resource` for client credentials?~~ Yes, when the scope maps to that audience; otherwise `invalid_target`. Without `resource`, multi-audience tokens are possible (manual probe; automated in Phase 2).
+2. ~~Do PostgreSQL sessions survive password expiry and `DROP ROLE`?~~ Yes (Phase 1 spikes S6, S7b).
+3. TypeScript 7 with the Temporal Workflow bundler: deferred; pinned to 5.9.
 4. Which LLM provider and key will Pablo use for behavioural experiments? (Before Phase 3 real-model runs; tests use mock models.)
 5. Which deployment option for Vercel to Temporal? (Phase 5)

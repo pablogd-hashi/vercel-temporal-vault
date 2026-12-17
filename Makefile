@@ -1,0 +1,33 @@
+SHELL := /bin/bash
+COMPOSE := docker compose -f infrastructure/compose/compose.yaml --env-file .env.local
+TF := terraform -chdir=infrastructure/terraform
+
+.PHONY: help bootstrap-secrets up down reset ps logs tf-init bootstrap spikes test
+
+help: ## List targets
+	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
+
+bootstrap-secrets: ## Generate .env.local with local bootstrap secrets
+	@./scripts/bootstrap-secrets.sh
+
+up: bootstrap-secrets ## Start the local stack and wait for health checks
+	$(COMPOSE) up -d --wait
+
+down: ## Stop containers, keep volumes
+	$(COMPOSE) down
+
+reset: ## Destroy containers, volumes, Terraform state and .env.local
+	-$(COMPOSE) down -v --remove-orphans
+	rm -rf infrastructure/terraform/terraform.tfstate* infrastructure/terraform/.terraform .env.local
+
+ps: ## Show container status
+	$(COMPOSE) ps
+
+logs: ## Follow logs (S=service)
+	$(COMPOSE) logs -f $(S)
+
+bootstrap: ## Configure Vault with Terraform and rotate the database root credential
+	./scripts/bootstrap.sh
+
+spikes: ## Run Phase 1 verification spikes
+	./scripts/phase1-spikes.sh

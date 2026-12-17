@@ -1,0 +1,98 @@
+{
+  "started": "2026-12-17T08:57:27.198Z",
+  "finished": "2026-12-17T08:57:43.663Z",
+  "results": [
+    {
+      "id": "S1",
+      "title": "Worker MCP access token cannot log in to Vault (audience)",
+      "expected": "login rejected",
+      "observed": "rejected (400): error validating token: invalid audience (aud) claim: audience claim does not match any expected audience",
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "title": "mcp-inspect identity cannot use the mcp-remediate Vault role (bound_claims.azp)",
+      "expected": "login rejected",
+      "observed": "rejected (400): error validating claims: claim \"azp\" does not match any associated bound claim values",
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "title": "mcp-inspect cannot read remediation credentials",
+      "expected": "HTTP 403",
+      "observed": "HTTP 403",
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "title": "Read-only credentials: read allowed, every write path denied",
+      "expected": "SELECT ok; INSERT, CREATE INDEX, TEMP table and remediation function denied (even after disabling read-only default)",
+      "observed": "{\"select\":true,\"insert\":\"25006\",\"disableReadOnlyDefault\":true,\"createIndex\":\"42501\",\"tempTable\":\"42501\",\"remediationFn\":\"42501\"}",
+      "pass": true,
+      "data": {
+        "note": "default_transaction_read_only can be switched off by the session itself; privileges, not that setting, are the control."
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Remediation credentials: only the allow-listed function can change the schema",
+      "expected": "direct CREATE INDEX and DROP TABLE denied; non-allow-listed column rejected; allow-listed index created with ledger row; repeat returns duplicate; different digest rejected; rollback leaves no index",
+      "observed": "{\"directCreateIndex\":\"42501\",\"dropTable\":\"42501\",\"notAllowListed\":\"operation not in remediation allow-list\",\"allowed\":{\"build_ms\":2072,\"duplicate\":false,\"statement\":\"CREATE INDEX \\\"dal_orders_op-spike-1\\\" ON orders.orders (customer_id, created_at)\",\"index_name\":\"dal_orders_op-spike-1\"},\"ledgerDbUserIsDynamic\":false,\"repeat\":{\"ok\":false,\"code\":\"25P02\",\"message\":\"current transaction is aborted, commands ignored until end of transaction block\"},\"conflict\":\"current transaction is aborted, commands ignored until end of transaction block\",\"indexesAfterRollback\":0}",
+      "pass": false
+    },
+    {
+      "id": "S6",
+      "title": "PostgreSQL VALID UNTIL: effect on an open session and on new logins",
+      "expected": "hypothesis: open session survives; new login fails",
+      "observed": "open session after expiry: still usable; new login: failed (28P01)",
+      "pass": true,
+      "data": {
+        "openSessionSurvived": true,
+        "newLoginSucceeded": false
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Vault lease revocation with default revocation statements",
+      "expected": "hypothesis: open session survives or drop fails; new login fails",
+      "observed": "{\"revokeHttp\":400,\"revokeErrors\":[\"failed to revoke entry: resp: (*logical.Response)(nil) err: could not perform all revocation statements: ERROR: permission denied for schema public (SQLSTATE 42501)\"],\"revokeMs\":38,\"before\":true,\"openSessionAfterRevoke\":\"still usable\",\"newLogin\":\"succeeded\",\"roleStillExists\":true}",
+      "pass": true,
+      "data": {
+        "leaseIdHash": "f0edb167dd3f",
+        "openSessionSurvived": true,
+        "roleStillExists": true,
+        "revokeHttp": 400
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Vault lease revocation with custom (terminate + drop) revocation statements",
+      "expected": "open session terminated; role dropped; new login fails",
+      "observed": "{\"revokeHttp\":204,\"revokeMs\":8,\"before\":true,\"openSessionAfterRevoke\":\"failed (Client has encountered a connection error and is not queryable)\",\"newLogin\":\"failed (28P01)\",\"roleStillExists\":false}",
+      "pass": true,
+      "data": {
+        "leaseIdHash": "202589982aa1",
+        "openSessionSurvived": false,
+        "roleStillExists": false,
+        "revokeHttp": 204
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Baseline: the orders-by-customer query has no supporting index",
+      "expected": "plan contains a sequential scan on orders",
+      "observed": "nodes=Limit > Gather Merge > Sort > Seq Scan; execution 58.542 ms",
+      "pass": true,
+      "data": {
+        "executionMs": 58.542,
+        "planningMs": 0.862,
+        "nodeTypes": [
+          "Limit",
+          "Gather Merge",
+          "Sort",
+          "Seq Scan"
+        ]
+      }
+    }
+  ]
+}
