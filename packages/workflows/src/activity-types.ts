@@ -13,12 +13,16 @@ export interface ApplyOutcome {
   lease?: LeaseMetadata;
   /** Set when this attempt recovered the result of an earlier committed attempt. */
   recovered?: boolean;
+  /** Set when the result was read from the ledger after the apply Activity itself failed. */
+  reconciled?: boolean;
 }
+export interface OperationStatus { operationId: string; recorded: boolean; attempt?: number; committedAt?: string; result?: Record<string, unknown>; lease?: LeaseMetadata }
 
 export interface DbOpsActivities {
   measureQuery(a: { workflowId: string; queryId: QueryId; customerId?: number }): Promise<PlanResult>;
   proposeRemediation(a: { workflowId: string; operation: { type: 'create_index'; table: string; columns: string[] } }): Promise<ProposalOutcome>;
   revalidateAccess(b: Binding): Promise<RevalidateOutcome>;
   applyRemediation(b: Binding): Promise<ApplyOutcome>;
+  getOperationStatus(b: Binding): Promise<OperationStatus>;
   verifyRemediation(a: { workflowId: string; queryId: QueryId; customerId?: number; baselineMedianMs: number }): Promise<PlanResult & { improved: boolean; speedup: number }>;
 }

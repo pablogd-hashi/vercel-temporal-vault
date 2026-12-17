@@ -62,6 +62,11 @@ export const activities: DbOpsActivities = {
     return { operationId: r.operation_id, status: r.status, attempt, result: r.result, lease: r.lease, recovered: r.status === 'already_committed' };
   },
 
+  async getOperationStatus(b: Binding) {
+    const r = await tool('remediate', 'get_operation_status', { workflow_id: b.workflowId, run_id: b.runId, operation: b.operation, approval_grant: b.grant });
+    return { operationId: r.operation_id, recorded: r.recorded, attempt: r.ledger?.attempt, committedAt: r.ledger?.committed_at, result: r.ledger?.result, lease: r.lease };
+  },
+
   async verifyRemediation({ queryId, customerId, baselineMedianMs }) {
     const r = await tool('inspect', 'verify_remediation', { query_id: queryId, ...(customerId ? { customer_id: customerId } : {}), baseline_median_ms: baselineMedianMs, runs: 5 });
     return { ...r.plan, lease: r.lease, improved: r.improved, speedup: r.speedup };

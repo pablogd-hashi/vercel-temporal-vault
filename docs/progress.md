@@ -15,7 +15,7 @@ Resume point for any new session. Update at the end of every work block. Newest 
   - `make test`: 37 tests pass (MCP auth, tool surface, approval binding, idempotency, Vault issuance and revocation, leakage canary over tool results and server logs).
   - SDK note: the MCP SDK rejects schema-invalid tool arguments itself with a plain-text `Invalid params` error, before our handler runs.
 - **Phase 3: durable agent.** Done. Workflow, Worker, scripted mock model and Experiment 0 baseline pass (10/10 checks); history replay test passes. See `docs/experiments/0-baseline/`.
-- **Phase 4: failure experiments.** In progress. Experiments 1 to 4 done (4 is the deterministic variant; the real-model variant needs a provider). Next: Experiment 5.
+- **Phase 4: failure experiments.** In progress. Experiments 1 to 5 done (4 is the deterministic variant; the real-model variant needs a provider). Next: Experiment 6.
 
 ## Open decisions for Pablo
 1. LLM provider and API key for real-model runs (default: mock model only).
@@ -33,3 +33,4 @@ See `research.md` section 9.
 - 2026-12-17: Experiment 1 passed. Found and fixed a single-heartbeat bug in applyRemediation (would allow concurrent attempts for builds over 30 s). Queries need a Worker; Signals do not.
 - 2026-12-17: Experiment 2 passed (first run flagged a leftover S7 role; check made experiment-relative). Experiment 3: Vault revocation denies at once; disabling the Worker client and removing the approver role are not enforced until token (300 s) or grant (15 min) expiry. Token 4xx now non-retryable; auth failures end ACCESS_DENIED.
 - 2026-12-17: Experiment 4 (deterministic) passed 15/15. Unknown tools are stopped by the AI SDK; schema-rejected MCP calls are not logged by the server; an allow-listed but wrong proposal reaches the approver.
+- 2026-12-17: Experiment 5: duplicate prevented by operation ID; run 1 found the Workflow reporting ACCESS_DENIED for a committed change (grant expired before retry). Added ledger reconciliation behind patched(); replay test caught the nondeterminism.

@@ -13,3 +13,7 @@ Activities are at-least-once. A crash after commit and before Temporal records c
 
 ## Consequences
 No claim of exactly-once. The guarantee is: at most one committed mutation per `operation_id`.
+
+## Amendment (Experiment 5)
+
+Idempotency alone left the Workflow able to report `ACCESS_DENIED` for a change that had committed (crash after commit, then the grant expired before the retry). The Workflow now reads the ledger with `getOperationStatus` whenever `applyRemediation` fails, and reports the recorded outcome. The change is guarded by `patched('reconcile-after-apply-failure')`.

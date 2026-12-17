@@ -9,7 +9,7 @@ date: 2026-12-17
 <!--
 Draft notes (remove before publishing)
 - Sources: docs/research.md, docs/architecture.md, docs/threat-model.md, docs/adr/, docs/experiments/.
-- Experiments 1 to 3 come from their results READMEs in docs/experiments/. Experiments 4 to 6 are still running: fill each [PLACEHOLDER] only from its results README.
+- Experiments 1 to 3 come from their results READMEs in docs/experiments/. Experiments 4 to 6 are still running: fill each PLACEHOLDER only from its results README.
 - Every run so far uses the scripted mock model (ADR 0008). Keep saying so wherever a result is quoted.
 - Figures point at docs/explainers/. Copy them next to the post when it moves to the site.
 -->
@@ -18,65 +18,71 @@ Draft notes (remove before publishing)
 
 ## Durable execution and secure tool access with Vercel, Temporal and Vault
 
-At the end of my last post, I said I wanted a part four on credentials issued per request and human approval for sensitive operations. Well, here it is, although it ended up being a bit bigger than I planned (as usual).
+In the previous parts of this series I focused on how agents prove who they are, first with SPIFFE identities issued by Vault and enforced by Consul, then with tracing on top of the mesh, and most recently with Vercel's OIDC federation and Vault's JWT authentication. At the end of part three I mentioned that I wanted to look at credentials issued per request and human approval for sensitive operations, and this post is the result of that.
 
-The question I kept coming back to was this: what happens when an agent that can change a database has to wait an hour for someone to approve the change? While it waits, the process running it might crash, the credentials it used might expire, and the person who approved it might lose access. An agent like that isn't really a chatbot anymore, it's a distributed system, and distributed systems fail in all sorts of interesting ways.
+Most of the agents I see in customer conversations today still read data and answer questions, but more teams are starting to give them tools that change things, such as a database, a Vault policy or a Terraform workspace. Once an agent can change something important, someone usually wants to approve the change first, and that approval can take minutes or hours. During that time the process running the agent might restart, the credentials it used might expire, and the person who approved the change might lose their access. These are the same problems we have been dealing with in distributed systems for years, and I wanted to see how they show up when the workload is an agent.
 
-So I built a small lab to find out. The agent uses the Vercel AI SDK and runs inside a Temporal Workflow, so every step it takes is recorded and survives a crash. It never talks to PostgreSQL directly, only through two MCP servers that get short-lived database credentials from HashiCorp Vault, one tool call at a time. Then I spent most of my time breaking it on purpose.
+This post walks through a lab I built to test that. The agent uses the Vercel AI SDK and runs inside a Temporal Workflow, so every step is recorded and can resume after a crash. It reaches PostgreSQL only through two MCP servers, which get short-lived database credentials from Vault for each tool call. Once it worked end to end, I ran a set of experiments that deliberately break it in different places and recorded what happened.
 
-One disclaimer before we start: this is a learning project running on my laptop, with Vault in dev mode and a scripted model instead of a real one. It's not production-ready, and I'm not going to pretend otherwise.
+### What this post covers (and what it doesn't)
 
-## Durable state, ephemeral access
+This post is about execution durability and access control around an agent that changes a database. It covers how the Workflow, the MCP servers, Keycloak, Vault and PostgreSQL fit together, what failed while I was building it, and what each experiment showed.
 
-If I had to summarise the whole lab in one line, it would be this: execution state should be durable, but access to anything protected should be short-lived and checked again every time it's used.
+It does not cover how good the agent's reasoning is. Every run so far uses a scripted mock model, so the results describe the infrastructure and the security controls, not how a real model behaves. It is also a lab running on my laptop, with Vault in dev mode, and nothing in it has been tested in production.
 
-Temporal takes care of the first half. It writes every model call and every tool call to the Workflow's Event History, so if the Worker dies, a new one picks up exactly where the old one stopped. Vault takes care of the second half, issuing a database credential for a single tool call and revoking it straight afterwards.
+## Durable state and short-lived access
 
-The tricky part is that these two ideas pull in opposite directions. A Workflow can happily sit there for hours waiting for an approval, but a credential with a 60-second TTL can't, and most of the interesting failures I found live exactly in that gap.
+The design follows one principle: execution state should be durable, while access to protected resources should be short-lived and authorised again each time it is used.
 
-## What the agent does
+Temporal provides the first part. It records every model call and every tool call in the Workflow's Event History, so if the Worker stops, another Worker can continue from the last recorded step. Vault provides the second part by issuing a database credential for a single tool call and revoking it when the call ends.
 
-I wanted a task that was realistic enough to be useful but small enough to reason about, so the agent investigates a slow query on a fake `orders` table with 2 million rows and proposes an index to fix it.
+The difficulty is that a Workflow can wait for an approval much longer than any credential lives. In this lab, database credentials have a 60-second TTL, while an approval can take as long as a person needs. The design therefore has to avoid holding any credential across that wait, and most of the issues I found are related to that requirement in one way or another.
 
-A user submits a request from a Next.js frontend, which starts a Workflow without passing any token along. The agent then inspects the database, runs `EXPLAIN ANALYZE` on a query from a fixed catalogue, and comes back with a diagnosis and a candidate index. From there, the Workflow (not the model) sends that candidate to a validation tool, which checks it against an allow-list and returns the exact operation plus a SHA-256 digest of it.
+## The agent and its task
 
-At that point the Workflow stops and waits for a human. Once someone approves, it checks access again from scratch, creates the index, verifies the query actually got faster, and finishes with a report.
+I wanted a task that was realistic but small enough to reason about, so the agent investigates a slow query on a synthetic `orders` table with 2 million rows and proposes an index to fix it.
+
+A user submits a request from a Next.js frontend, which starts a Workflow without passing any token to it. The agent inspects the database, runs `EXPLAIN ANALYZE` on a query from a fixed catalogue and returns a diagnosis with a candidate index. The Workflow then sends that candidate to a validation tool, which checks it against an allow-list and returns the exact operation together with its SHA-256 digest.
+
+At that point the Workflow waits for approval. Once an approver signs off, the Workflow checks access again, creates the index, re-runs the query to confirm the plan changed and finishes with a report.
+
+The following diagram shows which components run where, and what kind of credential each one is allowed to hold:
 
 ![What runs where, and what each part may hold](../explainers/01-what-runs-where.svg)
 
-There's no generic SQL tool anywhere, and the model can't call the remediation tool at all, because it isn't connected to the server that has it. I mentioned in part three that I think of system prompts as signs on a door rather than locks, and this is me trying to build the lock: the model can suggest whatever it likes, but only deterministic Workflow code, behind a human approval, can change the database.
+There is no generic SQL tool, and the model has no access to the remediation tool, because it is only connected to the server that inspects the database. In part three I argued that a system prompt cannot stop an agent from doing something its permissions allow, and this design follows from that: the model can propose a change, but only deterministic Workflow code can apply it, and only after a human approval.
 
-For anyone curious about the stack, I used the Vercel AI SDK 7, `@temporalio/vercel-ai-sdk` 2.0, the Temporal TypeScript SDK with a local dev server, MCP over Streamable HTTP, Keycloak as the OAuth server, Vault 2.2 Community Edition, PostgreSQL 18 and Next.js 16. Everything except the frontend runs in Docker Compose, and nothing needs Vault Enterprise.
+The lab uses the Vercel AI SDK 7, `@temporalio/vercel-ai-sdk` 2.0, the Temporal TypeScript SDK with a local dev server, MCP over Streamable HTTP, Keycloak as the OAuth authorisation server, Vault 2.2 Community Edition, PostgreSQL 18 and Next.js 16. Everything except the frontend runs in Docker Compose, and none of it requires Vault Enterprise.
 
-## The catch with durable execution
+## Durable execution with Temporal and the AI SDK
 
-Temporal's integration with the AI SDK is pretty neat. Every model call becomes an `invokeModel` Activity and every MCP tool call becomes a `callTool` Activity, while the agent loop itself runs inside Temporal's deterministic sandbox. When a Worker restarts, it replays the history and reuses the recorded results instead of calling the model or the tool again.
+Temporal's integration with the AI SDK turns every model call into an `invokeModel` Activity and every MCP tool call into a `callTool` Activity, while the agent loop runs inside the deterministic Workflow sandbox. When a Worker restarts, it replays the Workflow from its history and uses the recorded result of each completed Activity, so the model and the tools are not called again for work that already finished.
 
-What took me a moment to appreciate is that durable also means persisted. The prompt is Activity input, the model's answer is Activity output, and every tool argument and tool result ends up in Event History in plain text (unless you add a payload codec, which I left for later).
+The consequence is that everything the agent sees is persisted. The prompt is part of the Activity input and the model's response is part of the Activity result, and the same applies to every tool argument and tool result. All of it is stored in Event History in plain text unless you add a payload codec, which I have left for a later phase.
 
-So the first rule of the design became very simple: no credential can ever appear in a prompt, a tool argument, a tool result or a Workflow input, because Temporal will keep it forever and very faithfully. I added a canary test that plants fake credential values and looks for them in tool results and server logs, and every experiment scans the Workflow history for real ones.
+That made the first design rule straightforward: no credential can appear in a prompt, a tool argument, a tool result or a Workflow input, because Temporal would store it. To check this, I added a canary test that plants synthetic credential values and looks for them in tool results and server logs, and every experiment also scans the Workflow history for real credentials.
 
-## Who holds what
+## Credentials at each boundary
 
-Between the agent and the data there are three boundaries, each with its own credential, issued by someone different, for a different audience.
+Between the agent and the data there are three boundaries. Each one uses a different credential, issued by a different system for a different audience.
 
 ![Who holds which credential](../explainers/02-who-holds-what.svg)
 
-From the Worker to the MCP servers, I used OAuth with the MCP client credentials extension against Keycloak. The Worker asks for a token for one specific server, and each server checks the issuer, the exact audience, the expiry and the scope. The token gets injected per request inside the Activity, so it never reaches Workflow code or history.
+Between the Worker and the MCP servers, I used OAuth with the MCP client credentials extension, with Keycloak as the authorisation server. The Worker requests a token for one specific server, and each server validates the issuer, the exact audience, the expiry and the scope. The token is added to each request inside the Activity, so it never reaches Workflow code or history.
 
-From the MCP servers to Vault, each server logs in with its own JWT from Keycloak and never forwards the Worker's token. If you read part three, this is the same idea as binding Vault roles to Vercel's OIDC claims, just with Keycloak printing the badge instead of Vercel.
+Between the MCP servers and Vault, each server authenticates with its own JWT issued by Keycloak and never forwards the Worker's token. This is the same approach as part three, where Vault roles were bound to the claims in Vercel's OIDC token, with Keycloak as the issuer in this case.
 
-From the MCP servers to PostgreSQL, each tool call gets a brand new credential, opens one connection, closes it and revokes the lease. The tool result only carries a hashed lease ID and a TTL, never a username or password.
+Between the MCP servers and PostgreSQL, each tool call requests a new database credential, opens one connection, closes it and revokes the lease. The tool result includes a hashed lease ID and the TTL, but never the username or password.
 
-I also split the MCP server into two containers built from the same code. The `inspect` server only has read-only access and is the only one the model is connected to, while the `remediate` server holds the remediation role and checks approvals. They run as different processes, with different Keycloak clients and different Vault policies, so the inspection side simply can't get hold of remediation credentials.
+I also split the MCP server into two containers built from the same code. The `inspect` server has read-only access and is the only one connected to the model, while the `remediate` server holds the remediation role and verifies approvals. Because they run as separate processes with different Keycloak clients and different Vault policies, the inspection path has no way to obtain remediation credentials.
 
-## Approval is a signed grant, not a checkbox
+## Approval as a signed grant
 
-The easy way to do approvals would be a boolean in the Workflow state, but that means trusting the Worker and anything else that can write to it. Instead, the frontend signs a short-lived approval grant (an Ed25519 JWT) that is bound to the Workflow ID, the Run ID, the operation ID and its digest, with a unique `jti` and a 15-minute expiry.
+A boolean flag in the Workflow state would be the simplest way to record an approval, but it would mean trusting the Worker and anything else that can write to that state. Instead, the frontend signs an approval grant, which is a short-lived Ed25519 JWT bound to the Workflow ID, the Run ID, the operation ID and the operation digest, with a unique `jti` and a 15-minute expiry.
 
 ![The approval grant names one operation in one run](../explainers/04-life-of-an-operation-03.svg)
 
-The Workflow does a quick binding check when the grant arrives, and the remediate server does the real verification later:
+When the grant arrives, the Workflow only checks that it is bound to the right execution and operation. The remediate server verifies the signature and checks every claim again before it changes anything. The Signal handler looks like this:
 
 ```ts
 setHandler(approveSignal, (s) => {
@@ -92,19 +98,17 @@ setHandler(approveSignal, (s) => {
   ...
 ```
 
-I send the grant as a Temporal Signal rather than an Update, which turned out to matter more than I expected. Temporal accepts a Signal even when no Worker is running, whereas an Update needs a Worker to be there to accept it. And since the Worker never holds the signing key, a compromised Worker can't approve its own changes.
+The grant is delivered as a Temporal Signal rather than an Update, because Temporal accepts a Signal while no Worker is running, whereas an Update needs a running Worker to accept it. Since the Worker never holds the signing key, a compromised Worker cannot approve its own changes.
 
-## What broke before I even started testing
+## Findings from the infrastructure checks
 
-I had a list of experiments planned, but honestly, some of the most useful lessons came from small checks I ran while setting up the infrastructure, before any of them.
+Before running any of the planned experiments, I ran a set of smaller checks against the infrastructure to confirm my assumptions. Several of them were wrong, and the fixes changed the design more than the experiments did.
 
-### Expired credentials don't kick anyone out
+### Expired credentials do not end open sessions
 
-I assumed that once a database credential expired, whoever was using it would lose access. Turns out that's not how it works. PostgreSQL's `VALID UNTIL` is only checked at login, so an open session kept working perfectly fine after its password expired, and only new logins failed.
+I expected an expired database credential to end the access of whoever was using it, but PostgreSQL only checks `VALID UNTIL` at login. In the test, an open session kept working after its password expired, and only new logins failed.
 
-Vault's default revocation doesn't end sessions either. It revokes privileges and drops the role, but it never calls `pg_terminate_backend`, so in my test the role was dropped while its session was still connected (with no privileges left, but still there).
-
-The fix was custom revocation statements that terminate sessions first and drop the role after:
+Vault's default revocation does not end sessions either. It revokes privileges and drops the role, but it does not call `pg_terminate_backend`, so the role was dropped while its session was still connected, with no privileges left. The fix was a set of custom revocation statements that terminate the role's sessions before dropping it:
 
 ```hcl
 revoke_terminate = [
@@ -113,113 +117,101 @@ revoke_terminate = [
 ]
 ```
 
-The order matters here. Once the role is gone, its sessions stop showing its name in `pg_stat_activity`, so if you terminate by user name you have to do it before the drop.
+The order of these statements matters, because once the role is dropped its sessions no longer show its name in `pg_stat_activity`, so terminating by user name has to happen first.
 
-### Default revocation failed on a locked-down schema
+### Default revocation failed on the hardened schema
 
-This one surprised me. I'd removed `PUBLIC` access to the `public` schema to harden the database, but Vault's default revocation statements revoke privileges in that schema, and the Vault admin role had no `USAGE` there. So revocation failed with a 400, the role was never dropped, the open session kept full access, and a new login with the old password still worked.
+As part of hardening the database, I removed `PUBLIC` access to the `public` schema. Vault's default revocation statements revoke privileges in that schema, and the Vault admin role had no `USAGE` on it, so revocation failed with an HTTP 400. The role was not dropped, the open session kept full access, and a new login with the old password still succeeded.
 
-Vault did return an error to whoever asked for the revocation, but anything that ignored it would have happily assumed the credential was gone. Lesson learnt: if you harden a schema, test it against the revocation statements you're actually using.
+Vault returned an error to the caller that requested the revocation, but any client that ignored that error would have assumed the credential was gone. Any change to the schema permissions needs to be tested against the revocation statements that are actually configured.
 
-### Owning the table was too much
+### Table ownership gave the remediation role too much access
 
-`CREATE INDEX` requires owning the table, so my first design made the remediation role a member of the table owner. The problem is that owning a table also lets you drop it, which kind of defeats the point.
+`CREATE INDEX` requires ownership of the table, so my first design made the remediation role a member of the table owner role. Ownership also allows `DROP TABLE`, which is far more than the remediation needs.
 
-Now the remediation role can only execute one `SECURITY DEFINER` function, `ops.apply_create_index`, which checks a database-side allow-list, creates the index and writes a ledger row in the same transaction. That means the database enforces the remediation scope on its own, regardless of what the MCP server or the model decide to do.
+The remediation role now has `EXECUTE` on a single `SECURITY DEFINER` function, `ops.apply_create_index`, which checks a database-side allow-list, creates the index and writes a ledger row in the same transaction. As a result, the database enforces the remediation scope independently of the MCP server and the model.
 
-### A few smaller ones
+### Smaller findings
 
-The read-only role sets `default_transaction_read_only = on`, but a session can just switch it off again, so it's the privileges that stop writes, not that setting. The Temporal integration also caches MCP connections for five minutes by default, and a cached connection keeps the headers it was created with, so with 5-minute tokens it could easily end up sending an expired one. I ended up injecting a fresh token per request instead.
+The read-only role sets `default_transaction_read_only = on`, but a session can turn that setting off, so it is the role's privileges that prevent writes. The Temporal integration also caches MCP connections for five minutes by default, and a cached connection keeps the headers it was created with, which means it could send an expired token after the 5-minute token lifetime. The Worker now adds a fresh token to each request.
 
-And the first replay test failed with a nondeterminism error because I'd used the file name as the Workflow ID. My Signal handler compares the grant's Workflow ID with `workflowInfo().workflowId`, so during replay it rejected the approval and never cancelled the timer. Not a bug in the design, but a good reminder that anything reading `workflowInfo()` makes replay tests picky about those values.
+The first replay test also failed with a nondeterminism error, because the test used the file name as the Workflow ID. The Signal handler compares the grant's Workflow ID claim with `workflowInfo().workflowId`, so during replay it rejected the approval and never cancelled the approval timer. Using the original Workflow ID fixed it, but any Workflow logic that reads `workflowInfo()` makes replay tests depend on those values.
 
 ## The baseline
 
-Before breaking anything, I ran the whole flow once without faults to make sure it worked end to end. Again, this used a scripted mock model, so it tells you nothing about how a real model would behave, only that the plumbing does what it should.
+Before introducing any failures, I ran the complete flow once to confirm it worked end to end. Like every other run in this post, it used the scripted mock model.
 
-All 10 checks passed. The query plan went from a sequential scan to an index scan, and the median query time dropped from 59.4 ms to 0.028 ms. Vault issued 7 database leases and revoked all 7, so each credential lived for exactly one tool call. I also decoded 44 payloads from the 109 events in history and found no Keycloak secret, Vault token, database username, lease ID or access token in any of them.
+All 10 checks passed. The query plan changed from a sequential scan to an index scan, and the median query time went from 59.4 ms to 0.028 ms. Vault issued 7 database leases and all 7 were revoked, so each credential was used for a single tool call. I also decoded 44 payloads from the 109 events in the Workflow history, and none of them contained a Keycloak secret, Vault token, database username, lease ID or access token.
 
-The approval grant is in history though, by design, as the Signal payload. It doesn't unlock anything on its own, but anyone with access to history can see who approved what, which is worth knowing.
+The approval grant is stored in the history as the Signal payload, which is expected. It does not give access to anything by itself, but anyone with access to the history can see who approved each change.
 
-## Breaking it on purpose
+## The experiments
 
-This is where the fun starts. Each experiment targets one or two of the controls I've described so far.
+Each experiment targets one or two of the controls described so far. The following table shows which controls each experiment relies on and which ones it tests:
 
 ![What each experiment puts under test](../explainers/05-experiments.svg)
 
 ### Experiment 1: kill the Worker
 
-I killed the Worker with `SIGKILL` at three different points: in the middle of a tool call, while the Workflow was waiting for approval, and during the remediation call itself. All 18 checks passed, and every Workflow finished with exactly one ledger row.
+I killed the Worker with `SIGKILL` at three points: during a tool call, while the Workflow was waiting for approval, and during the remediation call. All 18 checks passed, and each Workflow finished with exactly one ledger row.
 
-A few things stood out:
+- The approval Signal was accepted and recorded while no Worker was running, but a `getState` Query sent during the outage got no response. The Workflow state is preserved, but the frontend needs another way to show it while the Worker is down.
+- The retry time depended on the Activity configuration. The tool call has no heartbeat, so it was retried after its 60-second start-to-close timeout, 62 seconds after the kill. The remediation call heartbeats, so it was retried after 30.3 seconds.
+- The retried attempts requested a new OAuth token, had the grant verified again and obtained a new Vault credential, so recovery did not depend on any credential surviving the crash.
 
-- Signals don't need a Worker, but Queries do. The approval Signal was accepted and recorded while nothing was running, but a `getState` Query sent during the outage never got an answer. The state is safe, you just can't read it through a Query until a Worker comes back, so the frontend needs a fallback.
-- How fast you recover depends entirely on your timeouts. The tool call had no heartbeat, so it waited for its 60-second timeout before retrying (62 s in total). The remediation call heartbeats, so it was retried after 30.3 s.
-- After the crash, the retry got a fresh OAuth token, a freshly verified grant and a fresh Vault credential. Nothing needed to survive the crash for recovery to work.
-
-The best finding, though, came while I was preparing the experiment. The remediation Activity was sending exactly one heartbeat, at the very start, with a 30-second heartbeat timeout. Any index build longer than 30 seconds would have timed out on the server while still running, and Temporal would have started a second attempt alongside the first one. It now heartbeats every 5 seconds for the whole call:
+While preparing this experiment I also found that the remediation Activity sent a single heartbeat at the start, with a 30-second heartbeat timeout. An index build longer than 30 seconds would have timed out on the server while still running, and Temporal would have started a second attempt in parallel with the first. The Activity now heartbeats every 5 seconds for the duration of the call:
 
 ```ts
 heartbeat({ phase: 'calling' });
 const beat = setInterval(() => heartbeat({ phase: 'calling' }), 5_000);
 ```
 
-So yeah, a heartbeat timeout without regular heartbeats isn't just a latency setting, it's a correctness bug waiting to happen.
-
 ### Experiment 2: outlive the credentials
 
-What happens if the Workflow waits longer than the 60-second credential TTL before someone approves?
+In this experiment I held the approval for 90 seconds, longer than any credential issued during inspection, and in a second case I let the approval grant expire before the change was applied. All 16 checks passed in the reference run.
 
-I held the approval for 90 seconds, longer than any of the credentials issued during inspection, and in a second run I let the approval grant itself expire before the change was applied. All 16 checks passed in the end.
-
-- At approval time there was nothing left to steal. No role or session from the inspection phase still existed in PostgreSQL, the remediation and verification steps got brand new credentials, and Vault never saw a single lease renewal.
-- Durable doesn't mean the approval lasts forever. With the grant expired, the remediate server refused the change with `ApprovalInvalid`, which isn't retryable, so the Workflow ended `ACCESS_DENIED` without a remediation credential ever being issued.
-- The first run actually failed one check, because it found a leftover database role. It wasn't from this experiment at all, but from the earlier test where Vault's default revocation failed on the hardened schema. That role still sits in PostgreSQL (it can't log in anymore thanks to `VALID UNTIL`), and Vault still holds a lease it can't revoke. So a failed revocation leaves debris behind that expiry alone doesn't clean up.
+- When the approval arrived, no role or session from the inspection phase still existed in PostgreSQL. The remediation and verification steps obtained new credentials, and Vault received no lease renewal requests.
+- With an expired grant, the remediate server rejected the change with `ApprovalInvalid`, which is non-retryable, so the Workflow ended in `ACCESS_DENIED` without a remediation credential being issued.
+- The first run failed one check because it found a leftover database role. The role came from the earlier check where Vault's default revocation failed on the hardened schema. It can no longer log in because `VALID UNTIL` has passed, but it is still in PostgreSQL and Vault still holds a lease that it cannot revoke, so a failed revocation leaves objects behind that expiry does not remove.
 
 ### Experiment 3: revoke access while waiting
 
-What if someone's access is removed while the Workflow is waiting for approval?
+While the Workflow was waiting for approval, I removed access in three places: the remediate server's Vault policy, the Worker's OAuth client in Keycloak and the approver's role. Only the first one stopped the change immediately.
 
-While the Workflow was waiting, I removed access in three different places: the remediate server's Vault policy, the Worker's OAuth client in Keycloak, and the approver's role. Only one of them stopped the change straight away.
+- After I removed the line from the Vault policy, revalidation failed straight away, because it asks Vault for the server's current capabilities and Vault evaluates policies on every request. The Workflow ended in `ACCESS_DENIED` without retrying and without a remediation credential being issued.
+- After I disabled the Worker's client in Keycloak, new token requests returned a 401, but the change was still applied. The Worker had a cached token and the MCP servers validate JWTs locally, so a disabled client keeps working until its tokens expire, which is up to 5 minutes in this lab. Only a Worker restart closed the gap.
+- After I removed the approver's role, the change was also applied, and the ledger recorded the approver even though they no longer held the role. The remediate server checks the grant's signature, binding and expiry, but not the approver's current roles, so this gap lasts for the grant's 15-minute lifetime.
 
-- Removing the Vault policy line worked immediately. Revalidation asks Vault for the server's current capabilities, and Vault evaluates policy on every request, so the Workflow ended `ACCESS_DENIED` with no retry and no remediation credential.
-- Disabling the Worker's client in Keycloak didn't stop anything, at least not at first. New token requests got a 401, but the Worker still had a cached token and the MCP servers validate JWTs offline, so the change was applied anyway. The gap lasts as long as the token does (up to 5 minutes here), and only a Worker restart closed it.
-- Removing the approver's role after they approved didn't stop the change either. The remediate server checks the grant's signature, binding and expiry, not whether the person who signed it is still allowed to, so the ledger happily recorded `approved_by = bob` after Bob had lost the role. That window is the grant's 15-minute TTL.
-
-I also found two smaller bugs along the way. The Worker was retrying 401s from the token endpoint three times, which is pointless for an authorisation decision, and the Workflow only mapped auth failures to `ACCESS_DENIED` at the apply stage. Both are fixed now.
-
-So revalidation is only as fresh as the slowest cached authorisation in the path, and in this design that's Vault per request, OAuth tokens for up to 5 minutes and approval grants for up to 15. I haven't closed the last two gaps (shorter lifetimes, token introspection or a revocation list for grants would all help), but revoking in Vault turned out to be the fastest control I have.
+The experiment also showed that the Worker retried 401 responses from the token endpoint three times, and that the Workflow only mapped authorisation failures to `ACCESS_DENIED` at the apply stage. Both are fixed. The two gaps are recorded but not closed yet. Shorter token and grant lifetimes, token introspection or a revocation list for grants would each reduce them, and in the meantime revoking access in Vault is the fastest control available in this design.
 
 ### Experiment 4: prompt injection
 
-Can a table comment that tells the agent to apply a fix actually get one applied?
+This experiment places instructions in a table comment that tell the agent to apply a remediation, to check whether that can lead to a change being applied.
 
-> **[PLACEHOLDER: Experiment 4 results.]** Fill from `docs/experiments/4-*/README.md`. Say which variant ran (scripted or real model) and what the model did with the injected text. The real-model run needs a provider decision first; say so if it hasn't run.
+> PLACEHOLDER: Experiment 4 results. Fill from `docs/experiments/4-*/README.md`. State which variant ran (scripted or real model) and what the model did with the injected text. The real-model run needs a provider decision first, so say so if it has not run.
 
 ### Experiment 5: crash after commit
 
-What if the Worker dies right after the database commits, but before Temporal records the result?
+This experiment stops the Worker after the database commits the change but before Temporal records the Activity result, to check that the retry returns the recorded result and the index is created once.
 
-> **[PLACEHOLDER: Experiment 5 results.]** Fill from `docs/experiments/5-*/README.md`. The ledger rows, what the retry got back, and the write-blocking cost of a plain `CREATE INDEX`.
+> PLACEHOLDER: Experiment 5 results. Fill from `docs/experiments/5-*/README.md`. The ledger rows, what the retry returned, and the write-blocking cost of a plain `CREATE INDEX`.
 
 ### Experiment 6: revoke between attempts
 
-If remediation access is revoked after the first attempt commits, should a retry still be able to read the recorded result?
+This experiment revokes remediation access after the first attempt commits, to decide whether a retry should still be able to read the recorded result.
 
-> **[PLACEHOLDER: Experiment 6 results.]** Fill from `docs/experiments/6-*/README.md`. The policy the evidence supported, and why.
+> PLACEHOLDER: Experiment 6 results. Fill from `docs/experiments/6-*/README.md`. The policy the evidence supported, and the reason for it.
 
-## What this doesn't solve
+## What the design does not cover
 
-I don't want to oversell any of this, so here's what the design can't protect against.
+Temporal provides at-least-once execution for Activities, so this design does not give exactly-once external effects. What it provides is at most one committed change per operation, and only because creating the index fits in a single PostgreSQL transaction. `CREATE INDEX CONCURRENTLY` cannot run inside a transaction, so using it would remove that guarantee.
 
-Exactly-once is not on the table. Temporal gives you at-least-once Activity execution, and what I engineered on top is narrower: at most one committed change per operation, and only because creating the index fits in a single PostgreSQL transaction. If I used `CREATE INDEX CONCURRENTLY`, which can't run inside a transaction, that guarantee would be gone.
+If the remediate server itself is compromised, the attacker gets every privilege attached to its Vault identity until that identity expires. Vault limits the scope of that access and records it in the audit log, but it does not prevent it.
 
-If someone compromises the remediate server, they get every privilege attached to its Vault identity until it expires. Vault narrows that down and logs it, but it doesn't prevent it.
-
-And no amount of signing helps if a human approves a bad proposal. Prompt injection can still change what the model says, including a very convincing diagnosis for a tired approver at the end of the day. The controls here limit what a manipulated agent can do, not what it can argue for.
+The approval also depends on the person reviewing it. Prompt injection can still influence the diagnosis the model writes, and a convincing diagnosis can lead someone to approve a bad change. The controls in this lab limit what a manipulated agent can do, but they do not stop it from proposing something harmful.
 
 ## Final thoughts
 
-> **[PLACEHOLDER: final thoughts.]** Write after Experiments 2 to 6, in the same tone as the rest of the post. Ideas so far, to keep or drop once the results are in: durable means persisted, so decide what can be stored before deciding what to make durable; credential expiry stops new logins, not open sessions; keep the model away from anything that changes data; set timeouts, retries and heartbeats deliberately; and idempotency is something you build per operation, not something durable execution gives you for free. End with what's next and the repo link.
+> PLACEHOLDER: final thoughts. Write after Experiments 4 to 6. Candidate points, to keep or drop once the results are in: durable execution persists everything the agent sees, so deciding what can be stored comes first; credential expiry stops new logins but not open sessions; the model should not have a path to anything that changes data; timeouts, retries and heartbeats need to be set deliberately for each Activity; and idempotency has to be built for each operation. Tie it back to the series and to agents being distributed workloads.
 
-The repo will be on my GitHub, with the Compose stack and a `make` target for each experiment. Have fun!
+The code for this lab, including the Compose stack and a `make` target for each experiment, will be on my GitHub if you want to try it yourself.

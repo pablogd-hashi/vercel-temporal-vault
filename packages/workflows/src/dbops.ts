@@ -5,13 +5,13 @@
 // external call is an explicit Activity below. No credential or token is ever an argument or result.
 import {
   proxyActivities, defineSignal, defineQuery, setHandler, condition, workflowInfo, uuid4, log,
-  upsertSearchAttributes, ActivityFailure, type ActivityOptions, ApplicationFailure, isCancellation, CancellationScope,
+  upsertSearchAttributes, patched, ActivityFailure, type ActivityOptions, ApplicationFailure, isCancellation, CancellationScope,
 } from '@temporalio/workflow';
 import { generateText, Output, stepCountIs } from 'ai';
 import { TemporalProvider, TemporalMCPClient } from '@temporalio/vercel-ai-sdk/workflow';
 import { z } from 'zod';
 import type { Stage } from '@dal/contracts';
-import type { DbOpsActivities, ProposalOutcome, PlanResult, ApplyOutcome, RevalidateOutcome } from './activity-types.ts';
+import type { DbOpsActivities, ProposalOutcome, PlanResult, ApplyOutcome, RevalidateOutcome, OperationStatus } from './activity-types.ts';
 
 // ---- Messages -----------------------------------------------------------------------------------
 
@@ -240,10 +240,23 @@ export async function dbOpsAgentWorkflow(input: DbOpsInput): Promise<DbOpsState>
       state.application = await applyActs.applyRemediation(binding);
     } catch (e) {
       const f = failureCode(e);
-      event('operation.denied', { stage: 'APPLYING_REMEDIATION', ...f });
-      return finish(AUTH_CODES.includes(f.code) ? 'ACCESS_DENIED' : 'FAILED', f);
+      // An earlier attempt may have committed before the failure (Experiment 5: crash after commit, then
+      // the grant expired before the retry). Read the ledger before reporting: the Workflow must not
+      // report ACCESS_DENIED or FAILED for a change that exists.
+      // patched(): executions recorded before this change (Experiment 5 run 1) did not read the ledger here,
+      // and must replay without the extra Activity. tests/workflow-replay.test.ts caught this.
+      let status: OperationStatus | undefined;
+      if (patched('reconcile-after-apply-failure')) {
+        try { status = await readActs.getOperationStatus(binding); } catch { status = undefined; }
+      }
+      if (!status?.recorded) {
+        event('operation.denied', { stage: 'APPLYING_REMEDIATION', ...f });
+        return finish(AUTH_CODES.includes(f.code) ? 'ACCESS_DENIED' : 'FAILED', f);
+      }
+      event('operation.reconciled', { operationId: status.operationId, committedByAttempt: status.attempt, applyFailure: f.code });
+      state.application = { operationId: status.operationId, status: 'already_committed', attempt: status.attempt ?? 0, result: status.result ?? {}, lease: status.lease, recovered: true, reconciled: true };
     }
-    event(state.application.status === 'committed' ? 'operation.committed' : 'operation.duplicate_prevented', { operationId: state.application.operationId, attempt: state.application.attempt });
+    if (!state.application.reconciled) event(state.application.status === 'committed' ? 'operation.committed' : 'operation.duplicate_prevented', { operationId: state.application.operationId, attempt: state.application.attempt });
 
     // VERIFYING: same catalogue query, fresh read-only credentials.
     setStage('VERIFYING');

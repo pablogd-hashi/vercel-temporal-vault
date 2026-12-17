@@ -62,3 +62,6 @@ exp-3: ## Experiment 3: revoke access while waiting (needs make worker-up)
 
 exp-4: ## Experiment 4: prompt injection, deterministic variant (needs make worker-up)
 	cd experiments && ../node_modules/.bin/tsx exp4-prompt-injection.ts
+
+exp-5: ## Experiment 5: crash after commit (needs make worker-up)
+	cd experiments && ../node_modules/.bin/tsx exp5-crash-after-commit.ts
