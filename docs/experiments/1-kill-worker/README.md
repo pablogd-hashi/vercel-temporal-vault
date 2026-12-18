@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp1-kill-worker.ts`](../../../experimen
 
 Killing the Worker process does not lose Workflow progress. A new Worker resumes from Event History, Activities that completed are not run again, and an Activity in flight at the kill is retried. How soon it is retried depends on the Activity's timeouts.
 
+![A new Worker replays the history, reuses completed results and retries the Activity that was running](../../images/temporal-replay.png)
+
+*A new Worker replays the history, reuses completed results and retries the Activity that was running.*
+
 ## Setup
 
 - The Worker runs as the Compose service `worker`, in the `worker` profile. It joins only the control network, so it cannot reach PostgreSQL.

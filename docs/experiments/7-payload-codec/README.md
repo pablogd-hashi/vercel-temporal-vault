@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp7-codec.ts`](../../../experiments/exp
 
 With a Vault Transit payload codec, the Temporal server stores only ciphertext. The identities that hold the codec can encrypt and decrypt with one key and can do nothing else in Vault. Losing codec access stops progress but loses nothing: when access returns, the Workflow carries on from where it stopped. Rotating the key does not break existing histories.
 
+![Encryption adds Vault to the execution path](../../images/codec-dependency.png)
+
+*Encryption adds Vault to the execution path.*
+
 ## Setup
 
 - The Worker runs in Compose with `PAYLOAD_CODEC=vault-transit`, faults enabled.

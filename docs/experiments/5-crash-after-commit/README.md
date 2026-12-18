@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp5-crash-after-commit.ts`](../../../ex
 
 Temporal gives at-least-once execution for Activities, not exactly-once external effects. If the Worker dies after the database change commits but before Temporal records the result, the Activity runs again. The design must turn that second execution into a no-op that reports the original result, and the Workflow's final state must match the database.
 
+![The window between the change being saved and Temporal recording the Activity](../../images/commit-window.png)
+
+*The window between the change being saved and Temporal recording the Activity.*
+
 ## Setup
 
 - `apply_remediation` calls the `SECURITY DEFINER` function `ops.apply_create_index`. It builds the index and writes the ledger row in one transaction, keyed by `operation_id` (ADR 0007).

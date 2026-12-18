@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp2-outlive-credentials.ts`](../../../e
 
 The Workflow can wait for approval for longer than any database credential lives, because it holds no credential while it waits. After approval it gets new credentials, and it does not renew old ones. Durable execution does not extend authorisation either: if the approval grant expires before the change is applied, the change is denied.
 
+![The Workflow outlives every credential it uses](../../images/lifetimes.png)
+
+*The Workflow outlives every credential it uses.*
+
 ## Setup
 
 - Vault database role TTL is 60 s, with a maximum of 300 s.

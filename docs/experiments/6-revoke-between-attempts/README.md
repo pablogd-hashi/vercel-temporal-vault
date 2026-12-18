@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp6-revoke-between-attempts.ts`](../../
 
 Each Activity attempt is authorised on its own, so revoking access between two attempts stops the second one. Temporal's retry policy cannot get around a revocation. Revoking a lease, by contrast, ends only the credential in use. If the policy still allows it, the next attempt gets a new one.
 
+![Revoking a lease ends one credential; removing the policy stops the next one](../../images/lease-vs-policy.png)
+
+*Revoking a lease ends one credential; removing the policy stops the next one.*
+
 ## Setup
 
 - The Worker runs in Compose, with faults enabled.

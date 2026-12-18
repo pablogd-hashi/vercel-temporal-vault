@@ -6,6 +6,10 @@ Date: 2026-12-17. Script: [`experiments/exp3-revoke-while-waiting.ts`](../../../
 
 While a Workflow waits for approval, an administrator removes access in one of three places: Vault, the Worker's OAuth client in Keycloak, or the approver's role. When the Workflow resumes, it must not apply the change with access that no longer exists. Approval is not an access grant, and the Workflow's durability must not carry stale access forward.
 
+![Who issues, holds and verifies each credential](../../images/who-holds-what.png)
+
+*The three hops and their credentials. This experiment removes access at each one while a run waits for approval.*
+
 ## Setup
 
 - A script acts as the operator. It uses the Vault dev root token and the Keycloak bootstrap admin. No service ever uses either.

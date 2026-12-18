@@ -96,7 +96,7 @@ const AUTH_CODES = ['AccessDenied', 'ApprovalInvalid', 'Forbidden', 'Unauthorize
 
 const modelActivityOptions: ActivityOptions = {
   startToCloseTimeout: '2 minutes',
-  retry: { maximumAttempts: 3, initialInterval: '2s' },
+  retry: { maximumAttempts: 3, initialInterval: '2s', nonRetryableErrorTypes: NON_RETRYABLE },
 };
 
 // ---- Helpers -------------------------------------------------------------------------------------

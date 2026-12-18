@@ -1,11 +1,13 @@
 # Architecture
 
-Status: design for Phase 1 to 5, agreed in Phase 0 (2026-12-17). Decisions are recorded in [`docs/adr/`](adr/). Research behind each decision is in [`research.md`](research.md).
+Status: design agreed in Phase 0 (2026-12-17), updated to match the implementation (2026-12-18). Decisions are recorded in [`docs/adr/`](adr/). Research behind each decision is in [`research.md`](research.md).
 
 Central hypothesis: **execution state should be durable; access to protected resources should be ephemeral and continuously authorised.**
 
 
 ## 1. Components
+
+![The components of the lab and what each one talks to](images/stack.png)
 
 | Component | Runs where | Owns | Never holds |
 |---|---|---|---|
@@ -15,8 +17,9 @@ Central hypothesis: **execution state should be durable; access to protected res
 | **MCP inspect server** (`services/mcp-server`, mode `inspect`) | Docker Compose, internal network | Read-only tools, proposal validation | Remediation credentials |
 | **MCP remediate server** (same code, mode `remediate`) | Docker Compose, internal network | `apply_remediation`, approval verification, operation ledger | Read-only role is not needed; holds remediation role only |
 | **Keycloak** | Docker Compose | Authorisation server (OAuth 2.1 / OIDC) for users, Worker and MCP servers | Database credentials |
-| **Vault** (dev mode) | Docker Compose | JWT auth, policies, database secrets engine, leases, audit log | Nothing is stored in KV; no static application secrets |
+| **Vault** (dev mode) | Docker Compose | JWT auth, policies, database secrets engine, leases, Transit key for payload encryption, audit log | Nothing is stored in KV; no static application secrets |
 | **PostgreSQL `ordersdb`** | Docker Compose | Synthetic orders data, operation ledger | Temporal persistence (Temporal uses its own SQLite file) |
+| **lab-admin** (`services/lab-admin`) | On the host, 127.0.0.1 only, started by `task lab` | Failure injection and observation for the playground ([section 11](#11-playground-and-lab-admin)) | Never deployed; holds the same operator credentials as the experiment scripts |
 
 The Worker and both MCP servers are long-running processes that do not depend on the Web lifecycle.
 
@@ -30,11 +33,15 @@ The Worker and both MCP servers are long-running processes that do not depend on
 2. **INSPECTING / DIAGNOSING.** The Workflow runs an AI SDK `generateText` loop with `temporalProvider` and the tools of `TemporalMCPClient({ name: 'inspect' })`. Each model call and each tool call is an Activity, recorded in history. `stopWhen` bounds the loop.
 3. **PROPOSING_REMEDIATION.** A second model call returns a structured diagnosis and a candidate remediation (`Output.object`). The Workflow then calls `propose_remediation` deterministically (not via the model). The server validates the candidate against an allow-list and returns a **canonical operation** and its SHA-256 **digest**. The Workflow derives `operationId = sha256(workflowId + digest)`.
 4. **WAITING_FOR_APPROVAL.** The Workflow blocks on `condition()` with a configurable timeout. No Worker needs to run while it waits.
-5. The approver reviews the canonical operation in Web. Web verifies the user's session and role, re-reads the proposal via Query, and signs an **approval grant**: a short-lived Ed25519 JWT with `aud=mcp-remediate`, `sub`, `workflowId`, `runId`, `operationId`, `digest`, `jti`, `exp`. Web sends it to the Workflow with the `approve` Signal. Rejection and cancellation are Signals carrying the approver's subject.
+5. The approver reviews the canonical operation in Web. Web verifies the user's session and role, re-reads the proposal (with the `getState` Query, or from Event History when no Worker is running, because a Query needs a Worker), and signs an **approval grant**: a short-lived Ed25519 JWT with `aud=mcp-remediate`, `sub`, `workflowId`, `runId`, `operationId`, `digest`, `jti`, `exp`. Web sends it to the Workflow with the `approve` Signal. Rejection and cancellation are Signals carrying the approver's subject.
 6. **REVALIDATING_ACCESS.** An Activity asks the remediate server to pre-check: approval signature and binding, Keycloak token scope, and a fresh Vault login with a capability check on `database/creds/orders-remediate`. Access-denied is non-retryable.
 7. **APPLYING_REMEDIATION.** An Activity calls `apply_remediation(operationId, operation, approvalGrant)`. The server re-verifies everything, then obtains fresh remediation credentials, and in **one PostgreSQL transaction** inserts the ledger row (keyed by `operationId`, unique `jti`) and runs `CREATE INDEX`. It closes the connection and revokes the lease.
 8. **VERIFYING.** `verify_remediation` re-runs the same predefined query plan with fresh read-only credentials and compares it with the diagnosis baseline.
 9. **COMPLETED.** A final report (structured) is stored as the Workflow result.
+
+![The life of one approved operation](images/approval-grant.png)
+
+*The approval grant names one operation in one run. It is a decision, not a credential ([ADR 0004](adr/0004-signals-and-signed-approval-grants.md)).*
 
 Failure states: `REJECTED`, `CANCELLED`, `FAILED`, `ACCESS_DENIED`. Every stage change is exposed through the `getState` Query and the `DbOpsStage` search attribute.
 
@@ -51,6 +58,12 @@ The six identities in the brief are kept separate.
 | 5 | **MCP server workload identity to Vault** | Keycloak clients `mcp-inspect` / `mcp-remediate`, `aud=vault` | Vault JWT auth (`jwks_url`) | JWT, never the Worker's token | 5 min, exchanged for a Vault token of 2 min, `token_num_uses` bounded |
 | 6 | **Database credentials** | Vault database secrets engine | PostgreSQL | Dynamic role `v-…`, password | 60 s TTL target (Experiment 2) |
 
+![Who issues, holds and verifies each credential](images/who-holds-what.png)
+
+Every credential lives for minutes or less. The Workflow can wait for a day, so it never holds one: each step obtains what it needs when it runs.
+
+![How long each piece lives](images/lifetimes.png)
+
 The **approval grant** is a seventh artefact: a bound, single-use authorisation decision, not an identity credential. It is signed by Web, not by the Worker, so a compromised Worker cannot forge approval.
 
 ## 4. Security boundaries
@@ -66,9 +79,15 @@ The **approval grant** is a seventh artefact: a bound, single-use authorisation 
 
 ### Boundary B: MCP servers to Vault
 
+![The MCP server obtains a short-lived credential from Vault when it needs the database](images/where-vault-fits.png)
+
 - Each server mode has its own Keycloak client and its own Vault JWT role (`mcp-inspect`, `mcp-remediate`), with `bound_audiences=["vault"]` and `bound_claims.azp` set to that client.
 - Policies: `mcp-inspect` may read only `database/creds/orders-readonly`; `mcp-remediate` may read only `database/creds/orders-remediate` and renew or revoke its own leases. Neither has `sys/` access beyond `sys/capabilities-self`.
 - The inspection path physically cannot obtain remediation credentials: it is a different process with a different Keycloak client secret and a Vault role whose policy does not include the remediation path.
+- Vault evaluates policy on every request. Removing a path from a policy stops the next credential request at once. Revoking a lease ends only the credential in use: a retry obtains a new one while the policy still allows it ([Experiment 6](experiments/6-revoke-between-attempts/)).
+
+![Revoking a credential versus revoking a permission](images/lease-vs-policy.png)
+
 - Residual trust: both server modes are built from the same image. Anyone who can change the image or the Compose file can give the inspect container the remediate secret. That is an operator-level compromise, outside the boundary (threat model T16).
 - Local bootstrap uses Keycloak client secrets generated by `scripts/bootstrap.sh` and written to a git-ignored `.env.local`. AppRole is the documented alternative if no trusted JWT issuer exists.
 
@@ -95,19 +114,32 @@ There is no generic SQL tool. Identifiers are validated against the live catalog
 
 ## 6. Workflow design
 
+The agent loop is an ordinary AI SDK `generateText` call in Workflow code. `TemporalProvider` turns each model call into an `invokeModel` Activity, and `TemporalMCPClient` turns each tool call into an `inspect-callTool` Activity. The real provider and MCP connections live on the Worker, registered through `AiSdkPlugin` ([ADR 0002](adr/0002-temporal-vercel-ai-sdk-plugin.md)).
+
+![The same agent loop, with and without Temporal](images/agent-loop.png)
+
+If the Worker dies, another Worker replays Event History. Activities that completed are not run again; their results come from history. An Activity that was running is retried after its timeout.
+
+![A new Worker replays the history](images/temporal-replay.png)
+
 - One Workflow type, `dbOpsAgentWorkflow`, with explicit stage state machine (`packages/contracts/src/stages.ts`).
 - Signals: `approve(grant)`, `reject(reason)`, `cancel(reason)`. Signals are used rather than Updates because Signals are accepted while no Worker is running (ADR 0004). The Workflow validates each Signal (digest and operation ID must match, approver must not be absent) and records rejected Signals in state.
 - Query: `getState` returns stage, timeline, diagnosis, proposal, approval status, lease metadata and errors.
 - Activities and their policies:
 
-| Activity | startToClose | Retry | Non-retryable types |
+| Activities | startToClose | Retry | Non-retryable types |
 |---|---|---|---|
-| `invokeModel` (plugin) | 2 min | 3 attempts | `APICallError` (plugin decides) |
-| `inspect-listTools` / `inspect-callTool` (plugin) | 1 min | 3 attempts | `Unauthorized`, `Forbidden` |
-| `proposeRemediation` | 30 s | 3 attempts | `InvalidProposal`, `Forbidden` |
-| `revalidateAccess` | 30 s | 3 attempts | `AccessDenied`, `ApprovalInvalid` |
-| `applyRemediation` | 5 min, heartbeat 10 s | 5 attempts, 2 s initial | `AccessDenied`, `ApprovalInvalid`, `OperationConflict` |
-| `verifyRemediation` | 2 min | 3 attempts | `Forbidden` |
+| `invokeModel` (plugin) | 2 min | 3 attempts, 2 s initial | The common list below |
+| `inspect-listTools`, `inspect-callTool` (plugin) | 1 min | 3 attempts | The common list |
+| `measureQuery`, `proposeRemediation`, `getOperationStatus`, `verifyRemediation` | 1 min | 3 attempts, 1 s initial | The common list |
+| `revalidateAccess` | 30 s | 3 attempts, 1 s initial | The common list |
+| `applyRemediation` | 5 min, heartbeat timeout 30 s (heartbeats every 5 s) | 5 attempts, 2 s initial, backoff 2 | The common list |
+
+The common list is `Unauthorized`, `Forbidden`, `AccessDenied`, `ApprovalInvalid`, `InvalidOperation`, `NotAllowListed` and `OperationConflict` (`packages/workflows/src/dbops.ts`). Authorisation failures end the run as `ACCESS_DENIED`, not `FAILED`.
+
+- **Crash after commit.** If the Worker dies after PostgreSQL commits the change but before Temporal records the Activity as completed, Temporal runs `applyRemediation` again. The change and its ledger row are written in one transaction, keyed by `operationId`, so the retry returns the stored result. When `applyRemediation` fails for any reason, the Workflow reads the ledger with `getOperationStatus` before deciding the outcome. That path is behind `patched()` so older histories still replay ([ADR 0007](adr/0007-transactional-idempotency-ledger.md), [Experiment 5](experiments/5-crash-after-commit/)). The result is at most one change per operation, not exactly-once execution.
+
+![The window between the change being saved and Temporal recording it](images/commit-window.png)
 
 - Failure injection points are environment-controlled in the Worker and MCP server only, and are disabled unless `LAB_FAULTS_ENABLED=true`. They are never reachable from Web.
 
@@ -133,8 +165,56 @@ A canary test injects synthetic credential values and scans history, logs and We
 - Structured JSON logs (pino) with `workflowId`, `runId`, `activityId`, `attempt`, `toolCallId`, `operationId`, `leaseIdHash`, `traceId`. A redaction list removes `authorization`, `password`, `token`, `secret` and connection strings.
 - Correlation: the Worker sends `x-correlation-id` (Workflow ID, Activity ID, attempt) to MCP servers. MCP servers attach it to Vault requests as request metadata in the log and to PostgreSQL as `application_name`, so it shows in `pg_stat_activity` and the ledger.
 - Evidence sources: Temporal history export (`temporal workflow show --output json`), Vault audit log (file device, HMAC'd secrets), PostgreSQL logs with `log_connections` and `log_disconnections`, the ledger table.
+- The playground's timeline reads these sources for one run ([section 11](#11-playground-and-lab-admin)). Vault and PostgreSQL events are joined to a run by lease hash where the MCP server logged one, otherwise by time; the timeline marks which.
 - OpenTelemetry is deferred. It would add a collector and backend for little gain over correlated logs at this size.
 
 ## 9. Deployment
 
 Local first: everything runs in Docker Compose except Web, which runs with `next dev` on loopback (`task web`). See [deployment](deployment.md) for the local steps, what Web holds, and the options for Vercel. The Vercel option is Pablo's decision (research section 6). In every option the Worker, MCP servers, Vault and PostgreSQL stay private, and Web reaches only the Temporal frontend endpoint and the OIDC provider.
+
+## 10. Payload encryption with Vault Transit
+
+Temporal records every step of a Workflow in its Event History: the user's request, the model's prompts and replies, tool results and query plans. That record makes the agent durable, and it means anyone who can read Temporal's database or UI can read all of it.
+
+The lab encrypts that data with Vault's Transit secrets engine. Vault holds the key; applications send plaintext and get ciphertext back, or the reverse. The key never leaves Vault ([ADR 0009](adr/0009-vault-transit-payload-codec.md)).
+
+![Payload encryption with Vault Transit](diagrams/payload-encryption.svg)
+
+1. **A codec runs in every Temporal client.** The Worker and Web both use `VaultTransitCodec` ([`packages/security/src/codec.ts`](../packages/security/src/codec.ts)).
+1. **Each process logs in to Vault with its own identity.** The Worker uses the Keycloak client `dbops-worker-codec` and Web uses `web-codec`. Each gets a token whose audience is Vault and exchanges it through Vault's JWT auth method for a short-lived Vault token.
+1. **The codec sends payloads to Transit.** Before data goes to Temporal, the codec calls `transit/encrypt/dal-payloads` in one batch, and Temporal stores the ciphertext (`vault:v1:…`). Reading goes through `transit/decrypt/dal-payloads`.
+1. **The Temporal server never sees plaintext.** It stores, replays and delivers ciphertext without the key.
+
+Terraform creates the key (`aes256-gcm96`, not exportable, deletion not allowed). Both codec identities share the `payload-codec` policy:
+
+```hcl
+path "transit/encrypt/dal-payloads" { capabilities = ["update"] }
+path "transit/decrypt/dal-payloads" { capabilities = ["update"] }
+```
+
+The Worker's MCP-facing client still can't get a Vault token at all. Database credentials come only from the MCP servers, through their own Vault roles.
+
+![The Temporal UI without a codec server](images/temporal-ui-encrypted-history.png)
+
+*The Temporal UI has no codec server here, so inputs and results show as ciphertext. Event types and timings stay readable.*
+
+**What stays visible.** Search attributes (`DbOpsStage`), Workflow and Activity type names, timings, attempt counts, and failures the server writes itself, such as `activity StartToClose timeout`. Failures the SDK reports are encrypted, because the lab sets `encodeCommonAttributes`.
+
+**What it costs.**
+
+- **Vault is on the execution path.** Every Workflow and Activity task calls Vault. In [Experiment 7](experiments/7-payload-codec/) the Worker exited when Vault refused to encrypt, and the run resumed without losing anything once the Worker restarted. A real deployment needs a supervisor that restarts the Worker.
+- **Losing the key means losing the history.** Dev-mode Vault keeps the key in memory. Rotating the key is safe, because old versions still decrypt.
+- **The Worker and Web can decrypt everything.** The codec protects history from people who can read Temporal, not from processes that hold a codec identity.
+
+![Encryption adds Vault to the execution path](images/codec-dependency.png)
+
+## 11. Playground and lab-admin
+
+The playground (`task lab`) shows one run at a time from authoritative sources and lets an operator inject failures. The page polls every 2 seconds and rebuilds its view each time, so a dropped connection loses nothing.
+
+- **Workflow state** comes from Event History and `describe`, which work without a Worker. Worker availability comes from the task queue's pollers and is shown separately.
+- **Infrastructure state and events** come from `lab-admin`, a local process that holds the same operator credentials as the experiment scripts (Vault dev root token, Keycloak admin, `docker compose`). Web never holds them.
+- **Lab actions** are a fixed list of fifteen named actions. Web calls `lab-admin` only when `LAB_MODE=true` and only for a user with the `dbops-lab-operator` role. `lab-admin` requires a bearer token, refuses requests with an `Origin` header and listens on `127.0.0.1` only. Restored policies come from the Terraform source, not from runtime state.
+- **Outcome checks** compare each expected result of a scenario with the evidence and report held, did not hold or inconclusive.
+
+See [ADR 0010](adr/0010-local-lab-admin-service.md). Lab mode must never be exposed beyond the local machine.
