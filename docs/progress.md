@@ -2,7 +2,16 @@
 
 Resume point for any new session. Update at the end of every work block. Newest first.
 
-## Current state (2026-12-17)
+## Current state (2026-12-18)
+
+- **Use case changed to a customer refund agent** ([ADR 0011](adr/0011-refund-use-case.md)), approved by Pablo on 2026-12-18. The agent reads an order and support ticket, proposes a refund within policy (delivered, at most the remaining amount, at most £500) and waits for approval; `ops.issue_refund` writes the refund and the ledger row in one transaction. Security model, Vault roles, Keycloak clients and infrastructure names (`dbops` prefix) are unchanged.
+- **All evidence rerun.** Spikes 10/10, Experiments 0 to 7 pass, `task test` 75/75, replay 21/21. Index-version evidence archived in `docs/archive/experiments-index-scenario/`.
+  - Experiment 1: first run failed one check because `verifyRefund` also calls `get_order`; check scoped to the killed Activity and rerun.
+  - Experiment 5: the expired-grant failure and the `patched()` replay failure were reproduced with the refund workflow (run 1 in `evidence/run-1/`).
+  - Local model (`qwen2:7b`): baseline 1 of 3 runs completed inside the script (one timed out at 180 s, one proposed £0); injection runs never proposed the injected order, but one proposed £1.00 (valid but wrong).
+- **Not done:** the playground screenshot in the article still shows the index version. The running `task lab` (started outside this session) has the old lab-admin; it needs a restart before a new screenshot.
+
+## State (2026-12-17)
 
 - **Phase 0: research and design.** Done, pending Pablo's review.
   - `docs/research.md`, `docs/architecture.md` (Figure 1), `docs/threat-model.md`, `docs/adr/0001-0008`, `docs/implementation-plan.md`.
@@ -30,6 +39,7 @@ Resume point for any new session. Update at the end of every work block. Newest 
 See `research.md` section 9.
 
 ## Log
+- 2026-12-18: Switched to the refund use case (ADR 0011); reran spikes, Experiments 0 to 7 and local-model runs; rewrote experiment write-ups, architecture, threat model and the blog draft.
 - 2026-12-17: Phase 7 playground Priority 1. Finding: Approve must work without a Worker (Queries need one), so Web reads the proposal from Event History and signs the same bound grant.
 - 2026-12-17: Phase 2 MCP server and security tests.
 - 2026-12-17: Phase 1 infrastructure up; spikes recorded.

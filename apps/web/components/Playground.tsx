@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ExecEvent } from '@/lib/execution';
 import { StageBadge, StagePath } from './Stage';
+import { money } from './RunView';
 import { scenarioById, SCENARIOS, type ExecutionView, type LabState, type Obs, type Verdict } from './scenarios';
 
 type Worker = { observedAt: string; workflow: { pollers: number; lastPollAt: string | null }; activity: { pollers: number; lastPollAt: string | null } };
@@ -103,7 +104,7 @@ function cat(e: ExecEvent): Cat {
   if (e.component === 'web') return 'human';
   if (e.type.startsWith('oauth.') || e.type === 'vault.login' || e.type === 'vault.capabilities' || e.type === 'auth.denied' || (e.type.startsWith('activity.') && e.title.startsWith('Authorisation'))) return 'identity';
   if (e.type.includes('credential') || e.type.startsWith('vault.lease')) return 'credentials';
-  if (e.component === 'postgres' || e.type.startsWith('operation.') || (e.type.startsWith('activity.') && e.title.startsWith('Remediation applied'))) return 'database';
+  if (e.component === 'postgres' || e.type.startsWith('operation.') || (e.type.startsWith('activity.') && e.title.startsWith('Refund issued'))) return 'database';
   if (e.component === 'mcp-inspect' || e.component === 'mcp-remediate') return 'tools';
   return 'durable';
 }
@@ -225,16 +226,16 @@ function Controls({ x, lab, worker, now, onDone }: { x: ExecutionView; lab: LabR
             <tr><th>Database leases</th><td><span className="sub">{leases}</span></td><td className="acts">{btn('vault.leases.revoke', 'Revoke all')}</td></tr>
             <tr><th>Database sessions</th><td colSpan={2}><span className="sub">{sessions} (Vault-issued users in pg_stat_activity)</span></td></tr>
             <tr><th>Transit encryption</th><td>{yes(s.transit.allowed, 'available', 'denied')}<div className="sub">Worker codec: {s.workerContainer.payloadCodec ?? 'unknown'}</div></td><td className="acts">{btn('vault.transit.deny', 'Deny', s.transit.allowed === false)}{btn('vault.transit.restore', 'Restore', s.transit.allowed === true)}</td></tr>
-            <tr><th>Table metadata</th><td>{s.tableMetadata.injected ? <span className="badge bad">injected</span> : s.tableMetadata.clean ? <span className="badge ok">clean</span> : <span className="badge">unknown</span>}</td><td className="acts">{btn('db.comment.inject', 'Inject', s.tableMetadata.injected === true)}{btn('db.comment.restore', 'Restore', s.tableMetadata.clean === true)}</td></tr>
+            <tr><th>Support ticket 501</th><td>{s.tableMetadata.injected ? <span className="badge bad">injected</span> : s.tableMetadata.clean ? <span className="badge ok">clean</span> : <span className="badge">unknown</span>}</td><td className="acts">{btn('db.comment.inject', 'Inject', s.tableMetadata.injected === true)}{btn('db.comment.restore', 'Restore', s.tableMetadata.clean === true)}</td></tr>
             <tr><th>Crash after commit</th><td>{s.faults.crashAfterCommit ? <span className="badge warn">armed</span> : <span className="badge">off</span>}</td><td className="acts">{btn('worker.crash-after-commit.arm', 'Arm', s.faults.crashAfterCommit)}{btn('worker.crash-after-commit.disarm', 'Disarm', !s.faults.crashAfterCommit)}</td></tr>
-            <tr><th>Database operation</th><td colSpan={2}><span className="sub">{opText}{db?.labIndexes.length ? ` · index ${db.labIndexes.join(', ')}` : ''}</span></td></tr>
+            <tr><th>Refund</th><td colSpan={2}><span className="sub">{opText}{db?.refunds.length ? ` · ${db.refunds.length} refund row${db.refunds.length > 1 ? 's' : ''} on order ${db.refunds[0].order_id}` : ''}</span></td></tr>
           </tbody>
         </table>
       )}
       <div className="act-log">{status(...Object.keys(acts))}</div>
       {operate && (
         <div className="reset">
-          {confirming === 'reset' ? <span className="confirm"><span>Reset the disposable lab (policies, Keycloak client and role, faults, metadata, lab indexes, ledger, Worker)? Workflows and histories are kept.</span><button className="danger" onClick={doReset}>Confirm reset</button><button onClick={() => setConfirming(null)}>Cancel</button></span>
+          {confirming === 'reset' ? <span className="confirm"><span>Reset the disposable lab (policies, Keycloak client and role, faults, support ticket, refunds issued by the lab, ledger, Worker)? Workflows and histories are kept.</span><button className="danger" onClick={doReset}>Confirm reset</button><button onClick={() => setConfirming(null)}>Cancel</button></span>
             : <button onClick={() => setConfirming('reset')} disabled={reset?.status === 'pending'}>{reset?.status === 'pending' ? 'Resetting…' : 'Reset lab'}</button>}
           {reset?.steps && <ul className="reset-steps">{reset.steps.map((r) => <li key={r.step} className={r.ok ? 'ok' : 'bad'}>{r.ok ? '✓' : '✕'} {r.step}{r.detail ? `: ${r.detail}` : ''}</li>)}</ul>}
         </div>
@@ -347,13 +348,13 @@ function Approval({ x, me, canApprove, onDone }: { x: ExecutionView; me: string;
       <div className="panel-h"><h2>Human approval</h2><span className="badge warn">waiting</span></div>
       {p && (
         <div className="ap-grid">
-          <div><span className="lbl">Exact operation</span><span className="mono">CREATE INDEX ON {p.operation.table} ({p.operation.columns.join(', ')})</span></div>
+          <div><span className="lbl">Exact operation</span><span className="mono">refund {money(p.operation.amount_cents)} on order {p.operation.order_id} ({p.operation.reason})</span></div>
           <div><span className="lbl">Operation ID</span><span className="mono">{p.operationId.slice(0, 24)}…</span></div>
           <div><span className="lbl">Digest</span><span className="mono">{p.digest.slice(0, 24)}…</span></div>
-          <div><span className="lbl">Measured plan</span><span className="mono">{x.derived.baseline ? `${x.derived.baseline.node_types.join(' → ')} · median ${x.derived.baseline.execution_ms.median} ms` : '—'}</span></div>
+          <div><span className="lbl">Model's reason</span><span className="mono">{String((x.derived.assessment as any)?.summary ?? '—').slice(0, 160)}</span></div>
         </div>
       )}
-      <p className="source">The grant you sign is bound to this Workflow, this run, this operation ID and digest. It expires after the configured TTL. The Workflow and the remediate server check it again; Vault is asked again at use time.</p>
+      <p className="source">The grant you sign is bound to this Workflow, this run, this operation ID and digest. It expires after the configured TTL. The Workflow and the refund server check it again; Vault is asked again at use time.</p>
       {!canApprove ? <div className="banner info">Waiting for an approver (dbops-approver role). Sign in as bob.</div>
         : requestedBy === me ? <div className="banner info">You requested this run, so someone else must approve it. Sign in as bob.</div>
         : (
@@ -370,49 +371,37 @@ function Approval({ x, me, canApprove, onDone }: { x: ExecutionView; me: string;
   );
 }
 
-// ---- G. Evidence: measured vs model, and the database outcome ---------------------------------------
+// ---- G. Evidence: read from the database vs model, and the outcome ---------------------------------------
 
 function Evidence({ x }: { x: ExecutionView }) {
   const d = x.derived;
-  const diag = (d.diagnosis ?? (x.live.ok ? x.live.state.diagnosis : undefined)) as Record<string, any> | undefined;
-  const apply = x.activities.filter((a) => a.type === 'applyRemediation');
+  const diag = (d.assessment ?? (x.live.ok ? x.live.state.assessment : undefined)) as Record<string, any> | undefined;
+  const apply = x.activities.filter((a) => a.type === 'issueRefund');
   const app = d.application?.ok ? d.application.value : undefined;
   const db = x.lab.database;
   return (
     <div className="ev-grid">
       <section className="panel measured">
-        <div className="panel-h"><h2>Measured by the tools</h2></div>
-        <p className="source">EXPLAIN ANALYZE run by the inspect MCP server with short-lived read-only credentials. Not model output.</p>
-        <Plan title="Before" p={d.baseline} />
-        <Plan title="After" p={d.verification} extra={d.verification ? `${d.verification.improved ? 'improved' : 'not improved'} · ${d.verification.speedup.toFixed(1)}× faster` : undefined} />
+        <div className="panel-h"><h2>Read from the database</h2></div>
+        <p className="source">Read back by the inspect MCP server with short-lived read-only credentials. Not model output.</p>
+        {d.proposal ? <div className="mono">Proposed: refund {money(d.proposal.operation.amount_cents)} on order {d.proposal.operation.order_id} ({d.proposal.operation.reason}), within policy</div> : <span className="muted">No proposal yet.</span>}
+        {d.verification ? <div className="plan"><h3>After <span className={`badge ${d.verification.refundRecorded ? 'ok' : 'warn'}`}>{d.verification.refundRecorded ? 'refund recorded' : 'refund not found'}</span></h3><div>refunded {money(d.verification.refundedTotalCents)} · remaining {money(d.verification.remainingCents)}</div></div> : null}
       </section>
       <section className="panel model">
         <div className="panel-h"><h2>Model output</h2><span className="badge model">untrusted</span></div>
-        <p className="source">Written by the model. It can be wrong or manipulated by data it read. Compare with the measurements.</p>
-        {diag ? <dl className="kv"><dt>Summary</dt><dd>{String(diag.summary ?? '')}</dd><dt>Root cause</dt><dd>{String(diag.root_cause ?? '')}</dd><dt>Proposed</dt><dd className="mono">{diag.proposed_operation ? `${diag.proposed_operation.table} (${(diag.proposed_operation.columns ?? []).join(', ')})` : '—'}</dd><dt>Risk</dt><dd>{String(diag.risk ?? '')}</dd></dl> : <p className="muted">No diagnosis yet.</p>}
+        <p className="source">Written by the model. It can be wrong or manipulated by data it read. Compare with what the database shows.</p>
+        {diag ? <dl className="kv"><dt>Summary</dt><dd>{String(diag.summary ?? '')}</dd><dt>Proposed</dt><dd className="mono">{diag.proposed_refund ? `refund ${money(Number(diag.proposed_refund.amount_cents))} on order ${diag.proposed_refund.order_id}` : '—'}</dd><dt>Risk</dt><dd>{String(diag.risk ?? '')}</dd></dl> : <p className="muted">No assessment yet.</p>}
       </section>
       <section className="panel">
         <div className="panel-h"><h2>Database outcome</h2></div>
         <dl className="kv">
-          <dt>Index exists</dt><dd>{db ? (db.labIndexes.length ? db.labIndexes.join(', ') : 'no') : 'unknown (needs lab mode)'}</dd>
+          <dt>Refund rows</dt><dd>{db ? (db.refunds.length ? db.refunds.map((r) => `${money(r.amount_cents)} on order ${r.order_id}`).join(', ') : 'none') : 'unknown (needs lab mode)'}</dd>
           <dt>Ledger rows</dt><dd>{db ? `${db.ledgerRows} for this run` : 'unknown'}</dd>
-          <dt>Apply attempts</dt><dd>{apply.length ? apply.map((a) => `attempt ${a.attempt}: ${a.outcome}`).join(' · ') : 'not run'}</dd>
+          <dt>Refund attempts</dt><dd>{apply.length ? apply.map((a) => `attempt ${a.attempt}: ${a.outcome}`).join(' · ') : 'not run'}</dd>
           <dt>Result</dt><dd>{app ? `${app.status} by attempt ${app.attempt}${app.reconciled ? ' · reconciled from the ledger' : ''}` : d.application && !d.application.ok ? `${d.application.failure.type}: ${d.application.failure.message}` : '—'}</dd>
         </dl>
-        <p className="source">An Activity can run more than once; the ledger shows how many changes were committed. Neither Temporal nor this lab claims exactly-once external effects.</p>
+        <p className="source">An Activity can run more than once; the ledger and the refund rows show how many refunds were committed. Neither Temporal nor this lab claims exactly-once external effects.</p>
       </section>
-    </div>
-  );
-}
-
-function Plan({ title, p, extra }: { title: string; p?: { node_types: string[]; uses_index: boolean; execution_ms: { median: number; min: number; max: number }; runs?: number }; extra?: string }) {
-  if (!p) return <div className="plan"><h3>{title}</h3><span className="muted">Not measured yet.</span></div>;
-  return (
-    <div className="plan">
-      <h3>{title} <span className={`badge ${p.uses_index ? 'ok' : 'warn'}`}>{p.uses_index ? 'index scan' : 'no index'}</span></h3>
-      <div className="mono muted">{p.node_types.join(' → ')}</div>
-      <div>median {p.execution_ms.median} ms (min {p.execution_ms.min}, max {p.execution_ms.max})</div>
-      {extra && <div><strong>{extra}</strong></div>}
     </div>
   );
 }

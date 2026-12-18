@@ -1,0 +1,67 @@
+kind: flow
+order: 6
+title: When the refund succeeds but the activity doesn't report it
+question: What happens when the worker stops after the refund was saved but before Temporal recorded the activity?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "When an activity fails but the operation succeeds"
+takeaway: >-
+  Temporal retries the activity because it never saw a result. When the retry fails, the workflow reads the
+  record saved with the refund and completes with the original result instead of reporting a failure.
+
+lanes:
+  - {id: temporal, label: Temporal service, tech: event history, icon: temporal-color, ref: "docs/experiments/5-crash-after-commit/README.md"}
+  - {id: worker, label: Worker, tech: refund activity, icon: server, focus: true, ref: "services/worker/src/worker.ts:23#AiSdkPlugin"}
+  - {id: mcp, label: Refund server, tech: MCP, icon: mcp-color, ref: "services/mcp-server/src/credentials.ts:25#withDatabase"}
+  - {id: db, label: Orders database, tech: refund and its record, icon: postgres-color, ref: "infrastructure/postgres/init/02-schema.sql"}
+
+steps:
+  - from: temporal
+    to: worker
+    label: run refund activity
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: worker
+    to: mcp
+    label: issue the refund
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: mcp
+    to: db
+    label: refund and record committed
+    note: Both are saved in one transaction, keyed by the operation.
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: worker
+    label: stops before reporting
+    outcome: error
+    note: Temporal never receives the activity's result.
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - phase: Retry
+    from: temporal
+    to: worker
+    label: activity retried
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: worker
+    to: mcp
+    label: issue again
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: mcp
+    to: worker
+    kind: return
+    label: approval expired
+    outcome: error
+    note: In the expired-grant run the retry was refused, although the refund existed.
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - phase: Reconcile
+    from: worker
+    to: mcp
+    label: read operation status
+    note: A separate status activity reads the record before the workflow decides the outcome.
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: mcp
+    to: worker
+    kind: return
+    label: committed earlier
+    ref: "docs/experiments/5-crash-after-commit/README.md"
+  - from: worker
+    to: temporal
+    label: workflow completed
+    ref: "docs/experiments/5-crash-after-commit/README.md"

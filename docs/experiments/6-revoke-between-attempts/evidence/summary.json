@@ -1,19 +1,19 @@
 {
   "experiment": 6,
-  "started": "2026-12-17T10:00:10.646Z",
-  "finished": "2026-12-17T10:00:42.009Z",
+  "started": "2026-12-18T10:23:48.193Z",
+  "finished": "2026-12-18T10:23:59.489Z",
   "checks": [
     {
       "name": "A: attempt 1 failed with the injected retryable error",
       "pass": true,
       "observed": {
         "pendingAtRevocation": {
-          "type": "applyRemediation",
+          "type": "issueRefund",
           "state": "2",
           "attempt": 2,
-          "activityId": "13"
+          "activityId": "12"
         },
-        "lastFailure": "injected transient failure (fail-once fault)"
+        "lastFailure": "Encoded failure"
       }
     },
     {
@@ -26,7 +26,7 @@
         },
         "error": {
           "code": "AccessDenied",
-          "message": "apply_remediation: vault denied credentials for orders-remediate"
+          "message": "issue_refund: vault denied credentials for orders-remediate"
         },
         "vaultDenials": 1
       }
@@ -37,12 +37,12 @@
       "observed": "ACCESS_DENIED"
     },
     {
-      "name": "A: no remediation credential issued, no ledger row, no index",
+      "name": "A: no remediation credential issued, no ledger row, no refund",
       "pass": true,
       "observed": {
         "leases": 0,
         "ledger": [],
-        "indexes": 0
+        "refunds": 0
       }
     },
     {
@@ -56,7 +56,7 @@
       "observed": "scanned"
     },
     {
-      "name": "B: attempt 1 was waiting inside apply_create_index when the leases were revoked",
+      "name": "B: attempt 1 was waiting inside issue_refund when the leases were revoked",
       "pass": true,
       "observed": {
         "wait": "Lock"
@@ -75,7 +75,7 @@
       "observed": {
         "apply": {
           "attempt": 2,
-          "lastFailure": "apply_remediation: internal error"
+          "lastFailure": "Encoded failure"
         },
         "application": {
           "status": "committed",
@@ -87,12 +87,12 @@
       "name": "B: each attempt had its own remediation credential",
       "pass": true,
       "observed": [
-        "d7b2219feeb4",
-        "a104760f267e"
+        "958e886941df",
+        "9e0fe29897a4"
       ]
     },
     {
-      "name": "B: one ledger row (attempt 2) and one index",
+      "name": "B: one ledger row (attempt 2) and one refund",
       "pass": true,
       "observed": {
         "ledger": [
@@ -100,7 +100,7 @@
             "attempt": 2
           }
         ],
-        "indexes": 1
+        "refunds": 1
       }
     },
     {

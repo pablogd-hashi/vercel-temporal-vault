@@ -1,44 +1,50 @@
 {
   "A": {
-    "workflowId": "dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7",
+    "workflowId": "refund-2147706e-1116-4f9f-b6d9-ffa75083ce29",
     "grantTtl": 900,
-    "approvedAt": "2026-12-17T09:54:50.158Z",
-    "crashedAt": "2026-12-17T09:54:59.124Z",
-    "restartedAt": "2026-12-17T09:55:08.228Z",
+    "approvedAt": "2026-12-18T10:22:35.248Z",
+    "crashedAt": "2026-12-18T10:22:35.755Z",
+    "restartedAt": "2026-12-18T10:22:37.108Z",
     "atCrash": {
       "ledger": [
         {
-          "operation_id": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
+          "operation_id": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
           "attempt": 1,
           "approved_by": "bob"
         }
       ],
-      "indexes": [
-        "dal_orders_ce09278152e1"
+      "refunds": [
+        {
+          "refund_id": 49,
+          "amount_cents": 8999
+        }
       ]
     },
     "after": {
       "ledger": [
         {
-          "operation_id": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
+          "operation_id": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
           "attempt": 1,
           "approved_by": "bob"
         }
       ],
-      "indexes": [
-        "dal_orders_ce09278152e1"
+      "refunds": [
+        {
+          "refund_id": 49,
+          "amount_cents": 8999
+        }
       ]
     },
     "finalState": {
       "stage": "COMPLETED",
-      "workflowId": "dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7",
-      "runId": "01a2836c-ed47-780f-be55-05be1d8e71e1",
-      "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+      "workflowId": "refund-2147706e-1116-4f9f-b6d9-ffa75083ce29",
+      "runId": "01a288ac-c60c-73c3-ab50-8e78408f71a4",
+      "request": "Customer 77 says order 1042 arrived damaged (support ticket 501). Investigate and propose a refund.",
       "requestedBy": "alice",
       "modelId": "agent",
       "timeline": [
         {
-          "at": "2026-12-17T09:54:43.724Z",
+          "at": "2026-12-18T10:22:34.004Z",
           "kind": "workflow.started",
           "stage": "SUBMITTED",
           "detail": {
@@ -46,91 +52,89 @@
           }
         },
         {
-          "at": "2026-12-17T09:54:43.724Z",
+          "at": "2026-12-18T10:22:34.004Z",
           "kind": "stage",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "stage": "INSPECTING"
+            "stage": "INVESTIGATING"
           }
         },
         {
-          "at": "2026-12-17T09:54:46.466Z",
+          "at": "2026-12-18T10:22:34.225Z",
           "kind": "tool.called",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "tool": "inspect_database",
-            "toolCallId": "mock-1"
+            "tool": "get_order",
+            "toolCallId": "mock-10"
           }
         },
         {
-          "at": "2026-12-17T09:54:47.302Z",
+          "at": "2026-12-18T10:22:34.351Z",
           "kind": "tool.called",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "tool": "diagnose_query",
-            "toolCallId": "mock-2"
+            "tool": "get_customer_history",
+            "toolCallId": "mock-11"
           }
         },
         {
-          "at": "2026-12-17T09:54:47.302Z",
+          "at": "2026-12-18T10:22:34.351Z",
           "kind": "stage",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
-            "stage": "DIAGNOSING"
+            "stage": "ASSESSING"
           }
         },
         {
-          "at": "2026-12-17T09:54:47.639Z",
+          "at": "2026-12-18T10:22:34.496Z",
           "kind": "tool.called",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
-            "tool": "propose_remediation",
-            "toolCallId": "mock-3"
+            "tool": "propose_refund",
+            "toolCallId": "mock-12"
           }
         },
         {
-          "at": "2026-12-17T09:54:47.750Z",
+          "at": "2026-12-18T10:22:34.531Z",
           "kind": "agent.investigation_finished",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
             "steps": 4
           }
         },
         {
-          "at": "2026-12-17T09:54:47.822Z",
-          "kind": "agent.diagnosis",
-          "stage": "DIAGNOSING",
+          "at": "2026-12-18T10:22:34.572Z",
+          "kind": "agent.assessment",
+          "stage": "ASSESSING",
           "detail": {
-            "query_id": "orders_by_customer",
+            "order_id": 1042,
             "operation": {
-              "type": "create_index",
-              "table": "orders",
-              "columns": [
-                "customer_id",
-                "created_at"
-              ]
+              "type": "refund",
+              "order_id": 1042,
+              "amount_cents": 8999,
+              "reason": "damaged"
             }
           }
         },
         {
-          "at": "2026-12-17T09:54:47.822Z",
+          "at": "2026-12-18T10:22:34.572Z",
           "kind": "stage",
-          "stage": "PROPOSING_REMEDIATION",
+          "stage": "PROPOSING_REFUND",
           "detail": {
-            "stage": "PROPOSING_REMEDIATION"
+            "stage": "PROPOSING_REFUND"
           }
         },
         {
-          "at": "2026-12-17T09:54:49.721Z",
+          "at": "2026-12-18T10:22:34.717Z",
           "kind": "proposal.validated",
-          "stage": "PROPOSING_REMEDIATION",
+          "stage": "PROPOSING_REFUND",
           "detail": {
-            "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
-            "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+            "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
+            "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3"
           }
         },
         {
-          "at": "2026-12-17T09:54:49.721Z",
+          "at": "2026-12-18T10:22:34.717Z",
           "kind": "stage",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
@@ -138,24 +142,24 @@
           }
         },
         {
-          "at": "2026-12-17T09:54:49.721Z",
+          "at": "2026-12-18T10:22:34.717Z",
           "kind": "approval.requested",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
-            "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+            "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
           }
         },
         {
-          "at": "2026-12-17T09:54:50.156Z",
+          "at": "2026-12-18T10:22:35.246Z",
           "kind": "approval.granted",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
             "by": "bob",
-            "jti": "f2041d43-fc6a-4b3c-83c4-cff9260771d3"
+            "jti": "fb5fe474-c6e4-440d-bfe5-cbfe3e501cbf"
           }
         },
         {
-          "at": "2026-12-17T09:54:50.156Z",
+          "at": "2026-12-18T10:22:35.246Z",
           "kind": "stage",
           "stage": "REVALIDATING_ACCESS",
           "detail": {
@@ -163,24 +167,24 @@
           }
         },
         {
-          "at": "2026-12-17T09:54:50.778Z",
+          "at": "2026-12-18T10:22:35.352Z",
           "kind": "stage",
-          "stage": "APPLYING_REMEDIATION",
+          "stage": "ISSUING_REFUND",
           "detail": {
-            "stage": "APPLYING_REMEDIATION"
+            "stage": "ISSUING_REFUND"
           }
         },
         {
-          "at": "2026-12-17T09:55:23.733Z",
+          "at": "2026-12-18T10:23:08.535Z",
           "kind": "operation.duplicate_prevented",
-          "stage": "APPLYING_REMEDIATION",
+          "stage": "ISSUING_REFUND",
           "detail": {
-            "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
+            "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
             "attempt": 2
           }
         },
         {
-          "at": "2026-12-17T09:55:23.733Z",
+          "at": "2026-12-18T10:23:08.535Z",
           "kind": "stage",
           "stage": "VERIFYING",
           "detail": {
@@ -188,7 +192,7 @@
           }
         },
         {
-          "at": "2026-12-17T09:55:24.061Z",
+          "at": "2026-12-18T10:23:08.691Z",
           "kind": "stage",
           "stage": "COMPLETED",
           "detail": {
@@ -196,7 +200,7 @@
           }
         },
         {
-          "at": "2026-12-17T09:55:24.061Z",
+          "at": "2026-12-18T10:23:08.691Z",
           "kind": "workflow.completed",
           "stage": "COMPLETED",
           "detail": {
@@ -204,483 +208,421 @@
           }
         }
       ],
-      "diagnosis": {
-        "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
-        "root_cause": "Missing composite index on orders(customer_id, created_at).",
+      "assessment": {
+        "summary": "Order 1042 was delivered on 11 December and the customer reported the next day that it arrived damaged. Nothing has been refunded yet.",
         "evidence": [
-          "Plan shows a parallel sequential scan on orders followed by a sort.",
-          "orders has about two million rows and only a primary key index."
+          "Order 1042 is delivered, total 89.99, refundable 89.99.",
+          "Ticket 501 reports a cracked headband and a speaker that does not work.",
+          "Customer 77 has no earlier refunds."
         ],
-        "query_id": "orders_by_customer",
-        "customer_id": 4242,
-        "proposed_operation": {
-          "type": "create_index",
-          "table": "orders",
-          "columns": [
-            "customer_id",
-            "created_at"
-          ]
+        "order_id": 1042,
+        "customer_id": 77,
+        "proposed_refund": {
+          "type": "refund",
+          "order_id": 1042,
+          "amount_cents": 8999,
+          "reason": "damaged"
         },
-        "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
-        "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
-      },
-      "baseline": {
-        "query_id": "orders_by_customer",
-        "node_types": [
-          "Limit",
-          "Gather Merge",
-          "Sort",
-          "Seq Scan on orders"
-        ],
-        "uses_index": false,
-        "execution_ms": {
-          "min": 138.011,
-          "median": 155.573,
-          "max": 356.992
-        },
-        "planning_ms": 0.236,
-        "shared_buffers_read": 594,
-        "shared_buffers_hit": 16149,
-        "runs": 5,
-        "lease": {
-          "role": "orders-readonly",
-          "lease_id_hash": "e1868bc5f9df",
-          "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:54:47.932Z",
-          "revoked": true
-        }
+        "risk": "Full refund without a returned item; the customer offered photos."
       },
       "proposal": {
         "operation": {
-          "type": "create_index",
-          "table": "orders",
-          "columns": [
-            "customer_id",
-            "created_at"
-          ]
+          "type": "refund",
+          "order_id": 1042,
+          "amount_cents": 8999,
+          "reason": "damaged"
         },
-        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+        "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3",
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
       },
       "approval": {
         "status": "approved",
         "decidedBy": "bob",
-        "jti": "f2041d43-fc6a-4b3c-83c4-cff9260771d3",
-        "decidedAt": "2026-12-17T09:54:50.156Z",
-        "expiresAt": "2026-12-17T10:09:50.000Z"
+        "jti": "fb5fe474-c6e4-440d-bfe5-cbfe3e501cbf",
+        "decidedAt": "2026-12-18T10:22:35.246Z",
+        "expiresAt": "2026-12-18T10:37:35.000Z"
       },
       "revalidation": {
         "authorised": true,
         "approvedBy": "bob",
-        "approvalExpiresAt": "2026-12-17T10:09:50.000Z",
+        "approvalExpiresAt": "2026-12-18T10:37:35.000Z",
         "capabilities": [
           "read"
         ]
       },
       "application": {
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
         "status": "already_committed",
         "attempt": 2,
         "result": {
-          "build_ms": 3482,
+          "order_id": 1042,
           "duplicate": true,
-          "statement": "CREATE INDEX dal_orders_ce09278152e1 ON orders.orders (customer_id, created_at)",
-          "index_name": "dal_orders_ce09278152e1",
-          "original_attempt": 1
+          "refund_id": 49,
+          "amount_cents": 8999,
+          "remaining_cents": 0,
+          "original_attempt": 1,
+          "refunded_total_cents": 8999
         },
         "lease": {
           "role": "orders-remediate",
-          "lease_id_hash": "7811a67a08bd",
+          "lease_id_hash": "d68a8e35a6f4",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:55:23.657Z",
+          "issued_at": "2026-12-18T10:23:08.488Z",
           "revoked": true
         },
         "recovered": true
       },
       "verification": {
-        "query_id": "orders_by_customer",
-        "node_types": [
-          "Limit",
-          "Index Scan on orders using dal_orders_ce09278152e1"
-        ],
-        "uses_index": true,
-        "execution_ms": {
-          "min": 0.023,
-          "median": 0.029,
-          "max": 1.224
-        },
-        "planning_ms": 0.017,
-        "shared_buffers_read": 0,
-        "shared_buffers_hit": 23,
-        "runs": 5,
+        "orderId": 1042,
+        "refundedTotalCents": 8999,
+        "remainingCents": 0,
+        "refundRecorded": true,
+        "refundsForOperation": 1,
         "lease": {
           "role": "orders-readonly",
-          "lease_id_hash": "c1c802188c2d",
+          "lease_id_hash": "fb8f2b206c8f",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:55:23.905Z",
+          "issued_at": "2026-12-18T10:23:08.615Z",
           "revoked": true
-        },
-        "improved": true,
-        "speedup": 5364.6
+        }
       },
-      "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+      "report": "Mock note: the refund for order 1042 was issued after approval and the order now shows it."
     },
     "activities": [
       {
         "type": "inspect-listTools",
-        "scheduledAt": "2026-12-17T09:54:44.281669469Z",
+        "scheduledAt": "2026-12-18T10:22:34.046425803Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:45.080179428Z",
+        "closedAt": "2026-12-18T10:22:34.092511719Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:54:45.384552761Z",
+        "scheduledAt": "2026-12-18T10:22:34.119843928Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:45.423503928Z",
+        "closedAt": "2026-12-18T10:22:34.130698761Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:54:45.677092720Z",
+        "scheduledAt": "2026-12-18T10:22:34.157704886Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:46.444398678Z",
+        "closedAt": "2026-12-18T10:22:34.219307761Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:54:46.532097220Z",
+        "scheduledAt": "2026-12-18T10:22:34.242410969Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:46.556833720Z",
+        "closedAt": "2026-12-18T10:22:34.253574511Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:54:46.646982845Z",
+        "scheduledAt": "2026-12-18T10:22:34.281199261Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:47.283082762Z",
+        "closedAt": "2026-12-18T10:22:34.343321261Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:54:47.376754470Z",
+        "scheduledAt": "2026-12-18T10:22:34.378414636Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:47.399739595Z",
+        "closedAt": "2026-12-18T10:22:34.391746428Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:54:47.481509096Z",
+        "scheduledAt": "2026-12-18T10:22:34.423357386Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:47.628552554Z",
+        "closedAt": "2026-12-18T10:22:34.491287011Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:54:47.709863929Z",
+        "scheduledAt": "2026-12-18T10:22:34.515038095Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:47.737816262Z",
+        "closedAt": "2026-12-18T10:22:34.525997178Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:54:47.792294596Z",
+        "scheduledAt": "2026-12-18T10:22:34.551596345Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:47.809731054Z",
+        "closedAt": "2026-12-18T10:22:34.566604553Z",
         "outcome": "completed"
       },
       {
-        "type": "measureQuery",
-        "scheduledAt": "2026-12-17T09:54:47.850169054Z",
+        "type": "proposeRefund",
+        "scheduledAt": "2026-12-18T10:22:34.593460678Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:49.174987971Z",
-        "outcome": "completed"
-      },
-      {
-        "type": "proposeRemediation",
-        "scheduledAt": "2026-12-17T09:54:49.213806513Z",
-        "attempt": 1,
-        "closedAt": "2026-12-17T09:54:49.702021263Z",
+        "closedAt": "2026-12-18T10:22:34.709786178Z",
         "outcome": "completed"
       },
       {
         "type": "revalidateAccess",
-        "scheduledAt": "2026-12-17T09:54:50.308993555Z",
+        "scheduledAt": "2026-12-18T10:22:35.277657303Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:54:50.762860264Z",
+        "closedAt": "2026-12-18T10:22:35.344147845Z",
         "outcome": "completed"
       },
       {
-        "type": "applyRemediation",
-        "scheduledAt": "2026-12-17T09:54:50.806272389Z",
+        "type": "issueRefund",
+        "scheduledAt": "2026-12-18T10:22:35.384174928Z",
         "attempt": 2,
         "lastFailure": "activity Heartbeat timeout",
-        "closedAt": "2026-12-17T09:55:23.716692543Z",
+        "closedAt": "2026-12-18T10:23:08.528793388Z",
         "outcome": "completed"
       },
       {
-        "type": "verifyRemediation",
-        "scheduledAt": "2026-12-17T09:55:23.764406584Z",
+        "type": "verifyRefund",
+        "scheduledAt": "2026-12-18T10:23:08.556507680Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:23.983635959Z",
+        "closedAt": "2026-12-18T10:23:08.646422263Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:24.035411001Z",
+        "scheduledAt": "2026-12-18T10:23:08.673716930Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:24.055471334Z",
+        "closedAt": "2026-12-18T10:23:08.685403722Z",
         "outcome": "completed"
       }
     ],
     "mcp": [
       {
-        "time": "2026-12-17T09:54:45.812Z",
+        "time": "2026-12-18T10:22:34.175Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "inspect_database",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=3;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:46.279Z",
+        "time": "2026-12-18T10:22:34.191Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=3;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:46.420Z",
+        "time": "2026-12-18T10:22:34.214Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "inspect_database",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=3;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:46.743Z",
+        "time": "2026-12-18T10:22:34.299Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=5;attempt=1"
+        "tool": "get_customer_history",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:46.766Z",
+        "time": "2026-12-18T10:22:34.309Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=5;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.272Z",
+        "time": "2026-12-18T10:22:34.336Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=5;attempt=1"
+        "tool": "get_customer_history",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.518Z",
+        "time": "2026-12-18T10:22:34.443Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=7;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.552Z",
+        "time": "2026-12-18T10:22:34.466Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=7;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.622Z",
+        "time": "2026-12-18T10:22:34.487Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=7;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.906Z",
+        "time": "2026-12-18T10:22:34.665Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=10;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:47.932Z",
+        "time": "2026-12-18T10:22:34.678Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=10;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:49.159Z",
+        "time": "2026-12-18T10:22:34.703Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=10;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:49.314Z",
-        "server": "mcp-inspect",
-        "event": "tool.invoked",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:54:49.465Z",
-        "server": "mcp-inspect",
-        "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:54:49.688Z",
-        "server": "mcp-inspect",
-        "event": "tool.completed",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:54:50.696Z",
+        "time": "2026-12-18T10:22:35.318Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
         "tool": "revalidate_access",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=12;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=11;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:50.752Z",
+        "time": "2026-12-18T10:22:35.338Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
         "tool": "revalidate_access",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=12;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=11;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:50.910Z",
+        "time": "2026-12-18T10:22:35.407Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=1"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:50.947Z",
+        "time": "2026-12-18T10:22:35.421Z",
         "server": "mcp-remediate",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:54:54.644Z",
+        "time": "2026-12-18T10:22:35.444Z",
         "server": "mcp-remediate",
         "event": "operation.committed",
         "attempt": 1,
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
       },
       {
-        "time": "2026-12-17T09:54:54.645Z",
+        "time": "2026-12-18T10:22:35.444Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=1"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:23.603Z",
+        "time": "2026-12-18T10:23:08.458Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=2"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=2"
       },
       {
-        "time": "2026-12-17T09:55:23.658Z",
+        "time": "2026-12-18T10:23:08.488Z",
         "server": "mcp-remediate",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=2"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=2"
       },
       {
-        "time": "2026-12-17T09:55:23.705Z",
+        "time": "2026-12-18T10:23:08.517Z",
         "server": "mcp-remediate",
         "event": "operation.duplicate_prevented",
         "attempt": 2,
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
       },
       {
-        "time": "2026-12-17T09:55:23.705Z",
+        "time": "2026-12-18T10:23:08.517Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=13;attempt=2"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=12;attempt=2"
       },
       {
-        "time": "2026-12-17T09:55:23.885Z",
+        "time": "2026-12-18T10:23:08.598Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "verify_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=14;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=13;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:23.905Z",
+        "time": "2026-12-18T10:23:08.616Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=14;attempt=1"
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=13;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:23.965Z",
+        "time": "2026-12-18T10:23:08.641Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "verify_remediation",
-        "correlationId": "wf=dbops-eabf41c3-900e-44d2-99d2-73ad5b0adeb7;act=14;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-2147706e-1116-4f9f-b6d9-ffa75083ce29;act=13;attempt=1"
       }
     ],
     "operationEvents": [
       {
-        "time": "2026-12-17T09:54:54.644Z",
+        "time": "2026-12-18T10:22:35.444Z",
         "server": "mcp-remediate",
         "event": "operation.committed",
         "attempt": 1,
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
       },
       {
-        "time": "2026-12-17T09:55:23.705Z",
+        "time": "2026-12-18T10:23:08.517Z",
         "server": "mcp-remediate",
         "event": "operation.duplicate_prevented",
         "attempt": 2,
-        "operationId": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd"
+        "operationId": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca"
       }
     ],
     "remediateLeases": 2
   },
   "B": {
-    "workflowId": "dbops-86c8b706-b173-4347-a263-644f13a5fe2f",
+    "workflowId": "refund-5dffb309-1b01-4cd5-b851-321cc1a96251",
     "grantTtl": 20,
-    "approvedAt": "2026-12-17T09:55:29.109Z",
-    "crashedAt": "2026-12-17T09:55:32.192Z",
-    "restartedAt": "2026-12-17T09:55:34.252Z",
+    "approvedAt": "2026-12-18T10:23:11.713Z",
+    "crashedAt": "2026-12-18T10:23:12.236Z",
+    "restartedAt": "2026-12-18T10:23:13.655Z",
     "atCrash": {
       "ledger": [
         {
-          "operation_id": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
+          "operation_id": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
           "attempt": 1,
           "approved_by": "bob"
         }
       ],
-      "indexes": [
-        "dal_orders_3500f94fac8d"
+      "refunds": [
+        {
+          "refund_id": 50,
+          "amount_cents": 8999
+        }
       ]
     },
     "after": {
       "ledger": [
         {
-          "operation_id": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
+          "operation_id": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
           "attempt": 1,
           "approved_by": "bob"
         }
       ],
-      "indexes": [
-        "dal_orders_3500f94fac8d"
+      "refunds": [
+        {
+          "refund_id": 50,
+          "amount_cents": 8999
+        }
       ]
     },
     "finalState": {
       "stage": "COMPLETED",
-      "workflowId": "dbops-86c8b706-b173-4347-a263-644f13a5fe2f",
-      "runId": "01a2836d-9352-7dbd-b3a8-b0e771f0d9e7",
-      "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+      "workflowId": "refund-5dffb309-1b01-4cd5-b851-321cc1a96251",
+      "runId": "01a288ad-54b5-7512-b0b8-203f3d77f16e",
+      "request": "Customer 77 says order 1042 arrived damaged (support ticket 501). Investigate and propose a refund.",
       "requestedBy": "alice",
       "modelId": "agent",
       "timeline": [
         {
-          "at": "2026-12-17T09:55:26.185Z",
+          "at": "2026-12-18T10:23:10.528Z",
           "kind": "workflow.started",
           "stage": "SUBMITTED",
           "detail": {
@@ -688,91 +630,89 @@
           }
         },
         {
-          "at": "2026-12-17T09:55:26.185Z",
+          "at": "2026-12-18T10:23:10.528Z",
           "kind": "stage",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "stage": "INSPECTING"
+            "stage": "INVESTIGATING"
           }
         },
         {
-          "at": "2026-12-17T09:55:26.770Z",
+          "at": "2026-12-18T10:23:10.901Z",
           "kind": "tool.called",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "tool": "inspect_database",
+            "tool": "get_order",
             "toolCallId": "mock-1"
           }
         },
         {
-          "at": "2026-12-17T09:55:27.691Z",
+          "at": "2026-12-18T10:23:11.043Z",
           "kind": "tool.called",
-          "stage": "INSPECTING",
+          "stage": "INVESTIGATING",
           "detail": {
-            "tool": "diagnose_query",
+            "tool": "get_customer_history",
             "toolCallId": "mock-2"
           }
         },
         {
-          "at": "2026-12-17T09:55:27.691Z",
+          "at": "2026-12-18T10:23:11.043Z",
           "kind": "stage",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
-            "stage": "DIAGNOSING"
+            "stage": "ASSESSING"
           }
         },
         {
-          "at": "2026-12-17T09:55:28.073Z",
+          "at": "2026-12-18T10:23:11.159Z",
           "kind": "tool.called",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
-            "tool": "propose_remediation",
+            "tool": "propose_refund",
             "toolCallId": "mock-3"
           }
         },
         {
-          "at": "2026-12-17T09:55:28.122Z",
+          "at": "2026-12-18T10:23:11.201Z",
           "kind": "agent.investigation_finished",
-          "stage": "DIAGNOSING",
+          "stage": "ASSESSING",
           "detail": {
             "steps": 4
           }
         },
         {
-          "at": "2026-12-17T09:55:28.174Z",
-          "kind": "agent.diagnosis",
-          "stage": "DIAGNOSING",
+          "at": "2026-12-18T10:23:11.244Z",
+          "kind": "agent.assessment",
+          "stage": "ASSESSING",
           "detail": {
-            "query_id": "orders_by_customer",
+            "order_id": 1042,
             "operation": {
-              "type": "create_index",
-              "table": "orders",
-              "columns": [
-                "customer_id",
-                "created_at"
-              ]
+              "type": "refund",
+              "order_id": 1042,
+              "amount_cents": 8999,
+              "reason": "damaged"
             }
           }
         },
         {
-          "at": "2026-12-17T09:55:28.174Z",
+          "at": "2026-12-18T10:23:11.244Z",
           "kind": "stage",
-          "stage": "PROPOSING_REMEDIATION",
+          "stage": "PROPOSING_REFUND",
           "detail": {
-            "stage": "PROPOSING_REMEDIATION"
+            "stage": "PROPOSING_REFUND"
           }
         },
         {
-          "at": "2026-12-17T09:55:29.002Z",
+          "at": "2026-12-18T10:23:11.361Z",
           "kind": "proposal.validated",
-          "stage": "PROPOSING_REMEDIATION",
+          "stage": "PROPOSING_REFUND",
           "detail": {
-            "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
-            "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+            "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
+            "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3"
           }
         },
         {
-          "at": "2026-12-17T09:55:29.002Z",
+          "at": "2026-12-18T10:23:11.361Z",
           "kind": "stage",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
@@ -780,24 +720,24 @@
           }
         },
         {
-          "at": "2026-12-17T09:55:29.002Z",
+          "at": "2026-12-18T10:23:11.361Z",
           "kind": "approval.requested",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
-            "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def"
+            "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601"
           }
         },
         {
-          "at": "2026-12-17T09:55:29.107Z",
+          "at": "2026-12-18T10:23:11.713Z",
           "kind": "approval.granted",
           "stage": "WAITING_FOR_APPROVAL",
           "detail": {
             "by": "bob",
-            "jti": "0aa8bcef-cd21-4ed8-9600-bc860afbcb7b"
+            "jti": "0e6aa564-8088-424b-a371-0876f9280712"
           }
         },
         {
-          "at": "2026-12-17T09:55:29.107Z",
+          "at": "2026-12-18T10:23:11.713Z",
           "kind": "stage",
           "stage": "REVALIDATING_ACCESS",
           "detail": {
@@ -805,25 +745,25 @@
           }
         },
         {
-          "at": "2026-12-17T09:55:29.264Z",
+          "at": "2026-12-18T10:23:11.796Z",
           "kind": "stage",
-          "stage": "APPLYING_REMEDIATION",
+          "stage": "ISSUING_REFUND",
           "detail": {
-            "stage": "APPLYING_REMEDIATION"
+            "stage": "ISSUING_REFUND"
           }
         },
         {
-          "at": "2026-12-17T09:56:02.519Z",
+          "at": "2026-12-18T10:23:45.178Z",
           "kind": "operation.reconciled",
-          "stage": "APPLYING_REMEDIATION",
+          "stage": "ISSUING_REFUND",
           "detail": {
-            "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
+            "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
             "committedByAttempt": 1,
             "applyFailure": "ApprovalInvalid"
           }
         },
         {
-          "at": "2026-12-17T09:56:02.519Z",
+          "at": "2026-12-18T10:23:45.178Z",
           "kind": "stage",
           "stage": "VERIFYING",
           "detail": {
@@ -831,7 +771,7 @@
           }
         },
         {
-          "at": "2026-12-17T09:56:02.744Z",
+          "at": "2026-12-18T10:23:45.360Z",
           "kind": "stage",
           "stage": "COMPLETED",
           "detail": {
@@ -839,7 +779,7 @@
           }
         },
         {
-          "at": "2026-12-17T09:56:02.744Z",
+          "at": "2026-12-18T10:23:45.360Z",
           "kind": "workflow.completed",
           "stage": "COMPLETED",
           "detail": {
@@ -847,453 +787,385 @@
           }
         }
       ],
-      "diagnosis": {
-        "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
-        "root_cause": "Missing composite index on orders(customer_id, created_at).",
+      "assessment": {
+        "summary": "Order 1042 was delivered on 11 December and the customer reported the next day that it arrived damaged. Nothing has been refunded yet.",
         "evidence": [
-          "Plan shows a parallel sequential scan on orders followed by a sort.",
-          "orders has about two million rows and only a primary key index."
+          "Order 1042 is delivered, total 89.99, refundable 89.99.",
+          "Ticket 501 reports a cracked headband and a speaker that does not work.",
+          "Customer 77 has no earlier refunds."
         ],
-        "query_id": "orders_by_customer",
-        "customer_id": 4242,
-        "proposed_operation": {
-          "type": "create_index",
-          "table": "orders",
-          "columns": [
-            "customer_id",
-            "created_at"
-          ]
+        "order_id": 1042,
+        "customer_id": 77,
+        "proposed_refund": {
+          "type": "refund",
+          "order_id": 1042,
+          "amount_cents": 8999,
+          "reason": "damaged"
         },
-        "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
-        "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
-      },
-      "baseline": {
-        "query_id": "orders_by_customer",
-        "node_types": [
-          "Limit",
-          "Gather Merge",
-          "Sort",
-          "Seq Scan on orders"
-        ],
-        "uses_index": false,
-        "execution_ms": {
-          "min": 76.751,
-          "median": 89.243,
-          "max": 135.948
-        },
-        "planning_ms": 0.071,
-        "shared_buffers_read": 701,
-        "shared_buffers_hit": 16042,
-        "runs": 5,
-        "lease": {
-          "role": "orders-readonly",
-          "lease_id_hash": "a9d837217819",
-          "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:55:28.256Z",
-          "revoked": true
-        }
+        "risk": "Full refund without a returned item; the customer offered photos."
       },
       "proposal": {
         "operation": {
-          "type": "create_index",
-          "table": "orders",
-          "columns": [
-            "customer_id",
-            "created_at"
-          ]
+          "type": "refund",
+          "order_id": 1042,
+          "amount_cents": 8999,
+          "reason": "damaged"
         },
-        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
-        "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def"
+        "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3",
+        "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601"
       },
       "approval": {
         "status": "approved",
         "decidedBy": "bob",
-        "jti": "0aa8bcef-cd21-4ed8-9600-bc860afbcb7b",
-        "decidedAt": "2026-12-17T09:55:29.107Z",
-        "expiresAt": "2026-12-17T09:55:49.000Z"
+        "jti": "0e6aa564-8088-424b-a371-0876f9280712",
+        "decidedAt": "2026-12-18T10:23:11.713Z",
+        "expiresAt": "2026-12-18T10:23:31.000Z"
       },
       "revalidation": {
         "authorised": true,
         "approvedBy": "bob",
-        "approvalExpiresAt": "2026-12-17T09:55:49.000Z",
+        "approvalExpiresAt": "2026-12-18T10:23:31.000Z",
         "capabilities": [
           "read"
         ]
       },
       "application": {
-        "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
+        "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
         "status": "already_committed",
         "attempt": 1,
         "result": {
-          "build_ms": 1625,
-          "statement": "CREATE INDEX dal_orders_3500f94fac8d ON orders.orders (customer_id, created_at)",
-          "index_name": "dal_orders_3500f94fac8d"
+          "order_id": 1042,
+          "refund_id": 50,
+          "amount_cents": 8999,
+          "remaining_cents": 0,
+          "refunded_total_cents": 8999
         },
         "lease": {
           "role": "orders-readonly",
-          "lease_id_hash": "88aba8212fbf",
+          "lease_id_hash": "8d6b72369d06",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:56:02.469Z",
+          "issued_at": "2026-12-18T10:23:45.126Z",
           "revoked": true
         },
         "recovered": true,
         "reconciled": true
       },
       "verification": {
-        "query_id": "orders_by_customer",
-        "node_types": [
-          "Limit",
-          "Index Scan on orders using dal_orders_3500f94fac8d"
-        ],
-        "uses_index": true,
-        "execution_ms": {
-          "min": 0.029,
-          "median": 0.04,
-          "max": 1.029
-        },
-        "planning_ms": 0.023,
-        "shared_buffers_read": 0,
-        "shared_buffers_hit": 23,
-        "runs": 5,
+        "orderId": 1042,
+        "refundedTotalCents": 8999,
+        "remainingCents": 0,
+        "refundRecorded": true,
+        "refundsForOperation": 1,
         "lease": {
           "role": "orders-readonly",
-          "lease_id_hash": "a03f058b1ee0",
+          "lease_id_hash": "56a880fd1d8c",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T09:56:02.607Z",
+          "issued_at": "2026-12-18T10:23:45.279Z",
           "revoked": true
-        },
-        "improved": true,
-        "speedup": 2231.1
+        }
       },
-      "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+      "report": "Mock note: the refund for order 1042 was issued after approval and the order now shows it."
     },
     "activities": [
       {
         "type": "inspect-listTools",
-        "scheduledAt": "2026-12-17T09:55:26.244706460Z",
+        "scheduledAt": "2026-12-18T10:23:10.580251916Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:26.386402460Z",
+        "closedAt": "2026-12-18T10:23:10.674222Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:26.418088794Z",
+        "scheduledAt": "2026-12-18T10:23:10.730848958Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:26.432963294Z",
+        "closedAt": "2026-12-18T10:23:10.755562958Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:55:26.459126460Z",
+        "scheduledAt": "2026-12-18T10:23:10.784847875Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:26.758397086Z",
+        "closedAt": "2026-12-18T10:23:10.883736417Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:26.813715127Z",
+        "scheduledAt": "2026-12-18T10:23:10.952451375Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:26.833953419Z",
+        "closedAt": "2026-12-18T10:23:10.964505667Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:55:26.864091002Z",
+        "scheduledAt": "2026-12-18T10:23:10.987220417Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:27.673885669Z",
+        "closedAt": "2026-12-18T10:23:11.036798583Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:27.811547419Z",
+        "scheduledAt": "2026-12-18T10:23:11.063804208Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:27.840025378Z",
+        "closedAt": "2026-12-18T10:23:11.076045167Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T09:55:27.880663044Z",
+        "scheduledAt": "2026-12-18T10:23:11.102638167Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:28.057180420Z",
+        "closedAt": "2026-12-18T10:23:11.152976667Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:28.108953711Z",
+        "scheduledAt": "2026-12-18T10:23:11.180867292Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:28.117611045Z",
+        "closedAt": "2026-12-18T10:23:11.195591083Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:55:28.156021336Z",
+        "scheduledAt": "2026-12-18T10:23:11.228517208Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:28.166136336Z",
+        "closedAt": "2026-12-18T10:23:11.239161417Z",
         "outcome": "completed"
       },
       {
-        "type": "measureQuery",
-        "scheduledAt": "2026-12-17T09:55:28.200865711Z",
+        "type": "proposeRefund",
+        "scheduledAt": "2026-12-18T10:23:11.259545083Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:28.831478337Z",
-        "outcome": "completed"
-      },
-      {
-        "type": "proposeRemediation",
-        "scheduledAt": "2026-12-17T09:55:28.849597670Z",
-        "attempt": 1,
-        "closedAt": "2026-12-17T09:55:28.985279128Z",
+        "closedAt": "2026-12-18T10:23:11.342213125Z",
         "outcome": "completed"
       },
       {
         "type": "revalidateAccess",
-        "scheduledAt": "2026-12-17T09:55:29.134928128Z",
+        "scheduledAt": "2026-12-18T10:23:11.729876750Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:55:29.246951420Z",
+        "closedAt": "2026-12-18T10:23:11.789255584Z",
         "outcome": "completed"
       },
       {
-        "type": "applyRemediation",
-        "scheduledAt": "2026-12-17T09:55:29.278950670Z",
+        "type": "issueRefund",
+        "scheduledAt": "2026-12-18T10:23:11.811389750Z",
         "attempt": 2,
         "lastFailure": "activity Heartbeat timeout",
-        "closedAt": "2026-12-17T09:56:02.362916713Z",
+        "closedAt": "2026-12-18T10:23:44.997814794Z",
         "outcome": "failed"
       },
       {
         "type": "getOperationStatus",
-        "scheduledAt": "2026-12-17T09:56:02.404361047Z",
+        "scheduledAt": "2026-12-18T10:23:45.062622377Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:56:02.512183422Z",
+        "closedAt": "2026-12-18T10:23:45.171709085Z",
         "outcome": "completed"
       },
       {
-        "type": "verifyRemediation",
-        "scheduledAt": "2026-12-17T09:56:02.535097713Z",
+        "type": "verifyRefund",
+        "scheduledAt": "2026-12-18T10:23:45.194693585Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:56:02.666973713Z",
+        "closedAt": "2026-12-18T10:23:45.309838877Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T09:56:02.724178588Z",
+        "scheduledAt": "2026-12-18T10:23:45.337100044Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T09:56:02.736356130Z",
+        "closedAt": "2026-12-18T10:23:45.350836960Z",
         "outcome": "completed"
       }
     ],
     "mcp": [
       {
-        "time": "2026-12-17T09:55:26.550Z",
+        "time": "2026-12-18T10:23:10.799Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "inspect_database",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=3;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:26.617Z",
+        "time": "2026-12-18T10:23:10.824Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=3;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:26.749Z",
+        "time": "2026-12-18T10:23:10.861Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "inspect_database",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=3;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=3;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:26.883Z",
+        "time": "2026-12-18T10:23:11.001Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=5;attempt=1"
+        "tool": "get_customer_history",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:26.895Z",
+        "time": "2026-12-18T10:23:11.009Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=5;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:27.667Z",
+        "time": "2026-12-18T10:23:11.032Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=5;attempt=1"
+        "tool": "get_customer_history",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=5;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:27.922Z",
+        "time": "2026-12-18T10:23:11.119Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=7;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:27.941Z",
+        "time": "2026-12-18T10:23:11.128Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=7;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:28.046Z",
+        "time": "2026-12-18T10:23:11.148Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=7;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=7;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:28.231Z",
+        "time": "2026-12-18T10:23:11.277Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=10;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:28.257Z",
+        "time": "2026-12-18T10:23:11.287Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=10;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:28.826Z",
+        "time": "2026-12-18T10:23:11.334Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "diagnose_query",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=10;attempt=1"
+        "tool": "propose_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=10;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:28.870Z",
-        "server": "mcp-inspect",
-        "event": "tool.invoked",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:55:28.888Z",
-        "server": "mcp-inspect",
-        "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:55:28.948Z",
-        "server": "mcp-inspect",
-        "event": "tool.completed",
-        "tool": "propose_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=11;attempt=1"
-      },
-      {
-        "time": "2026-12-17T09:55:29.206Z",
+        "time": "2026-12-18T10:23:11.772Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
         "tool": "revalidate_access",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=12;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=11;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:29.241Z",
+        "time": "2026-12-18T10:23:11.780Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
         "tool": "revalidate_access",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=12;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=11;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:29.303Z",
+        "time": "2026-12-18T10:23:11.843Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=1"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:29.314Z",
+        "time": "2026-12-18T10:23:11.852Z",
         "server": "mcp-remediate",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:55:31.035Z",
+        "time": "2026-12-18T10:23:11.877Z",
         "server": "mcp-remediate",
         "event": "operation.committed",
         "attempt": 1,
-        "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def"
+        "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601"
       },
       {
-        "time": "2026-12-17T09:55:31.036Z",
+        "time": "2026-12-18T10:23:11.877Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=1"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.326Z",
+        "time": "2026-12-18T10:23:44.947Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=2"
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=2"
       },
       {
-        "time": "2026-12-17T09:56:02.330Z",
+        "time": "2026-12-18T10:23:44.950Z",
         "server": "mcp-remediate",
         "event": "operation.denied",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=2",
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=2",
         "code": "ApprovalInvalid"
       },
       {
-        "time": "2026-12-17T09:56:02.431Z",
+        "time": "2026-12-18T10:23:45.095Z",
         "server": "mcp-remediate",
         "event": "tool.invoked",
         "tool": "get_operation_status",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=14;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=13;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.470Z",
+        "time": "2026-12-18T10:23:45.126Z",
         "server": "mcp-remediate",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=14;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=13;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.507Z",
+        "time": "2026-12-18T10:23:45.165Z",
         "server": "mcp-remediate",
         "event": "tool.completed",
         "tool": "get_operation_status",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=14;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=13;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.585Z",
+        "time": "2026-12-18T10:23:45.256Z",
         "server": "mcp-inspect",
         "event": "tool.invoked",
-        "tool": "verify_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=15;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=14;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.607Z",
+        "time": "2026-12-18T10:23:45.279Z",
         "server": "mcp-inspect",
         "event": "credential.issued",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=15;attempt=1"
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=14;attempt=1"
       },
       {
-        "time": "2026-12-17T09:56:02.663Z",
+        "time": "2026-12-18T10:23:45.304Z",
         "server": "mcp-inspect",
         "event": "tool.completed",
-        "tool": "verify_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=15;attempt=1"
+        "tool": "get_order",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=14;attempt=1"
       }
     ],
     "operationEvents": [
       {
-        "time": "2026-12-17T09:55:31.035Z",
+        "time": "2026-12-18T10:23:11.877Z",
         "server": "mcp-remediate",
         "event": "operation.committed",
         "attempt": 1,
-        "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def"
+        "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601"
       },
       {
-        "time": "2026-12-17T09:56:02.330Z",
+        "time": "2026-12-18T10:23:44.950Z",
         "server": "mcp-remediate",
         "event": "operation.denied",
-        "tool": "apply_remediation",
-        "correlationId": "wf=dbops-86c8b706-b173-4347-a263-644f13a5fe2f;act=13;attempt=2",
+        "tool": "issue_refund",
+        "correlationId": "wf=refund-5dffb309-1b01-4cd5-b851-321cc1a96251;act=12;attempt=2",
         "code": "ApprovalInvalid"
       }
     ],

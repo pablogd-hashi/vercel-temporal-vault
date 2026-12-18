@@ -1,0 +1,34 @@
+# Blog figure: a conventional AI SDK agent loop compared with the same loop under Temporal's AI SDK integration.
+# Source: packages/workflows/src/dbops.ts, services/worker/src/worker.ts, @temporalio/vercel-ai-sdk 2.0.0 (provider.ts, mcp.ts, activities.ts).
+figure:
+  stem: blog-agent-loop
+  title: 'The same agent loop, with and without Temporal'
+  alt: >-
+    Left: in a conventional AI SDK application, generateText runs in the application process, which calls the model
+    provider and the MCP server directly and holds the loop's state in memory. Right: with Temporal's AI SDK
+    integration, generateText runs in workflow code. TemporalProvider and TemporalMCPClient turn each model call into
+    an invokeModel activity and each MCP call into inspect-listTools or inspect-callTool activities, which run on the
+    worker through AiSdkPlugin and call the real model provider and MCP server. The Temporal service records each
+    completed activity in the event history, and a restarted worker replays it.
+  width: 1600
+  height: 640
+elements:
+- header: {x: 40, w: 460, label: Conventional AI SDK agent}
+- header: {x: 580, w: 980, label: "With Temporal's AI SDK integration"}
+- cells: {name: plain, x: 40, y: 96, w: 460, h: 52, labels: ['App process calls generateText()', 'Model provider called over HTTP',
+    'MCP client called from the same process', 'Loop state held in memory', 'Result returned to the caller']}
+- conn: {name: wf-act, pts: [[790, 236], [790, 330]], label: 'one activity per call', at: [806, 290], from: wf, to: acts}
+- conn: {name: wf-temporal, pts: [[1000, 166], [1238, 166]], label: 'commands, recorded results', at: [1119, 152],
+    label_anchor: middle, start: true, from: wf, to: temporal}
+- conn: {name: act-model, pts: [[1000, 380], [1238, 380]], label: invokeModel, at: [1119, 366], label_anchor: middle, mono: true,
+    from: acts, to: model}
+- conn: {name: act-mcp, pts: [[1000, 500], [1238, 500]], label: 'inspect-callTool',
+    at: [1119, 486], label_anchor: middle, mono: true, from: acts, to: mcp}
+- box: {name: wf, x: 580, y: 96, w: 420, h: 140, fill: '#141414', size: 15,
+    label: ['Workflow code: generateText()', 'TemporalProvider, TemporalMCPClient']}
+- box: {name: acts, x: 580, y: 330, w: 420, h: 200, size: 15,
+    label: ['Worker activities (AiSdkPlugin)', 'real model provider, MCP client factory']}
+- tile: {name: temporal, cx: 1274, y: 130, icon: temporal-brand, fill: '#000000', caption: [Temporal service, event history]}
+- tile: {name: model, cx: 1274, y: 344, icon: ollama-brand, caption: Model provider}
+- tile: {name: mcp, cx: 1274, y: 464, icon: mcp-brand, fill: '#000000', caption: MCP inspect server}
+- footer: {x: 40, w: 1520, label: 'On restart, completed activities are replayed from history and not called again. An activity that did not complete is retried.', y: 596}

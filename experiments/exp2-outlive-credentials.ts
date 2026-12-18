@@ -86,9 +86,9 @@ const remediateLeasesB = vaultAudit(startedB).filter((x) => x.path === 'database
 check(checks, 'B: Workflow ends ACCESS_DENIED', doneB.stage === 'ACCESS_DENIED', { stage: doneB.stage, error: doneB.error });
 check(checks, 'B: denial is ApprovalInvalid and was not retried', doneB.error?.code === 'ApprovalInvalid' && actsB.find((x) => x.type === 'revalidateAccess')?.attempt === 1,
   actsB.filter((x) => x.type === 'revalidateAccess'));
-check(checks, 'B: applyRemediation was never scheduled', !actsB.some((x) => x.type === 'applyRemediation'), actsB.map((x) => x.type));
+check(checks, 'B: issueRefund was never scheduled', !actsB.some((x) => x.type === 'issueRefund'), actsB.map((x) => x.type));
 check(checks, 'B: no remediation credential was issued', remediateLeasesB.length === 0, remediateLeasesB.length);
-check(checks, 'B: no ledger row and no index', ledgerB.length === 0, ledgerB.length);
+check(checks, 'B: no ledger row and no refund', ledgerB.length === 0, ledgerB.length);
 check(checks, 'B: no credential in Event History', scanHistory(histB, [grantB]).findings.length === 0, 'scanned');
 
 const audit = vaultAudit(startedA);

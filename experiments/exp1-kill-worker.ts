@@ -2,7 +2,7 @@
 // Three kill points, one Workflow each, Worker killed with SIGKILL:
 //   A. during an in-flight MCP tool Activity (inspect-callTool, no heartbeat, 1 min start-to-close);
 //   B. while the Workflow waits for approval, with the approve Signal sent while no Worker runs;
-//   C. during applyRemediation (heartbeat timeout 30 s), before its MCP request is sent.
+//   C. during issueRefund (heartbeat timeout 30 s), before its MCP request is sent.
 // A and C use the pause-activity fault: the Activity holds before its first MCP request, so the kill
 // lands at a known point and no request from the killed attempt reaches the MCP server.
 import { startAgent, waitForStage, approve, state, history, scanHistory, vaultAudit, writeEvidence, resetDatabaseState, check,
@@ -50,8 +50,10 @@ const retriedA = callToolA.find((x) => x.attempt > 1);
 const mcpA = mcpToolEvents(startedA, a.workflowId);
 check(checks, 'A: Workflow completes after the Worker is killed mid-Activity', resA.done.stage === 'COMPLETED', resA.done.stage);
 check(checks, 'A: the killed tool Activity was retried on the new Worker', Boolean(retriedA), retriedA ? { attempt: retriedA.attempt, lastFailure: retriedA.lastFailure } : callToolA);
-check(checks, 'A: no MCP request from the killed attempt reached the server', !mcpA.some((e) => /attempt=1$/.test(e.correlationId ?? '') && e.tool === 'inspect_database'),
-  mcpA.filter((e) => e.tool === 'inspect_database').map((e) => `${e.event} ${e.correlationId}`));
+// Only the killed Activity matters: get_order is also called later by verifyRefund, as a different Activity.
+const killedA = `act=${pendA.activityId};attempt=1`;
+check(checks, 'A: no MCP request from the killed attempt reached the server', !mcpA.some((e) => (e.correlationId ?? '').endsWith(killedA)),
+  { killed: killedA, requests: mcpA.filter((e) => e.tool === 'get_order').map((e) => `${e.event} ${e.correlationId}`) });
 check(checks, 'A: query not answered while no Worker ran (Queries need a Worker)', queryWhileDownA !== 'answered', queryWhileDownA);
 const ledgerA = await ledgerFor(a.workflowId);
 check(checks, 'A: exactly one ledger row', ledgerA.length === 1, ledgerA.length);
@@ -87,28 +89,28 @@ check(checks, 'B: exactly one ledger row', ledgerB.length === 1, ledgerB.length)
 check(checks, 'B: no credential in Event History', resB.scan.findings.length === 0, resB.scan.findings);
 const timingB = { killToRestartMs: ms(killB, restartB), restartToReadyMs: ms(restartB, readyB), readyToCompletedMs: ms(readyB, completedAtB) };
 
-// ---------- C: kill during applyRemediation (heartbeat timeout 30 s) ----------
+// ---------- C: kill during issueRefund (heartbeat timeout 30 s) ----------
 await resetDatabaseState();
 const startedC = new Date().toISOString();
 const c = await startAgent();
 console.log(`\n[C] ${c.workflowId}\n${temporalUiUrl(c.workflowId)}`);
 await waitForStage(c, ['WAITING_FOR_APPROVAL', 'FAILED', 'ACCESS_DENIED'], 180_000);
-fault('pause-activity-applyRemediation', true);
+fault('pause-activity-issueRefund', true);
 const grantC = await approve(c);
-const pendC = await waitPending(c, 'applyRemediation');
+const pendC = await waitPending(c, 'issueRefund');
 await sleep(1000);
 const killC = killWorker();
-fault('pause-activity-applyRemediation', false);
+fault('pause-activity-issueRefund', false);
 await sleep(DOWN_MS);
 const restartC = startWorker();
 const readyC = await waitWorkerReady(restartC);
 const resC = await finish(c, [grantC]);
-const applyC = resC.acts.find((x) => x.type === 'applyRemediation');
+const applyC = resC.acts.find((x) => x.type === 'issueRefund');
 const mcpC = mcpToolEvents(startedC, c.workflowId);
-const applyEventsC = mcpC.filter((e) => e.tool === 'apply_remediation');
+const applyEventsC = mcpC.filter((e) => e.tool === 'issue_refund');
 const ledgerC = await ledgerFor(c.workflowId);
-check(checks, 'C: Workflow completes after the Worker is killed during applyRemediation', resC.done.stage === 'COMPLETED', resC.done.stage);
-check(checks, 'C: applyRemediation retried after a heartbeat timeout', Boolean(applyC && applyC.attempt > 1 && /heartbeat/i.test(applyC.lastFailure ?? '')),
+check(checks, 'C: Workflow completes after the Worker is killed during issueRefund', resC.done.stage === 'COMPLETED', resC.done.stage);
+check(checks, 'C: issueRefund retried after a heartbeat timeout', Boolean(applyC && applyC.attempt > 1 && /heartbeat/i.test(applyC.lastFailure ?? '')),
   applyC && { attempt: applyC.attempt, lastFailure: applyC.lastFailure });
 check(checks, 'C: only the retried attempt reached the MCP server', applyEventsC.every((e) => !/attempt=1$/.test(e.correlationId ?? '')),
   applyEventsC.map((e) => `${e.event} ${e.correlationId}`));
@@ -124,7 +126,7 @@ function retryStart(hist: any, type: string) {
   return started?.eventTime as string | undefined;
 }
 const retryA = retryStart(resA.hist, 'inspect-callTool');
-const retryC = retryStart(resC.hist, 'applyRemediation');
+const retryC = retryStart(resC.hist, 'issueRefund');
 const timing = {
   A: { ...timingA, killToRetriedAttemptStartMs: retryA ? ms(killA, retryA) : null, note: 'start-to-close timeout 60 s, no heartbeat' },
   B: timingB,

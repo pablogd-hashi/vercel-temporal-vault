@@ -1,16 +1,16 @@
 {
   "experiment": 7,
-  "started": "2026-12-17T11:42:47.805Z",
-  "finished": "2026-12-17T11:43:55.592Z",
-  "workflowId": "dbops-c8139dee-4ea7-4339-99eb-c13828ab060d",
+  "started": "2026-12-18T10:24:00.228Z",
+  "finished": "2026-12-18T10:25:03.491Z",
+  "workflowId": "refund-f2194fd5-72e0-498d-a7e2-8f1c5385fb0f",
   "outage": {
-    "deniedAt": "2026-12-17T11:42:48.383Z",
-    "restoredAt": "2026-12-17T11:43:20.037Z",
+    "deniedAt": "2026-12-18T10:24:00.685Z",
+    "restoredAt": "2026-12-18T10:24:32.740Z",
     "ms": 30000,
     "workerExits": [
       {
-        "exitedSeenAt": "2026-12-17T11:42:50.707Z",
-        "restartedAt": "2026-12-17T11:42:52.237Z"
+        "exitedSeenAt": "2026-12-18T10:24:02.953Z",
+        "restartedAt": "2026-12-18T10:24:04.522Z"
       }
     ]
   },
@@ -31,8 +31,8 @@
       "observed": {
         "workerExits": [
           {
-            "exitedSeenAt": "2026-12-17T11:42:50.707Z",
-            "restartedAt": "2026-12-17T11:42:52.237Z"
+            "exitedSeenAt": "2026-12-18T10:24:02.953Z",
+            "restartedAt": "2026-12-18T10:24:04.522Z"
           }
         ],
         "codecErrorLines": 13,
@@ -70,17 +70,17 @@
       "name": "A: stored history is ciphertext except search attributes, including failure messages",
       "pass": true,
       "observed": {
-        "payloads": 36,
-        "encrypted": 36,
-        "vaultCiphertext": 36,
+        "payloads": 34,
+        "encrypted": 34,
+        "vaultCiphertext": 34,
         "plaintextEncodings": [],
         "searchAttributesInPlaintext": [
-          "[\"INSPECTING\"]",
-          "[\"DIAGNOSING\"]",
-          "[\"PROPOSING_REMEDIATION\"]",
+          "[\"INVESTIGATING\"]",
+          "[\"ASSESSING\"]",
+          "[\"PROPOSING_REFUND\"]",
           "[\"WAITING_FOR_APPROVAL\"]",
           "[\"REVALIDATING_ACCESS\"]",
-          "[\"APPLYING_REMEDIATION\"]",
+          "[\"ISSUING_REFUND\"]",
           "[\"VERIFYING\"]",
           "[\"COMPLETED\"]"
         ]

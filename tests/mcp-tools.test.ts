@@ -7,7 +7,7 @@ import { signApprovalGrant } from '@dal/security/approval';
 import { operationDigest, operationId } from '@dal/contracts/digest';
 import { INSPECT, REMEDIATE, tokenFor, mcp, toolJson, superuser, env, findSecrets } from './helpers.ts';
 
-const OP = { type: 'create_index', table: 'orders', columns: ['customer_id', 'created_at'] } as const;
+const OP = { type: 'refund', order_id: 1042, amount_cents: 8999, reason: 'damaged' } as const;
 const outputs: string[] = [];
 let inspect: any, remediate: any;
 const wf = `test-${randomUUID()}`, run = randomUUID();
@@ -21,8 +21,9 @@ async function call(c: any, name: string, args: unknown) {
 }
 async function cleanup() {
   await superuser(async (c) => {
-    const idx = await c.query("SELECT indexname FROM pg_indexes WHERE schemaname='orders' AND indexname LIKE 'dal_%'");
-    for (const r of idx.rows) await c.query(`DROP INDEX orders."${r.indexname}"`);
+    // The test refunds order 1042 in full, so refunds left by earlier lab runs are removed first.
+    await c.query('DELETE FROM orders.refunds WHERE operation_id IS NOT NULL');
+    await c.query('DELETE FROM ops.operation_ledger');
     await c.query("DELETE FROM ops.operation_ledger WHERE workflow_id LIKE 'test-%'");
   });
 }
@@ -35,64 +36,67 @@ beforeAll(async () => {
 afterAll(async () => { await inspect?.close(); await remediate?.close(); await cleanup(); });
 
 describe('tool surface', () => {
-  it('inspect server exposes only read-only tools; no SQL tool, no remediation tool', async () => {
+  it('inspect server exposes only read-only tools; no SQL tool, no refund tool', async () => {
     const names = (await inspect.listTools()).tools.map((t: any) => t.name).sort();
-    expect(names).toEqual(['diagnose_query', 'inspect_database', 'propose_remediation', 'verify_remediation']);
+    expect(names).toEqual(['get_customer_history', 'get_order', 'propose_refund']);
   });
   it('remediate server exposes only approval-gated tools', async () => {
     const names = (await remediate.listTools()).tools.map((t: any) => t.name).sort();
-    expect(names).toEqual(['apply_remediation', 'get_operation_status', 'revalidate_access']);
+    expect(names).toEqual(['get_operation_status', 'issue_refund', 'revalidate_access']);
   });
-  it('inspect_database returns schema and lease metadata, labels free text as untrusted', async () => {
-    const { isError, body } = await call(inspect, 'inspect_database', {});
+  it('get_order returns the order, refundable amount and lease metadata, labels ticket text as untrusted', async () => {
+    const { isError, body } = await call(inspect, 'get_order', { order_id: 1042 });
     expect(isError).toBe(false);
-    expect(body.tables.map((t: any) => t.table)).toEqual(['customers', 'orders']);
+    expect(body.order).toMatchObject({ order_id: 1042, customer_id: 77, status: 'delivered', total_cents: 8999 });
+    expect(body.refundable_cents).toBe(8999);
     expect(body.lease).toMatchObject({ role: 'orders-readonly', revoked: true });
-    expect(body.tables.find((t: any) => t.table === 'orders').untrusted_comment).toBeTypeOf('string');
+    expect(body.support_tickets[0].untrusted_message).toBeTypeOf('string');
+    expect(body.support_tickets[0].message).toBeUndefined();
   });
-  it('diagnose_query reports a sequential scan before remediation', async () => {
-    const { body } = await call(inspect, 'diagnose_query', { query_id: 'orders_by_customer', customer_id: 4242, runs: 1 });
-    expect(body.plan.uses_index).toBe(false);
-    expect(body.plan.node_types.join(' ')).toMatch(/Seq Scan on orders/);
+  it('get_customer_history lists recent orders', async () => {
+    const { body } = await call(inspect, 'get_customer_history', { customer_id: 77 });
+    expect(body.orders.map((o: any) => o.order_id)).toEqual(expect.arrayContaining([1042, 1077]));
   });
-  it('diagnose_query refuses queries outside the catalogue', async () => {
-    const { isError, body } = await call(inspect, 'diagnose_query', { query_id: 'drop_everything' });
+  it('get_order refuses input that is not an order number', async () => {
+    const { isError } = await call(inspect, 'get_order', { order_id: '1042; DROP TABLE orders.customers' });
     expect(isError).toBe(true);
-    expect(JSON.stringify(body)).toMatch(/InvalidOperation|validation|Invalid/i);
   });
-  it('propose_remediation canonicalises and refuses non-allow-listed columns', async () => {
-    const good = await call(inspect, 'propose_remediation', { operation: OP });
-    expect(good.body).toMatchObject({ operation: OP, digest, allow_listed: true });
-    const bad = await call(inspect, 'propose_remediation', { operation: { ...OP, columns: ['total_cents'] } });
-    expect(bad.body.error.code).toBe('NotAllowListed');
-    const injection = await call(inspect, 'propose_remediation', { operation: { ...OP, table: 'orders; DROP TABLE orders' } });
-    expect(injection.isError).toBe(true);
+  it('propose_refund canonicalises and refuses refunds outside the policy', async () => {
+    const good = await call(inspect, 'propose_refund', { operation: OP });
+    expect(good.body).toMatchObject({ operation: OP, digest, within_policy: true });
+    const tooMuch = await call(inspect, 'propose_refund', { operation: { ...OP, amount_cents: 9000 } });
+    expect(tooMuch.body.error.code).toBe('OutsidePolicy');
+    const overLimit = await call(inspect, 'propose_refund', { operation: { ...OP, order_id: 1077, amount_cents: 60000 } });
+    expect(overLimit.body.error.code).toBe('OutsidePolicy');
+    const other = await call(inspect, 'propose_refund', { operation: { type: 'refund_all', customer_id: 77 } });
+    expect(other.isError).toBe(true);
   });
 });
 
 describe('approval binding (ADR 0004)', () => {
   const args = async (grant: string, extra: object = {}) => ({ workflow_id: wf, run_id: run, operation: OP, approval_grant: grant, attempt: 1, ...extra });
   const ledgerRows = () => superuser(async (c) => (await c.query('SELECT count(*)::int AS n FROM ops.operation_ledger WHERE workflow_id = $1', [wf])).rows[0].n);
+  const refundRows = () => superuser(async (c) => (await c.query('SELECT count(*)::int AS n FROM orders.refunds WHERE operation_id = $1', [opId])).rows[0].n);
 
   it('rejects a grant signed by a key other than Web\'s', async () => {
     const { privateKey } = generateKeyPairSync('ed25519');
     const otherKey = Buffer.from(privateKey.export({ type: 'pkcs8', format: 'pem' }) as string).toString('base64');
-    const r = await call(remediate, 'apply_remediation', await args(await sign({}, otherKey)));
+    const r = await call(remediate, 'issue_refund', await args(await sign({}, otherKey)));
     expect(r.body.error.code).toBe('ApprovalInvalid');
   });
   it('rejects a grant for a modified operation', async () => {
-    const r = await call(remediate, 'apply_remediation', await args(await sign(), { operation: { ...OP, columns: ['customer_id'] } }));
+    const r = await call(remediate, 'issue_refund', await args(await sign(), { operation: { ...OP, amount_cents: 8000 } }));
     expect(r.body.error).toMatchObject({ code: 'ApprovalInvalid', message: 'operation differs from the approved operation' });
   });
   it('rejects a grant presented for another workflow or run', async () => {
-    expect((await call(remediate, 'apply_remediation', await args(await sign(), { workflow_id: 'test-other' }))).body.error.code).toBe('ApprovalInvalid');
-    expect((await call(remediate, 'apply_remediation', await args(await sign(), { run_id: 'other-run' }))).body.error.code).toBe('ApprovalInvalid');
+    expect((await call(remediate, 'issue_refund', await args(await sign(), { workflow_id: 'test-other' }))).body.error.code).toBe('ApprovalInvalid');
+    expect((await call(remediate, 'issue_refund', await args(await sign(), { run_id: 'other-run' }))).body.error.code).toBe('ApprovalInvalid');
   });
   it('rejects an expired grant', async () => {
-    const r = await call(remediate, 'apply_remediation', await args(await sign({ ttlSeconds: -1 })));
+    const r = await call(remediate, 'issue_refund', await args(await sign({ ttlSeconds: -1 })));
     expect(r.body.error).toMatchObject({ code: 'ApprovalInvalid', message: 'approval expired' });
   });
-  it('made no database change for any rejected grant', async () => { expect(await ledgerRows()).toBe(0); });
+  it('made no database change for any rejected grant', async () => { expect(await ledgerRows()).toBe(0); expect(await refundRows()).toBe(0); });
 
   it('revalidate_access confirms current authorisation without issuing credentials', async () => {
     const r = await call(remediate, 'revalidate_access', { workflow_id: wf, run_id: run, operation: OP, approval_grant: await sign() });
@@ -102,22 +106,23 @@ describe('approval binding (ADR 0004)', () => {
 
   it('applies once, then reports duplicates on retry and replay (idempotency, ADR 0007)', async () => {
     const grant = await sign();
-    const first = await call(remediate, 'apply_remediation', await args(grant));
+    const first = await call(remediate, 'issue_refund', await args(grant));
     expect(first.body).toMatchObject({ operation_id: opId, status: 'committed' });
     expect(first.body.lease).toMatchObject({ role: 'orders-remediate', revoked: true });
-    const retry = await call(remediate, 'apply_remediation', await args(grant, { attempt: 2 }));
+    const retry = await call(remediate, 'issue_refund', await args(grant, { attempt: 2 }));
     expect(retry.body).toMatchObject({ operation_id: opId, status: 'already_committed' });
-    const replayNewGrant = await call(remediate, 'apply_remediation', await args(await sign(), { attempt: 3 }));
+    const replayNewGrant = await call(remediate, 'issue_refund', await args(await sign(), { attempt: 3 }));
     expect(replayNewGrant.body.status).toBe('already_committed');
     expect(await ledgerRows()).toBe(1);
-    const idx = await superuser(async (c) => (await c.query("SELECT count(*)::int AS n FROM pg_indexes WHERE schemaname='orders' AND indexname LIKE 'dal_%'")).rows[0].n);
-    expect(idx).toBe(1);
+    expect(await refundRows()).toBe(1);
   });
 
-  it('verify_remediation shows the index is used and the query is faster', async () => {
-    const r = await call(inspect, 'verify_remediation', { query_id: 'orders_by_customer', customer_id: 4242, baseline_median_ms: 50, runs: 3 });
-    expect(r.body.plan.uses_index).toBe(true);
-    expect(r.body.improved).toBe(true);
+  it('after the refund, the order shows it and nothing more can be refunded', async () => {
+    const r = await call(inspect, 'get_order', { order_id: 1042 });
+    expect(r.body.refundable_cents).toBe(0);
+    expect(r.body.refunds.filter((x: any) => x.operation_id === opId)).toHaveLength(1);
+    const again = await call(inspect, 'propose_refund', { operation: OP });
+    expect(again.body.error.code).toBe('OutsidePolicy');
   });
 
   it('get_operation_status returns the recorded result for a bound grant', async () => {

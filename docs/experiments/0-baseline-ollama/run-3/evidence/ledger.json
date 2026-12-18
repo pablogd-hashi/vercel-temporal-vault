@@ -1,12 +1,14 @@
 [
   {
-    "operation_id": "532d69ed5ad74fbed62de8393064ff5eb65d7523599aaaba890afb8c42876983",
+    "operation_id": "a89cd2882f5dcc75dd7b1352be5ef645295518c36e86b2cb5ed6c20d0beae44e",
     "attempt": 1,
     "approved_by": "bob",
     "result": {
-      "build_ms": 1121,
-      "statement": "CREATE INDEX dal_orders_532d69ed5ad7 ON orders.orders (customer_id)",
-      "index_name": "dal_orders_532d69ed5ad7"
+      "order_id": 1042,
+      "refund_id": 59,
+      "amount_cents": 8999,
+      "remaining_cents": 0,
+      "refunded_total_cents": 8999
     }
   }
 ]

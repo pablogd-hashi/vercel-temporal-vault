@@ -8,21 +8,23 @@ import { RemediationOperation } from '@dal/contracts';
 const { privateKey, publicKey } = generateKeyPairSync('ed25519');
 const priv = Buffer.from(privateKey.export({ type: 'pkcs8', format: 'pem' }) as string).toString('base64');
 const pub = Buffer.from(publicKey.export({ type: 'spki', format: 'pem' }) as string).toString('base64');
-const op: RemediationOperation = { type: 'create_index', table: 'orders', columns: ['customer_id', 'created_at'] };
+const op: RemediationOperation = { type: 'refund', order_id: 1042, amount_cents: 8999, reason: 'damaged' };
 const wf = 'wf-1', run = 'run-1', dig = operationDigest(op), opId = operationId(wf, dig);
 const grant = (o = {}) => signApprovalGrant(priv, { approver: 'bob', workflowId: wf, runId: run, digest: dig, operationId: opId, ...o });
 
 describe('operation digest', () => {
-  it('is stable and sensitive to column order', () => {
-    expect(canonicalOperation(op)).toBe('{"type":"create_index","table":"orders","columns":["customer_id","created_at"]}');
-    expect(operationDigest({ ...op, columns: ['created_at', 'customer_id'] })).not.toBe(dig);
+  it('is stable and changes with the amount', () => {
+    expect(canonicalOperation(op)).toBe('{"type":"refund","order_id":1042,"amount_cents":8999,"reason":"damaged"}');
+    expect(operationDigest({ ...op, amount_cents: 8998 })).not.toBe(dig);
   });
   it('binds the operation ID to the workflow', () => { expect(operationId('wf-2', dig)).not.toBe(opId); });
-  it('schema rejects identifiers that are not plain lower-case names and extra fields', () => {
-    expect(RemediationOperation.safeParse({ ...op, table: 'Orders' }).success).toBe(false);
-    expect(RemediationOperation.safeParse({ ...op, columns: ['a"; drop'] }).success).toBe(false);
-    expect(RemediationOperation.safeParse({ ...op, concurrently: true }).success).toBe(false);
-    expect(RemediationOperation.safeParse({ ...op, columns: [] }).success).toBe(false);
+  it('schema rejects other types, bad amounts, unknown reasons and extra fields', () => {
+    expect(RemediationOperation.safeParse({ ...op, type: 'refund_all' }).success).toBe(false);
+    expect(RemediationOperation.safeParse({ ...op, amount_cents: 0 }).success).toBe(false);
+    expect(RemediationOperation.safeParse({ ...op, amount_cents: 10.5 }).success).toBe(false);
+    expect(RemediationOperation.safeParse({ ...op, reason: 'because' }).success).toBe(false);
+    expect(RemediationOperation.safeParse({ ...op, order_id: '1042; drop' }).success).toBe(false);
+    expect(RemediationOperation.safeParse({ ...op, customer_id: 77 }).success).toBe(false);
   });
 });
 
@@ -33,7 +35,7 @@ describe('approval grant', () => {
   });
   it('rejects modified operation, other workflow, other run, expiry and tampering', async () => {
     const g = await grant();
-    await expect(verifyApprovalGrant(pub, g, { ...expected, operation: { ...op, table: 'customers' } })).rejects.toThrow(/differs/);
+    await expect(verifyApprovalGrant(pub, g, { ...expected, operation: { ...op, amount_cents: 24999 } })).rejects.toThrow(/differs/);
     await expect(verifyApprovalGrant(pub, g, { ...expected, workflowId: 'wf-2' })).rejects.toThrow(/different workflow/);
     await expect(verifyApprovalGrant(pub, g, { ...expected, runId: 'run-2' })).rejects.toThrow(/different run/);
     await expect(verifyApprovalGrant(pub, await grant({ ttlSeconds: -5 }), expected)).rejects.toThrow(/expired/);

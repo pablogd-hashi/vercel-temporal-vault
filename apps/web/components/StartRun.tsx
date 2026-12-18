@@ -5,7 +5,7 @@ import { SCENARIOS } from './scenarios';
 
 export function StartRun() {
   const router = useRouter();
-  const [request, setRequest] = useState('Investigate why the orders database is experiencing slow queries and propose a remediation.');
+  const [request, setRequest] = useState('Customer 77 says order 1042 arrived damaged (support ticket 501). Investigate and propose a refund.');
   const [scenario, setScenario] = useState('recover-deny');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

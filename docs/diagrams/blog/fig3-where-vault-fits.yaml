@@ -1,0 +1,49 @@
+kind: flow
+order: 3
+title: Where Vault fits
+question: How does the MCP server reach the database without holding a password?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "Identity and security in a durable workflow"
+takeaway: >-
+  The MCP server authenticates to Vault on every tool call and receives a short-lived database credential,
+  which it revokes before the tool returns.
+
+lanes:
+  - {id: worker, label: Worker, tech: AI SDK on Temporal, icon: temporal-color, ref: "services/worker/src/worker.ts:23#AiSdkPlugin"}
+  - {id: mcp, label: MCP server, tech: inspect or remediate, icon: mcp-color, focus: true, ref: "services/mcp-server/src/credentials.ts:25#withDatabase"}
+  - {id: vault, label: Vault, tech: database secrets, icon: vault-color, ref: "packages/security/src/vault.ts:31#creds"}
+  - {id: pg, label: PostgreSQL, tech: protected resource, icon: postgres-color, ref: "infrastructure/postgres/init/02-schema.sql"}
+
+steps:
+  - from: worker
+    to: mcp
+    label: tool call
+    ref: "services/worker/src/mcp.ts:42#Bearer"
+    note: The worker's own OAuth token goes with the request. Authentication details come later.
+  - phase: Per tool call
+    from: mcp
+    to: vault
+    label: authenticate
+    note: The MCP server logs in with its workload identity.
+    ref: "services/mcp-server/src/credentials.ts:22#login"
+  - from: vault
+    to: mcp
+    kind: return
+    label: 60 s credential
+    note: A new PostgreSQL user, created for this call.
+    ref: "services/mcp-server/src/credentials.ts:30#lease"
+  - from: mcp
+    to: pg
+    label: query
+    ref: "services/mcp-server/src/credentials.ts:36#connect"
+  - from: mcp
+    to: vault
+    label: revoke lease
+    note: The credential is removed before the tool returns.
+    ref: "services/mcp-server/src/credentials.ts:41#revokeLease"
+  - from: mcp
+    to: worker
+    kind: return
+    label: tool result
+    ref: "services/mcp-server/src/credentials.ts:38#return"

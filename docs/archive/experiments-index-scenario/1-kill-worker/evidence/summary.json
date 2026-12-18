@@ -1,0 +1,160 @@
+{
+  "experiment": 1,
+  "started": "2026-12-17T09:20:50.115Z",
+  "finished": "2026-12-17T09:23:14.757Z",
+  "downMs": 10000,
+  "workflows": {
+    "A": "dbops-d43c8b45-aaad-41e8-8560-ac031c50647d",
+    "B": "dbops-1fd19f30-1c96-426b-9cd9-6b76c7184dc2",
+    "C": "dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea"
+  },
+  "pendingAtKill": {
+    "A": {
+      "type": "inspect-callTool",
+      "state": "2",
+      "attempt": 1,
+      "activityId": "3"
+    },
+    "C": {
+      "type": "applyRemediation",
+      "state": "2",
+      "attempt": 1,
+      "activityId": "13"
+    }
+  },
+  "timing": {
+    "A": {
+      "killToRestartMs": 19103,
+      "restartToReadyMs": 43555,
+      "killToWaitingForApprovalMs": 67229,
+      "killToRetriedAttemptStartMs": 62000,
+      "note": "start-to-close timeout 60 s, no heartbeat"
+    },
+    "B": {
+      "killToRestartMs": 11646,
+      "restartToReadyMs": 5974,
+      "readyToCompletedMs": 2447
+    },
+    "C": {
+      "killToRestartMs": 11404,
+      "restartToReadyMs": 5413,
+      "killToRetriedAttemptStartMs": 30252,
+      "note": "heartbeat timeout 30 s"
+    }
+  },
+  "checks": [
+    {
+      "name": "A: Workflow completes after the Worker is killed mid-Activity",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "A: the killed tool Activity was retried on the new Worker",
+      "pass": true,
+      "observed": {
+        "attempt": 2,
+        "lastFailure": "activity StartToClose timeout"
+      }
+    },
+    {
+      "name": "A: no MCP request from the killed attempt reached the server",
+      "pass": true,
+      "observed": [
+        "tool.invoked wf=dbops-d43c8b45-aaad-41e8-8560-ac031c50647d;act=3;attempt=2",
+        "tool.completed wf=dbops-d43c8b45-aaad-41e8-8560-ac031c50647d;act=3;attempt=2"
+      ]
+    },
+    {
+      "name": "A: query not answered while no Worker ran (Queries need a Worker)",
+      "pass": true,
+      "observed": "no answer within 5 s"
+    },
+    {
+      "name": "A: exactly one ledger row",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "B: approve Signal accepted while no Worker ran",
+      "pass": true,
+      "observed": "sent"
+    },
+    {
+      "name": "B: Signal recorded in Event History before the Worker restarted",
+      "pass": true,
+      "observed": true
+    },
+    {
+      "name": "B: Workflow completes after restart",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "B: Activities completed before the kill were not run again",
+      "pass": true,
+      "observed": {
+        "activitiesBeforeKill": 11,
+        "activitiesTotal": 15,
+        "retriedBeforeKill": 0
+      }
+    },
+    {
+      "name": "B: exactly one ledger row",
+      "pass": true,
+      "observed": 1
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "C: Workflow completes after the Worker is killed during applyRemediation",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "C: applyRemediation retried after a heartbeat timeout",
+      "pass": true,
+      "observed": {
+        "attempt": 2,
+        "lastFailure": "activity Heartbeat timeout"
+      }
+    },
+    {
+      "name": "C: only the retried attempt reached the MCP server",
+      "pass": true,
+      "observed": [
+        "tool.invoked wf=dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea;act=13;attempt=2",
+        "tool.completed wf=dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea;act=13;attempt=2"
+      ]
+    },
+    {
+      "name": "C: exactly one ledger row, written by attempt 2 or later",
+      "pass": true,
+      "observed": [
+        {
+          "attempt": 2
+        }
+      ]
+    },
+    {
+      "name": "C: no credential in Event History",
+      "pass": true,
+      "observed": []
+    },
+    {
+      "name": "every lease issued during the experiment was revoked",
+      "pass": true,
+      "observed": {
+        "issued": 21,
+        "revoked": 21
+      }
+    }
+  ]
+}

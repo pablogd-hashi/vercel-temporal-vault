@@ -1,0 +1,77 @@
+kind: flow
+order: 5
+title: With Temporal, model and tool calls become activities
+question: Where do the model and MCP calls run when generateText runs in a Temporal workflow?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "Running the Vercel AI SDK on Temporal"
+takeaway: >-
+  generateText and the agent loop stay in workflow code. TemporalProvider and TemporalMCPClient turn each
+  model and tool call into an activity, which the worker runs through AiSdkPlugin, and Temporal records each result.
+
+lanes:
+  - {id: wf, label: Workflow code, tech: generateText(), icon: vercel-color, focus: true, ref: "packages/workflows/src/dbops.ts:181#generateText"}
+  - {id: bridge, label: TemporalProvider, tech: and TemporalMCPClient, icon: temporal-color, status: added, ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"}
+  - {id: temporal, label: Temporal service, tech: event history, icon: history, status: added, ref: "packages/workflows/src/dbops.ts:180#TemporalProvider"}
+  - {id: worker, label: Worker activities, tech: AiSdkPlugin, icon: server, status: added, ref: "services/worker/src/worker.ts:23#AiSdkPlugin"}
+  - {id: ext, label: Endpoints, tech: model and MCP, icon: cloud, ref: "services/worker/src/worker.ts:23#modelProvider"}
+
+steps:
+  - phase: Model call
+    from: wf
+    to: bridge
+    label: model call
+    ref: "packages/workflows/src/dbops.ts:180#TemporalProvider"
+  - from: bridge
+    to: temporal
+    label: schedule invokeModel
+    status: added
+    ref: "packages/workflows/src/dbops.ts:180#TemporalProvider"
+  - from: temporal
+    to: worker
+    label: activity task
+    status: added
+    ref: "services/worker/src/worker.ts:23#AiSdkPlugin"
+  - from: worker
+    to: ext
+    label: provider call
+    ref: "services/worker/src/worker.ts:23#modelProvider"
+  - from: worker
+    to: temporal
+    label: result recorded
+    status: added
+    ref: "docs/experiments/1-kill-worker/README.md:90#history"
+  - from: temporal
+    to: wf
+    kind: return
+    label: tool call requested
+    ref: "packages/workflows/src/dbops.ts:181#generateText"
+  - phase: Tool call
+    from: wf
+    to: bridge
+    label: tool execute
+    ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"
+  - from: bridge
+    to: temporal
+    label: schedule inspect-callTool
+    status: added
+    ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"
+  - from: temporal
+    to: worker
+    label: activity task
+    status: added
+    ref: "services/worker/src/worker.ts:23#mcpClientFactories"
+  - from: worker
+    to: ext
+    label: MCP request
+    ref: "services/worker/src/worker.ts:23#mcpClientFactories"
+  - from: worker
+    to: temporal
+    label: result recorded
+    status: added
+    ref: "docs/experiments/1-kill-worker/README.md:90#history"
+  - from: temporal
+    to: wf
+    kind: return
+    label: tool result
+    ref: "packages/workflows/src/dbops.ts:181#generateText"

@@ -2,323 +2,302 @@
   "A": [
     {
       "type": "inspect-listTools",
-      "scheduledAt": "2026-12-17T09:20:55.645143294Z",
+      "scheduledAt": "2026-12-18T10:25:19.472979337Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:20:58.035046837Z",
+      "closedAt": "2026-12-18T10:25:19.563055546Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:20:58.140881920Z",
+      "scheduledAt": "2026-12-18T10:25:19.595649379Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:20:58.212660753Z",
+      "closedAt": "2026-12-18T10:25:19.626720921Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:20:58.278531587Z",
+      "scheduledAt": "2026-12-18T10:25:19.655497462Z",
       "attempt": 2,
       "lastFailure": "activity StartToClose timeout",
-      "closedAt": "2026-12-17T09:22:04.099264839Z",
+      "closedAt": "2026-12-18T10:26:20.947738380Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:04.234700590Z",
+      "scheduledAt": "2026-12-18T10:26:20.984554963Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:04.278286006Z",
+      "closedAt": "2026-12-18T10:26:21.002296671Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:04.463223298Z",
+      "scheduledAt": "2026-12-18T10:26:21.031342713Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:05.417207798Z",
+      "closedAt": "2026-12-18T10:26:21.081175296Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:05.593533840Z",
+      "scheduledAt": "2026-12-18T10:26:21.115264296Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:05.621987840Z",
+      "closedAt": "2026-12-18T10:26:21.131663005Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:05.665042090Z",
+      "scheduledAt": "2026-12-18T10:26:21.155095755Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:05.896386507Z",
+      "closedAt": "2026-12-18T10:26:21.200962588Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:05.994302924Z",
+      "scheduledAt": "2026-12-18T10:26:21.227211046Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:06.005122257Z",
+      "closedAt": "2026-12-18T10:26:21.245490880Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:06.071053799Z",
+      "scheduledAt": "2026-12-18T10:26:21.280282297Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:06.126269549Z",
+      "closedAt": "2026-12-18T10:26:21.292326255Z",
       "outcome": "completed"
     },
     {
-      "type": "measureQuery",
-      "scheduledAt": "2026-12-17T09:22:06.159081924Z",
+      "type": "proposeRefund",
+      "scheduledAt": "2026-12-18T10:26:21.321804838Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:07.115140924Z",
-      "outcome": "completed"
-    },
-    {
-      "type": "proposeRemediation",
-      "scheduledAt": "2026-12-17T09:22:07.145284133Z",
-      "attempt": 1,
-      "closedAt": "2026-12-17T09:22:07.316313716Z",
+      "closedAt": "2026-12-18T10:26:21.390899005Z",
       "outcome": "completed"
     },
     {
       "type": "revalidateAccess",
-      "scheduledAt": "2026-12-17T09:22:08.170607800Z",
+      "scheduledAt": "2026-12-18T10:26:21.626280922Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:09.667531467Z",
+      "closedAt": "2026-12-18T10:26:21.693166338Z",
       "outcome": "completed"
     },
     {
-      "type": "applyRemediation",
-      "scheduledAt": "2026-12-17T09:22:09.756522884Z",
+      "type": "issueRefund",
+      "scheduledAt": "2026-12-18T10:26:21.713819047Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:12.159324218Z",
+      "closedAt": "2026-12-18T10:26:21.804347380Z",
       "outcome": "completed"
     },
     {
-      "type": "verifyRemediation",
-      "scheduledAt": "2026-12-17T09:22:12.209496218Z",
+      "type": "verifyRefund",
+      "scheduledAt": "2026-12-18T10:26:21.825157880Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:12.387663385Z",
+      "closedAt": "2026-12-18T10:26:21.873165047Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:12.413694760Z",
+      "scheduledAt": "2026-12-18T10:26:21.895715213Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:12.422730802Z",
+      "closedAt": "2026-12-18T10:26:21.904347922Z",
       "outcome": "completed"
     }
   ],
   "B": [
     {
       "type": "inspect-listTools",
-      "scheduledAt": "2026-12-17T09:22:13.812624344Z",
+      "scheduledAt": "2026-12-18T10:26:22.975225381Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:13.880233511Z",
+      "closedAt": "2026-12-18T10:26:23.004696506Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:13.908933344Z",
+      "scheduledAt": "2026-12-18T10:26:23.030718131Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:13.916585094Z",
+      "closedAt": "2026-12-18T10:26:23.040560464Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:13.936223053Z",
+      "scheduledAt": "2026-12-18T10:26:23.061792714Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.022779761Z",
+      "closedAt": "2026-12-18T10:26:23.106065297Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:14.048938511Z",
+      "scheduledAt": "2026-12-18T10:26:23.130262214Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.056808053Z",
+      "closedAt": "2026-12-18T10:26:23.141884547Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:14.073815803Z",
+      "scheduledAt": "2026-12-18T10:26:23.162099464Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.441687844Z",
+      "closedAt": "2026-12-18T10:26:23.203305339Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:14.480445636Z",
+      "scheduledAt": "2026-12-18T10:26:23.228452339Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.493476136Z",
+      "closedAt": "2026-12-18T10:26:23.239858006Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:14.517824678Z",
+      "scheduledAt": "2026-12-18T10:26:23.261465922Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.587933011Z",
+      "closedAt": "2026-12-18T10:26:23.305163631Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:14.628344761Z",
+      "scheduledAt": "2026-12-18T10:26:23.329088423Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.638794845Z",
+      "closedAt": "2026-12-18T10:26:23.341240548Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:14.672805511Z",
+      "scheduledAt": "2026-12-18T10:26:23.367449714Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:14.685314261Z",
+      "closedAt": "2026-12-18T10:26:23.378537548Z",
       "outcome": "completed"
     },
     {
-      "type": "measureQuery",
-      "scheduledAt": "2026-12-17T09:22:14.705935720Z",
+      "type": "proposeRefund",
+      "scheduledAt": "2026-12-18T10:26:23.396917881Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:15.179043970Z",
-      "outcome": "completed"
-    },
-    {
-      "type": "proposeRemediation",
-      "scheduledAt": "2026-12-17T09:22:15.196203636Z",
-      "attempt": 1,
-      "closedAt": "2026-12-17T09:22:15.314008970Z",
+      "closedAt": "2026-12-18T10:26:23.442428839Z",
       "outcome": "completed"
     },
     {
       "type": "revalidateAccess",
-      "scheduledAt": "2026-12-17T09:22:33.441232881Z",
+      "scheduledAt": "2026-12-18T10:26:40.516194333Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:33.790643756Z",
+      "closedAt": "2026-12-18T10:26:40.611780916Z",
       "outcome": "completed"
     },
     {
-      "type": "applyRemediation",
-      "scheduledAt": "2026-12-17T09:22:33.812511964Z",
+      "type": "issueRefund",
+      "scheduledAt": "2026-12-18T10:26:40.636738333Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:35.508982757Z",
+      "closedAt": "2026-12-18T10:26:40.708814833Z",
       "outcome": "completed"
     },
     {
-      "type": "verifyRemediation",
-      "scheduledAt": "2026-12-17T09:22:35.543082840Z",
+      "type": "verifyRefund",
+      "scheduledAt": "2026-12-18T10:26:40.729421042Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:35.744203590Z",
+      "closedAt": "2026-12-18T10:26:40.817449417Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:35.772527590Z",
+      "scheduledAt": "2026-12-18T10:26:40.842389917Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:35.785168882Z",
+      "closedAt": "2026-12-18T10:26:40.854678417Z",
       "outcome": "completed"
     }
   ],
   "C": [
     {
       "type": "inspect-listTools",
-      "scheduledAt": "2026-12-17T09:22:36.786117299Z",
+      "scheduledAt": "2026-12-18T10:26:41.368599292Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:36.870101007Z",
+      "closedAt": "2026-12-18T10:26:41.420212333Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:36.892493632Z",
+      "scheduledAt": "2026-12-18T10:26:41.462909084Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:36.900253091Z",
+      "closedAt": "2026-12-18T10:26:41.476461750Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:36.916452757Z",
+      "scheduledAt": "2026-12-18T10:26:41.498775792Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:36.981643924Z",
+      "closedAt": "2026-12-18T10:26:41.546800709Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:37.005756591Z",
+      "scheduledAt": "2026-12-18T10:26:41.575865250Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.014176508Z",
+      "closedAt": "2026-12-18T10:26:41.587797667Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:37.129033133Z",
+      "scheduledAt": "2026-12-18T10:26:41.610238875Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.699213341Z",
+      "closedAt": "2026-12-18T10:26:41.656806334Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:37.736609383Z",
+      "scheduledAt": "2026-12-18T10:26:41.686723417Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.747361841Z",
+      "closedAt": "2026-12-18T10:26:41.699200417Z",
       "outcome": "completed"
     },
     {
       "type": "inspect-callTool",
-      "scheduledAt": "2026-12-17T09:22:37.766740008Z",
+      "scheduledAt": "2026-12-18T10:26:41.723305750Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.836488050Z",
+      "closedAt": "2026-12-18T10:26:41.764001Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:37.862717550Z",
+      "scheduledAt": "2026-12-18T10:26:41.786746042Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.874598300Z",
+      "closedAt": "2026-12-18T10:26:41.797784584Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:22:37.926189841Z",
+      "scheduledAt": "2026-12-18T10:26:41.825322209Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:37.933674300Z",
+      "closedAt": "2026-12-18T10:26:41.836588459Z",
       "outcome": "completed"
     },
     {
-      "type": "measureQuery",
-      "scheduledAt": "2026-12-17T09:22:37.953916508Z",
+      "type": "proposeRefund",
+      "scheduledAt": "2026-12-18T10:26:41.856521292Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:38.385165425Z",
-      "outcome": "completed"
-    },
-    {
-      "type": "proposeRemediation",
-      "scheduledAt": "2026-12-17T09:22:38.430278217Z",
-      "attempt": 1,
-      "closedAt": "2026-12-17T09:22:38.614466842Z",
+      "closedAt": "2026-12-18T10:26:41.917969792Z",
       "outcome": "completed"
     },
     {
       "type": "revalidateAccess",
-      "scheduledAt": "2026-12-17T09:22:39.062767300Z",
+      "scheduledAt": "2026-12-18T10:26:42.516396417Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:22:39.171857050Z",
+      "closedAt": "2026-12-18T10:26:42.547817917Z",
       "outcome": "completed"
     },
     {
-      "type": "applyRemediation",
-      "scheduledAt": "2026-12-17T09:22:39.212918300Z",
+      "type": "issueRefund",
+      "scheduledAt": "2026-12-18T10:26:42.566804626Z",
       "attempt": 2,
       "lastFailure": "activity Heartbeat timeout",
-      "closedAt": "2026-12-17T09:23:13.645230302Z",
+      "closedAt": "2026-12-18T10:27:14.837590918Z",
       "outcome": "completed"
     },
     {
-      "type": "verifyRemediation",
-      "scheduledAt": "2026-12-17T09:23:13.672390136Z",
+      "type": "verifyRefund",
+      "scheduledAt": "2026-12-18T10:27:14.872322293Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:23:13.790461386Z",
+      "closedAt": "2026-12-18T10:27:14.953842794Z",
       "outcome": "completed"
     },
     {
       "type": "invokeModel",
-      "scheduledAt": "2026-12-17T09:23:13.814183802Z",
+      "scheduledAt": "2026-12-18T10:27:14.980582919Z",
       "attempt": 1,
-      "closedAt": "2026-12-17T09:23:13.824891136Z",
+      "closedAt": "2026-12-18T10:27:14.993478835Z",
       "outcome": "completed"
     }
   ]

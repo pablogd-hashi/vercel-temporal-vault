@@ -6,28 +6,29 @@ source:
   repo: ../..
   doc: docs/architecture.md "Components" and "Security boundaries"
 takeaway: >-
-  Columns are what a component may hold. Durable state sits with Temporal, which holds no secrets.
+  Read left to right as trust grows. Durable state sits with Temporal, which holds no secrets.
   Database credentials exist only inside the two MCP servers, for one connection at a time.
 
 columns:
   - {id: public, label: User-facing}
   - {id: durable, label: Durable state only}
-  - {id: reason, label: MCP tokens only}
-  - {id: tools, label: Just-in-time DB creds}
-  - {id: trust, label: Identity and secrets}
-  - {id: data, label: Protected resource}
+  - {id: reason, label: Agent and token issuer}
+  - {id: tools, label: Just-in-time credentials}
+  - {id: back, label: Protected resource}
 
 nodes:
   - {id: user, label: Approver, tech: browser, icon: user, column: public, ref: "docs/architecture.md:46"}
   - {id: web, label: Web, tech: Next.js on Vercel, icon: vercel, column: public, ref: "docs/architecture.md:13"}
   - {id: temporal, label: Temporal Service, tech: Event History, icon: history, column: durable, ref: "docs/architecture.md:14"}
+  - {id: kc, label: Keycloak, tech: OAuth 2.1 / OIDC, icon: user-check, column: reason, ref: "docs/architecture.md:18"}
   - {id: worker, label: Worker, tech: AI SDK agent loop, icon: robot, column: reason, ref: "docs/architecture.md:15", focus: true}
   - {id: llm, label: LLM provider, tech: mock by default, icon: cloud, column: reason, ref: "docs/adr/0008-configurable-model-provider-mock-default.md"}
   - {id: mcpi, label: mcp-inspect, tech: read-only tools, icon: plug, column: tools, ref: "docs/architecture.md:16"}
+  - {id: vault, label: Vault, tech: JWT auth + DB secrets, icon: vault, column: tools, ref: "docs/architecture.md:19"}
   - {id: mcpr, label: mcp-remediate, tech: apply_remediation, icon: plug, column: tools, ref: "docs/architecture.md:17"}
-  - {id: kc, label: Keycloak, tech: OAuth 2.1 / OIDC, icon: user-check, column: trust, ref: "docs/architecture.md:18"}
-  - {id: vault, label: Vault, tech: JWT auth + DB secrets, icon: vault, column: trust, ref: "docs/architecture.md:19"}
-  - {id: pg, label: ordersdb, tech: PostgreSQL + ledger, icon: database, column: data, ref: "docs/architecture.md:20"}
+  - {id: pg, label: ordersdb, tech: PostgreSQL + ledger, icon: database, column: back, ref: "docs/architecture.md:20"}
+
+layout: fixed
 
 edges:
   - {from: user, to: web, label: OIDC + PKCE, n: 1, ref: "docs/architecture.md:46"}
@@ -37,8 +38,9 @@ edges:
   - {from: worker, to: kc, label: client_credentials + resource, n: 5, ref: "docs/architecture.md:62"}
   - {from: worker, to: mcpi, label: "Bearer aud=mcp-inspect", n: 6, ref: "docs/architecture.md:61"}
   - {from: worker, to: mcpr, label: Bearer + approval grant, n: 7, ref: "docs/architecture.md:34"}
-  - {from: mcpi, to: vault, label: orders-readonly, n: 8, ref: "docs/architecture.md:69"}
-  - {from: mcpr, to: vault, label: orders-remediate, n: 9, ref: "docs/architecture.md:69"}
+  - {from: mcpi, to: vault, label: orders-readonly, n: 9, ref: "docs/architecture.md:69"}
+  - {from: mcpr, to: vault, label: orders-remediate, n: 10, ref: "docs/architecture.md:69"}
+  - {from: mcpi, to: kc, label: "JWT aud=vault", n: 8, ref: "docs/architecture.md:50"}
   - {from: vault, to: pg, label: creates v- roles, kind: data, ref: "docs/architecture.md:51"}
-  - {from: mcpi, to: pg, label: SELECT + EXPLAIN, kind: data, n: 10, ref: "docs/architecture.md:77"}
-  - {from: mcpr, to: pg, label: ledger + CREATE INDEX, kind: data, n: 11, ref: "docs/architecture.md:78"}
+  - {from: mcpi, to: pg, label: SELECT + EXPLAIN, kind: data, n: 11, ref: "docs/architecture.md:77"}
+  - {from: mcpr, to: pg, label: ledger + CREATE INDEX, kind: data, n: 12, ref: "docs/architecture.md:78"}

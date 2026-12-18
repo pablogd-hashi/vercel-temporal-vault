@@ -95,14 +95,14 @@ async function main() {
   const ro = await creds(inspectToken, 'orders-readonly') as any;
   const roC = client(ro.username, ro.password); await roC.connect();
   const sel = await tryQuery(roC, 'SELECT count(*)::int AS n FROM orders.orders');
-  const ins = await tryQuery(roC, "INSERT INTO ops.remediation_allowlist VALUES ('orders','total_cents')");
+  const ins = await tryQuery(roC, "INSERT INTO orders.refunds(order_id, amount_cents, reason) VALUES (1042, 1, 'other')");
   const off = await tryQuery(roC, 'SET default_transaction_read_only = off');
   const idx = await tryQuery(roC, 'CREATE INDEX spike_ro ON orders.orders (customer_id)');
   const tmp = await tryQuery(roC, 'CREATE TEMP TABLE spike_tmp (x int)');
-  const fn = await tryQuery(roC, "SELECT ops.apply_create_index('x','x','x','x','x','x','orders',ARRAY['customer_id'],1,'x')");
+  const fn = await tryQuery(roC, "SELECT ops.issue_refund('x','x','x','x','x','x',1042,1,'other',1,'x')");
   await roC.end();
   record({ id: 'S4', title: 'Read-only credentials: read allowed, every write path denied',
-    expected: 'SELECT ok; INSERT, CREATE INDEX, TEMP table and remediation function denied (even after disabling read-only default)',
+    expected: 'SELECT ok; INSERT into refunds, CREATE INDEX, TEMP table and the refund function denied (even after disabling read-only default)',
     observed: JSON.stringify({ select: sel.ok, insert: ins.ok || ins.code, disableReadOnlyDefault: off.ok, createIndex: idx.ok || idx.code, tempTable: tmp.ok || tmp.code, remediationFn: fn.ok || fn.code }),
     pass: sel.ok && !ins.ok && !idx.ok && !tmp.ok && !fn.ok,
     data: { note: 'default_transaction_read_only can be switched off by the session itself; privileges, not that setting, are the control.' } });
@@ -110,36 +110,37 @@ async function main() {
   const remToken = await identityToken('mcp-remediate');
   const rem = await creds(remToken, 'orders-remediate') as any;
   const remC = client(rem.username, rem.password); await remC.connect();
-  const directIdx = await tryQuery(remC, 'CREATE INDEX spike_direct ON orders.orders (customer_id)');
+  const directIdx = await tryQuery(remC, "INSERT INTO orders.refunds(order_id, amount_cents, reason) VALUES (1042, 1, 'other')");
   const drop = await tryQuery(remC, 'DROP TABLE orders.customers');
-  const notAllowed = await tryQuery(remC, "BEGIN; SELECT ops.apply_create_index('op-spike-x','d','jti-x','wf','run','spike','orders',ARRAY['total_cents'],1,'spike'); ROLLBACK");
+  const notAllowed = await tryQuery(remC, "BEGIN; SELECT ops.issue_refund('op-spike-x','d','jti-x','wf','run','spike',1042,9000,'damaged',1,'spike'); ROLLBACK");
   await remC.query('ROLLBACK').catch(() => {});
   const su0 = client('postgres', env.POSTGRES_SUPERUSER_PASSWORD); await su0.connect();
-  await su0.query("DROP INDEX IF EXISTS orders.\"dal_orders_op-spike-1\""); await su0.query("DELETE FROM ops.operation_ledger WHERE operation_id = 'op-spike-1'");
-  const call = (digest: string, cols: string, attempt: number) =>
-    tryQuery(remC, `SELECT ops.apply_create_index('op-spike-1','${digest}','jti-1','wf','run','spike','orders',ARRAY[${cols}],${attempt},'spike') AS r`);
-  const allowed = await call('digest-1', "'customer_id','created_at'", 1);           // autocommit: committed
+  const cleanSpike = async () => { await su0.query("DELETE FROM orders.refunds WHERE operation_id LIKE 'op-spike-%'"); await su0.query("DELETE FROM ops.operation_ledger WHERE operation_id LIKE 'op-spike-%'"); };
+  await cleanSpike();
+  const call = (digest: string, amount: number, attempt: number) =>
+    tryQuery(remC, `SELECT ops.issue_refund('op-spike-1','${digest}','jti-1','wf','run','spike',1042,${amount},'damaged',${attempt},'spike') AS r`);
+  const allowed = await call('digest-1', 1000, 1);                                     // autocommit: committed
   const ledger = await su0.query("SELECT db_user, attempt FROM ops.operation_ledger WHERE operation_id = 'op-spike-1'");
-  const again = await call('digest-1', "'customer_id','created_at'", 2);              // retry of the same operation
-  const conflict = await call('digest-OTHER', "'status'", 3);                          // same id, different operation
+  const again = await call('digest-1', 1000, 2);                                       // retry of the same operation
+  const conflict = await call('digest-OTHER', 2000, 3);                                // same id, different operation
   const ledgerSelect = await tryQuery(remC, 'SELECT count(*) FROM ops.operation_ledger');
   await remC.query('BEGIN');
-  await tryQuery(remC, "SELECT ops.apply_create_index('op-spike-2','d2','jti-2','wf','run','spike','customers',ARRAY['region'],1,'spike')");
+  await tryQuery(remC, "SELECT ops.issue_refund('op-spike-2','d2','jti-2','wf','run','spike',1077,500,'other',1,'spike')");
   await remC.query('ROLLBACK');
-  const after = await su0.query("SELECT (SELECT count(*)::int FROM pg_indexes WHERE schemaname='orders' AND indexname LIKE 'dal_%') AS idx, (SELECT count(*)::int FROM ops.operation_ledger) AS ledger");
+  const after = await su0.query("SELECT (SELECT count(*)::int FROM orders.refunds WHERE operation_id LIKE 'op-spike-%') AS refunds, (SELECT count(*)::int FROM ops.operation_ledger WHERE operation_id LIKE 'op-spike-%') AS ledger");
   await remC.end();
-  await su0.query("DROP INDEX IF EXISTS orders.\"dal_orders_op-spike-1\""); await su0.query("DELETE FROM ops.operation_ledger WHERE operation_id = 'op-spike-1'");
+  await cleanSpike();
   await su0.end();
   const dbUser = ledger.rows[0]?.db_user;
-  record({ id: 'S5', title: 'Remediation credentials: only the allow-listed function can change the schema',
-    expected: 'direct CREATE INDEX and DROP TABLE denied; non-allow-listed column rejected; allow-listed index and ledger row committed together; retry returns duplicate; same id with a different digest rejected; rolled-back call leaves neither index nor ledger row',
-    observed: JSON.stringify({ directCreateIndex: directIdx.ok || directIdx.code, dropTable: drop.ok || drop.code,
-      notAllowListed: notAllowed.ok || (notAllowed as any).message, allowed: allowed.ok ? (allowed.rows as any)[0].r : allowed,
+  record({ id: 'S5', title: 'Remediation credentials: only the refund function can write',
+    expected: 'direct INSERT into refunds and DROP TABLE denied; refund above the refundable amount rejected; refund and ledger row committed together; retry returns duplicate; same id with a different digest rejected; rolled-back call leaves neither refund nor ledger row',
+    observed: JSON.stringify({ directInsert: directIdx.ok || directIdx.code, dropTable: drop.ok || drop.code,
+      outsidePolicy: notAllowed.ok || (notAllowed as any).message, allowed: allowed.ok ? (allowed.rows as any)[0].r : allowed,
       ledgerDbUserIsDynamicUser: dbUser === rem.username, retryDuplicate: again.ok ? (again.rows as any)[0].r.duplicate : again,
       conflict: conflict.ok || (conflict as any).message, remediatorCanSelectLedger: ledgerSelect.ok,
       afterRollback: after.rows[0] }),
     pass: !directIdx.ok && !drop.ok && !notAllowed.ok && allowed.ok && dbUser === rem.username
-      && again.ok && (again.rows as any)[0].r.duplicate === true && !conflict.ok && after.rows[0].idx === 1 && after.rows[0].ledger === 1 });
+      && again.ok && (again.rows as any)[0].r.duplicate === true && !conflict.ok && after.rows[0].refunds === 1 && after.rows[0].ledger === 1 });
   await vault('sys/leases/revoke', { token: remToken, body: { lease_id: rem.leaseId, sync: true }, method: 'PUT' });
   await vault('sys/leases/revoke', { token: inspectToken, body: { lease_id: ro.leaseId, sync: true }, method: 'PUT' });
 
@@ -196,18 +197,33 @@ async function main() {
   }
   await su.end();
 
-  // ---- Baseline performance problem -------------------------------------------
-  const t = await identityToken('mcp-inspect');
-  const c = await creds(t, 'orders-readonly') as any;
+  // ---- Refund policy enforced by the database function, not only by the MCP server ----
+  const t = await identityToken('mcp-remediate');
+  const c = await creds(t, 'orders-remediate') as any;
   const conn = client(c.username, c.password); await conn.connect();
-  const plan = await conn.query("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT order_id, status, total_cents, created_at FROM orders.orders WHERE customer_id = 4242 ORDER BY created_at DESC LIMIT 20");
+  const attempt = async (id: string, order: number, amount: number) => {
+    const r = await tryQuery(conn, `BEGIN; SELECT ops.issue_refund('op-spike-p-${id}','d','jti','wf','run','spike',${order},${amount},'damaged',1,'spike'); ROLLBACK`);
+    await conn.query('ROLLBACK').catch(() => {});
+    return r;
+  };
+  const suQ = client('postgres', env.POSTGRES_SUPERUSER_PASSWORD); await suQ.connect();
+  const undelivered = (await suQ.query("SELECT order_id::int FROM orders.orders WHERE status <> 'delivered' ORDER BY order_id LIMIT 1")).rows[0].order_id as number;
+  await suQ.end();
+  const overRefundable = await attempt('a', 1042, 9000);       // order total is 8999
+  const overLimit = await attempt('b', 1077, 50001);           // above the per-refund limit, and above the total
+  const notDelivered = await attempt('c', undelivered, 100);
+  const zero = await attempt('d', 1042, 0);
+  await conn.query('ROLLBACK').catch(() => {});
   await conn.end();
   await vault('sys/leases/revoke', { token: t, body: { lease_id: c.leaseId, sync: true }, method: 'PUT' });
-  const p = plan.rows[0]['QUERY PLAN'][0];
-  const nodeTypes: string[] = []; (function walk(n: any) { nodeTypes.push(n['Node Type']); (n.Plans ?? []).forEach(walk); })(p.Plan);
-  record({ id: 'S9', title: 'Baseline: the orders-by-customer query has no supporting index',
-    expected: 'plan contains a sequential scan on orders', observed: `nodes=${nodeTypes.join(' > ')}; execution ${p['Execution Time']} ms`,
-    pass: nodeTypes.some((n) => n.includes('Seq Scan')), data: { executionMs: p['Execution Time'], planningMs: p['Planning Time'], nodeTypes } });
+  const su1 = client('postgres', env.POSTGRES_SUPERUSER_PASSWORD); await su1.connect();
+  const left = (await su1.query("SELECT count(*)::int AS n FROM orders.refunds WHERE operation_id LIKE 'op-spike-p-%'")).rows[0].n;
+  await su1.end();
+  const msg = (r: any) => (r.ok ? 'accepted' : String(r.message ?? r.code));
+  record({ id: 'S9', title: 'Refund policy is enforced inside ops.issue_refund',
+    expected: 'refund above the refundable amount, above the limit, on an order that is not delivered, or of zero is refused; nothing written',
+    observed: JSON.stringify({ overRefundable: msg(overRefundable), overLimit: msg(overLimit), notDelivered: msg(notDelivered), zero: msg(zero), refundsWritten: left }),
+    pass: !overRefundable.ok && !overLimit.ok && !notDelivered.ok && !zero.ok && left === 0 });
 
   const dir = new URL('../docs/experiments/phase-1-spikes/evidence/', import.meta.url);
   mkdirSync(dir, { recursive: true });

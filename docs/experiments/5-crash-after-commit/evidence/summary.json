@@ -1,18 +1,18 @@
 {
   "experiment": 5,
-  "started": "2026-12-17T09:54:41.704Z",
-  "finished": "2026-12-17T09:56:04.243Z",
+  "started": "2026-12-18T10:22:33.891Z",
+  "finished": "2026-12-18T10:23:47.370Z",
   "checks": [
     {
       "name": "A: the change was committed before the crash",
       "pass": true,
       "observed": {
         "ledgerAtCrash": 1,
-        "indexesAtCrash": 1
+        "refundsAtCrash": 1
       }
     },
     {
-      "name": "A: Temporal retried applyRemediation after the crash",
+      "name": "A: Temporal retried issueRefund after the crash",
       "pass": true,
       "observed": {
         "attempt": 2,
@@ -35,18 +35,21 @@
       }
     },
     {
-      "name": "A: still exactly one ledger row (attempt 1) and one index",
+      "name": "A: still exactly one ledger row (attempt 1) and one refund",
       "pass": true,
       "observed": {
         "ledger": [
           {
-            "operation_id": "ce09278152e1cff5ab83d70d62ee3ade44acac6fbd09da92eb22176f08534cdd",
+            "operation_id": "6b2cfe643fbc20115b2b2a1316e4482188570cc42d5f53d8a2c309d80479e4ca",
             "attempt": 1,
             "approved_by": "bob"
           }
         ],
-        "indexes": [
-          "dal_orders_ce09278152e1"
+        "refunds": [
+          {
+            "refund_id": 49,
+            "amount_cents": 8999
+          }
         ]
       }
     },
@@ -56,9 +59,25 @@
       "observed": 2
     },
     {
-      "name": "A: Workflow completes and verification uses the index",
+      "name": "A: Workflow completes and verification finds exactly one refund",
       "pass": true,
-      "observed": "COMPLETED"
+      "observed": {
+        "stage": "COMPLETED",
+        "verification": {
+          "orderId": 1042,
+          "refundedTotalCents": 8999,
+          "remainingCents": 0,
+          "refundRecorded": true,
+          "refundsForOperation": 1,
+          "lease": {
+            "role": "orders-readonly",
+            "lease_id_hash": "fb8f2b206c8f",
+            "ttl_seconds": 60,
+            "issued_at": "2026-12-18T10:23:08.615Z",
+            "revoked": true
+          }
+        }
+      }
     },
     {
       "name": "A: no credential in Event History",
@@ -90,7 +109,7 @@
       "name": "B: the Workflow read the ledger and reconciled (operation.reconciled)",
       "pass": true,
       "observed": {
-        "operationId": "3500f94fac8dcb5d0f7f8c5008e94e24a16278ab3567b0a0fdbe7a8f7e033def",
+        "operationId": "903839c3e7eb864bfbe9dbaa1e66ff4b488759c7c67152506a29159942a8b601",
         "committedByAttempt": 1,
         "applyFailure": "ApprovalInvalid"
       }
@@ -101,7 +120,7 @@
       "observed": {
         "workflowStage": "COMPLETED",
         "ledgerRows": 1,
-        "indexes": 1
+        "refunds": 1
       }
     },
     {

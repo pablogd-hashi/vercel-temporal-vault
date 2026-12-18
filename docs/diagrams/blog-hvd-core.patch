@@ -1,0 +1,42 @@
+--- hvd-diagram/scripts/hvd/core.py	2026-11-26 09:49:28
++++ hvd-diagram/scripts/hvd/core.py (blog copy)	2026-12-17 18:41:58
+@@ -267,7 +267,7 @@
+         g.children += [Line(self.uid(f"{label}-rule"), [(x, y), (x + w, y)], self.v["tilestroke"], 1),
+                        self._text(f"{label}-text", x, y + 20, label, 14.5, 400, self.v["muted"], "start")]
+ 
+-    def tile(self, name, cx, y, icon, caption=(), size=48, badge=None, stacked=False, caption_color=None):
++    def tile(self, name, cx, y, icon, caption=(), size=48, badge=None, stacked=False, caption_color=None, fill=None, stroke=None):
+         """Icon tile centred on cx with its top at y. Caption lines (1 to 3 words each) sit under it.
+         stacked: two offset tiles behind it, for parallel instances such as subagents."""
+         v = self.v
+@@ -276,8 +276,8 @@
+             for k in (2, 1):
+                 g.children.append(Rect(self.uid(f"{name}-stack-{k}"), cx - size / 2 + 5 * k, y - 5 * k, size, size,
+                                        v["tile"], v["tilestroke"], 1.2, 3, solid=True))
+-        g.children.append(Rect(self.uid(f"{name}-tile"), cx - size / 2, y, size, size, v["tile"],
+-                               v["tilestroke"], 1.2, 3, solid=True))
++        g.children.append(Rect(self.uid(f"{name}-tile"), cx - size / 2, y, size, size, fill or v["tile"],
++                               stroke or fill or v["tilestroke"], 1.2, 3, solid=True))
+         isz = 24 if size >= 44 else 20
+         g.children.append(self._icon(name, icon, cx - isz / 2, y + (size - isz) / 2, isz, v["icon"]))
+         caption = [caption] if isinstance(caption, str) else list(caption)
+@@ -324,15 +324,15 @@
+         g.children.append(Rect(self.uid(f"{name}-label-bg"), x + 10, y - 9, lw + 12, 18, v["bg"], "none", 0, 0))
+         g.children.append(self._text(f"{name}-label", x + 16, y, label, 13.5, 500, v["muted"], "start"))
+ 
+-    def box(self, name, x, y, w, h, label, fill="purple", mono=False):
++    def box(self, name, x, y, w, h, label, fill="purple", mono=False, text=None, stroke=None, size=15):
+         """Solid box with white text. fill: purple for an HCP Terraform workspace, black for a terminal
+         outcome such as a pull request. mono: JetBrains Mono, for identifiers."""
+         v = self.v
+         g = self.group("box", name)
+         lines = [label] if isinstance(label, str) else list(label)
+-        lab = self._text(f"{name}-label", x + w / 2, y + h / 2 - (len(lines) - 1) * 9.5, lines, 15, 500,
+-                         v["ontext"], family=MONO if mono else FONT)
+-        g.children.append(Rect(self.uid(f"{name}-fill"), x, y, w, h, v.get(fill, fill), "none", 0, 2,
++        lab = self._text(f"{name}-label", x + w / 2, y + h / 2 - (len(lines) - 1) * 9.5, lines, size, 500,
++                         v.get(text, text) if text else v["ontext"], family=MONO if mono else FONT)
++        g.children.append(Rect(self.uid(f"{name}-fill"), x, y, w, h, v.get(fill, fill), stroke or "none", 1.2 if stroke else 0, 2,
+                                label=lab, solid=True))
+ 
+     def cells(self, name, x, y, w, h, labels, horizontal=False):

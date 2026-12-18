@@ -85,7 +85,7 @@ services:
     ports: ["127.0.0.1:${ORDERSDB_HOST_PORT:-25432}:5432"]
     healthcheck:
       <<: *hc
-      test: ["CMD-SHELL", "pg_isready -U postgres -d ordersdb && psql -U postgres -d ordersdb -tAc \"select count(*) from orders.orders\" | grep -q 2000000"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ordersdb && psql -U postgres -d ordersdb -tAc \"select count(*) from orders.orders\" | grep -qx 2000"]
     networks: [data]
 
   mcp-inspect: &mcp

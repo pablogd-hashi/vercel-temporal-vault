@@ -1,12 +1,12 @@
 {
   "experiment": 1,
-  "started": "2026-12-17T09:20:50.115Z",
-  "finished": "2026-12-17T09:23:14.757Z",
+  "started": "2026-12-18T10:25:19.200Z",
+  "finished": "2026-12-18T10:27:16.513Z",
   "downMs": 10000,
   "workflows": {
-    "A": "dbops-d43c8b45-aaad-41e8-8560-ac031c50647d",
-    "B": "dbops-1fd19f30-1c96-426b-9cd9-6b76c7184dc2",
-    "C": "dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea"
+    "A": "refund-22c3f987-de42-4b06-b432-29b208aa3d6a",
+    "B": "refund-6f106054-b51a-4d06-90a4-b47bb9e649d1",
+    "C": "refund-8e1c53a4-63aa-4bca-a89a-d4644bf18d17"
   },
   "pendingAtKill": {
     "A": {
@@ -16,29 +16,29 @@
       "activityId": "3"
     },
     "C": {
-      "type": "applyRemediation",
+      "type": "issueRefund",
       "state": "2",
       "attempt": 1,
-      "activityId": "13"
+      "activityId": "12"
     }
   },
   "timing": {
     "A": {
-      "killToRestartMs": 19103,
-      "restartToReadyMs": 43555,
-      "killToWaitingForApprovalMs": 67229,
-      "killToRetriedAttemptStartMs": 62000,
+      "killToRestartMs": 16554,
+      "restartToReadyMs": 4593,
+      "killToWaitingForApprovalMs": 60216,
+      "killToRetriedAttemptStartMs": 59319,
       "note": "start-to-close timeout 60 s, no heartbeat"
     },
     "B": {
-      "killToRestartMs": 11646,
-      "restartToReadyMs": 5974,
-      "readyToCompletedMs": 2447
+      "killToRestartMs": 11850,
+      "restartToReadyMs": 4589,
+      "readyToCompletedMs": 931
     },
     "C": {
-      "killToRestartMs": 11404,
-      "restartToReadyMs": 5413,
-      "killToRetriedAttemptStartMs": 30252,
+      "killToRestartMs": 11536,
+      "restartToReadyMs": 4631,
+      "killToRetriedAttemptStartMs": 30364,
       "note": "heartbeat timeout 30 s"
     }
   },
@@ -59,10 +59,15 @@
     {
       "name": "A: no MCP request from the killed attempt reached the server",
       "pass": true,
-      "observed": [
-        "tool.invoked wf=dbops-d43c8b45-aaad-41e8-8560-ac031c50647d;act=3;attempt=2",
-        "tool.completed wf=dbops-d43c8b45-aaad-41e8-8560-ac031c50647d;act=3;attempt=2"
-      ]
+      "observed": {
+        "killed": "act=3;attempt=1",
+        "requests": [
+          "tool.invoked wf=refund-22c3f987-de42-4b06-b432-29b208aa3d6a;act=3;attempt=2",
+          "tool.completed wf=refund-22c3f987-de42-4b06-b432-29b208aa3d6a;act=3;attempt=2",
+          "tool.invoked wf=refund-22c3f987-de42-4b06-b432-29b208aa3d6a;act=13;attempt=1",
+          "tool.completed wf=refund-22c3f987-de42-4b06-b432-29b208aa3d6a;act=13;attempt=1"
+        ]
+      }
     },
     {
       "name": "A: query not answered while no Worker ran (Queries need a Worker)",
@@ -98,8 +103,8 @@
       "name": "B: Activities completed before the kill were not run again",
       "pass": true,
       "observed": {
-        "activitiesBeforeKill": 11,
-        "activitiesTotal": 15,
+        "activitiesBeforeKill": 10,
+        "activitiesTotal": 14,
         "retriedBeforeKill": 0
       }
     },
@@ -114,12 +119,12 @@
       "observed": []
     },
     {
-      "name": "C: Workflow completes after the Worker is killed during applyRemediation",
+      "name": "C: Workflow completes after the Worker is killed during issueRefund",
       "pass": true,
       "observed": "COMPLETED"
     },
     {
-      "name": "C: applyRemediation retried after a heartbeat timeout",
+      "name": "C: issueRefund retried after a heartbeat timeout",
       "pass": true,
       "observed": {
         "attempt": 2,
@@ -130,8 +135,8 @@
       "name": "C: only the retried attempt reached the MCP server",
       "pass": true,
       "observed": [
-        "tool.invoked wf=dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea;act=13;attempt=2",
-        "tool.completed wf=dbops-7ba7dcfe-ebef-4c6d-b0ae-ccc16ed3eaea;act=13;attempt=2"
+        "tool.invoked wf=refund-8e1c53a4-63aa-4bca-a89a-d4644bf18d17;act=12;attempt=2",
+        "tool.completed wf=refund-8e1c53a4-63aa-4bca-a89a-d4644bf18d17;act=12;attempt=2"
       ]
     },
     {
@@ -152,8 +157,8 @@
       "name": "every lease issued during the experiment was revoked",
       "pass": true,
       "observed": {
-        "issued": 21,
-        "revoked": 21
+        "issued": 18,
+        "revoked": 18
       }
     }
   ]

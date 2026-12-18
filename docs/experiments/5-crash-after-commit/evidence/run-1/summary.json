@@ -1,18 +1,18 @@
 {
   "experiment": 5,
-  "started": "2026-12-17T09:44:34.769Z",
-  "finished": "2026-12-17T09:45:53.001Z",
+  "started": "2026-12-18T10:28:35.303Z",
+  "finished": "2026-12-18T10:29:59.931Z",
   "checks": [
     {
       "name": "A: the change was committed before the crash",
       "pass": true,
       "observed": {
         "ledgerAtCrash": 1,
-        "indexesAtCrash": 1
+        "refundsAtCrash": 1
       }
     },
     {
-      "name": "A: Temporal retried applyRemediation after the crash",
+      "name": "A: Temporal retried issueRefund after the crash",
       "pass": true,
       "observed": {
         "attempt": 2,
@@ -35,18 +35,21 @@
       }
     },
     {
-      "name": "A: still exactly one ledger row (attempt 1) and one index",
+      "name": "A: still exactly one ledger row (attempt 1) and one refund",
       "pass": true,
       "observed": {
         "ledger": [
           {
-            "operation_id": "ac3f7b0549ded1d3f311d8da961bab1af5449f7de002ba1c3ef0b38a90b64d61",
+            "operation_id": "5090135e1463ca24e9eb872d458c16fa9eb20f6e1ebdffff6dc41eb8a2a611f3",
             "attempt": 1,
             "approved_by": "bob"
           }
         ],
-        "indexes": [
-          "dal_orders_ac3f7b0549de"
+        "refunds": [
+          {
+            "refund_id": 56,
+            "amount_cents": 8999
+          }
         ]
       }
     },
@@ -56,9 +59,25 @@
       "observed": 2
     },
     {
-      "name": "A: Workflow completes and verification uses the index",
+      "name": "A: Workflow completes and verification finds exactly one refund",
       "pass": true,
-      "observed": "COMPLETED"
+      "observed": {
+        "stage": "COMPLETED",
+        "verification": {
+          "orderId": 1042,
+          "refundedTotalCents": 8999,
+          "remainingCents": 0,
+          "refundRecorded": true,
+          "refundsForOperation": 1,
+          "lease": {
+            "role": "orders-readonly",
+            "lease_id_hash": "ba1857dedfce",
+            "ttl_seconds": 60,
+            "issued_at": "2026-12-18T10:29:21.978Z",
+            "revoked": true
+          }
+        }
+      }
     },
     {
       "name": "A: no credential in Event History",
@@ -73,14 +92,22 @@
       }
     },
     {
-      "name": "B: the retry was refused because the grant had expired (not retried further)",
+      "name": "B: the retried apply was refused because the grant had expired, and was not retried further",
       "pass": true,
       "observed": {
-        "error": {
-          "code": "ApprovalInvalid",
-          "message": "apply_remediation: approval expired"
+        "serverEvents": [
+          "operation.committed",
+          "operation.denied ApprovalInvalid"
+        ],
+        "apply": {
+          "attempt": 2,
+          "outcome": "failed"
         }
       }
+    },
+    {
+      "name": "B: the Workflow read the ledger and reconciled (operation.reconciled)",
+      "pass": false
     },
     {
       "name": "B: the Workflow's final state agrees with the database (change exists)",
@@ -88,7 +115,7 @@
       "observed": {
         "workflowStage": "ACCESS_DENIED",
         "ledgerRows": 1,
-        "indexes": 1
+        "refunds": 1
       }
     },
     {

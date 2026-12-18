@@ -1,0 +1,43 @@
+# Blog figure: removing a Vault policy line versus revoking leases, between two attempts of the remediation activity.
+# Source: docs/experiments/6-revoke-between-attempts (cases A and B). Built with the patched hvd-diagram copy.
+figure:
+  stem: blog-lease-vs-policy
+  title: 'Revoking a lease is not removing a permission'
+  alt: >-
+    Two rows. Top row: attempt 1 is held, the remediation path is removed from the remediate server's Vault policy,
+    attempt 2 asks Vault for a credential and gets 403, the workflow reads the ledger and finds no record, and the run
+    ends in ACCESS_DENIED. Bottom row: attempt 1's CREATE INDEX is waiting on a lock, every remediation lease is
+    revoked, the revocation statements terminate the session and the index build rolls back, the retry gets a new
+    lease because the policy still allows it, and the change is applied.
+  width: 1600
+  height: 470
+elements:
+- header: {x: 40, w: 1520, label: Between two attempts of the remediation activity}
+
+- tile: {name: row-policy, cx: 64, y: 128, size: 40, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C'}
+- text: {name: row-policy-label, x: 100, y: 139, s: Remove the, size: 15, weight: 500}
+- text: {name: row-policy-label2, x: 100, y: 159, s: policy line, size: 15, weight: 500}
+- conn: {name: a12, pts: [[510, 148], [550, 148]], start: false, from: a1, to: a2}
+- conn: {name: a23, pts: [[760, 148], [800, 148]], start: false, from: a2, to: a3}
+- conn: {name: a34, pts: [[1010, 148], [1050, 148]], start: false, from: a3, to: a4}
+- conn: {name: a45, pts: [[1260, 148], [1300, 148]], start: false, from: a4, to: a5}
+- box: {name: a1, x: 300, y: 120, w: 210, h: 56, fill: '#FFFFFF', stroke: '#9AA0AA', text: '#14161A', size: 14, label: [Attempt 1, held]}
+- box: {name: a2, x: 550, y: 120, w: 210, h: 56, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: [Remediation path, removed from policy]}
+- box: {name: a3, x: 800, y: 120, w: 210, h: 56, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: [Attempt 2 asks for, 'a credential: 403']}
+- box: {name: a4, x: 1050, y: 120, w: 210, h: 56, fill: '#336791', size: 14, label: [Ledger read, no record]}
+- box: {name: a5, x: 1300, y: 120, w: 210, h: 56, fill: black, size: 14, mono: true, label: ACCESS_DENIED}
+
+- tile: {name: row-lease, cx: 64, y: 288, size: 40, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C'}
+- text: {name: row-lease-label, x: 100, y: 299, s: Revoke the, size: 15, weight: 500}
+- text: {name: row-lease-label2, x: 100, y: 319, s: leases, size: 15, weight: 500}
+- conn: {name: b12, pts: [[510, 308], [550, 308]], start: false, from: b1, to: b2}
+- conn: {name: b23, pts: [[760, 308], [800, 308]], start: false, from: b2, to: b3}
+- conn: {name: b34, pts: [[1010, 308], [1050, 308]], start: false, from: b3, to: b4}
+- conn: {name: b45, pts: [[1260, 308], [1300, 308]], start: false, from: b4, to: b5}
+- box: {name: b1, x: 300, y: 280, w: 210, h: 56, fill: '#FFFFFF', stroke: '#9AA0AA', text: '#14161A', size: 14, label: [Attempt 1 CREATE INDEX, waiting on a lock]}
+- box: {name: b2, x: 550, y: 280, w: 210, h: 56, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: [Every remediation, lease revoked]}
+- box: {name: b3, x: 800, y: 280, w: 210, h: 56, fill: '#336791', size: 14, label: [Session terminated, build rolled back]}
+- box: {name: b4, x: 1050, y: 280, w: 210, h: 56, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: ['Retry gets a new lease:', policy still allows it]}
+- box: {name: b5, x: 1300, y: 280, w: 210, h: 56, fill: '#336791', size: 14, label: [Change applied, seconds later]}
+
+- footer: {x: 40, w: 1520, label: 'A lease ends what one credential is doing. The policy decides whether the identity can get another.', y: 410}

@@ -1,21 +1,18 @@
 {
   "experiment": 2,
-  "started": "2026-12-17T09:27:46.433Z",
-  "finished": "2026-12-17T09:29:41.393Z",
+  "started": "2026-12-18T10:20:12.034Z",
+  "finished": "2026-12-18T10:22:05.539Z",
   "waitMs": 90000,
-  "preExistingVaultRoles": [
-    "fbcfa6eb6999"
-  ],
+  "preExistingVaultRoles": [],
   "workflows": {
-    "A": "dbops-ca83f77b-26ee-413a-9592-b98346c6c04d",
-    "B": "dbops-39193198-5b3d-4367-a13e-c87b63697b80"
+    "A": "refund-7b6f8b76-b0cd-47ea-887a-696bb679661a",
+    "B": "refund-ecdd7a83-8b48-49ad-93c8-2fa7963a4f95"
   },
   "checks": [
     {
       "name": "A: the inspection phase issued credentials (Vault audit)",
       "pass": true,
       "observed": [
-        "orders-readonly",
         "orders-readonly",
         "orders-readonly",
         "orders-readonly",
@@ -26,11 +23,6 @@
       "name": "A: every lease reported to the Workflow had TTL 60 s or less and was revoked",
       "pass": true,
       "observed": [
-        {
-          "role": "orders-readonly",
-          "ttl": 60,
-          "revoked": true
-        },
         {
           "role": "orders-remediate",
           "ttl": 60,
@@ -47,8 +39,8 @@
       "name": "A: approval arrived more than 60 s after the last inspection credential was issued",
       "pass": true,
       "observed": {
-        "lastIssue": "2026-12-17T09:27:47.914203263Z",
-        "approvedAt": "2026-12-17T09:29:18.478Z",
+        "lastIssue": "2026-12-18T10:20:12.710462959Z",
+        "approvedAt": "2026-12-18T10:21:43.840Z",
         "gapSeconds": 91
       }
     },
@@ -58,7 +50,7 @@
       "observed": {
         "newRoles": 0,
         "sessions": 0,
-        "preExistingRoles": 1
+        "preExistingRoles": 0
       }
     },
     {
@@ -72,11 +64,11 @@
       "observed": [
         {
           "role": "orders-remediate",
-          "leaseIdHash": "4cf7b1670e12"
+          "leaseIdHash": "42ffa3f17cfe"
         },
         {
           "role": "orders-readonly",
-          "leaseIdHash": "71b1477646c3"
+          "leaseIdHash": "559a4c7e5418"
         }
       ]
     },
@@ -112,15 +104,15 @@
       "observed": [
         {
           "type": "revalidateAccess",
-          "scheduledAt": "2026-12-17T09:29:24.110008460Z",
+          "scheduledAt": "2026-12-18T10:21:47.399791420Z",
           "attempt": 1,
-          "closedAt": "2026-12-17T09:29:40.383106967Z",
+          "closedAt": "2026-12-18T10:22:03.787663678Z",
           "outcome": "failed"
         }
       ]
     },
     {
-      "name": "B: applyRemediation was never scheduled",
+      "name": "B: issueRefund was never scheduled",
       "pass": true,
       "observed": [
         "inspect-listTools",
@@ -132,8 +124,7 @@
         "inspect-callTool",
         "invokeModel",
         "invokeModel",
-        "measureQuery",
-        "proposeRemediation",
+        "proposeRefund",
         "revalidateAccess"
       ]
     },
@@ -143,7 +134,7 @@
       "observed": 0
     },
     {
-      "name": "B: no ledger row and no index",
+      "name": "B: no ledger row and no refund",
       "pass": true,
       "observed": 0
     },
@@ -156,8 +147,8 @@
       "name": "every lease issued during the experiment was revoked by the MCP server",
       "pass": true,
       "observed": {
-        "issued": 12,
-        "revoked": 12
+        "issued": 10,
+        "revoked": 10
       }
     }
   ]

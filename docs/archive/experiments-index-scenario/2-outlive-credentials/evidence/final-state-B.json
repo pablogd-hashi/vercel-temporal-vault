@@ -1,0 +1,230 @@
+{
+  "stage": "ACCESS_DENIED",
+  "workflowId": "dbops-39193198-5b3d-4367-a13e-c87b63697b80",
+  "runId": "01a28355-b688-7a3e-a535-fd8e9475c62c",
+  "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+  "requestedBy": "alice",
+  "modelId": "agent",
+  "timeline": [
+    {
+      "at": "2026-12-17T09:29:22.328Z",
+      "kind": "workflow.started",
+      "stage": "SUBMITTED",
+      "detail": {
+        "requestedBy": "alice"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:22.328Z",
+      "kind": "stage",
+      "stage": "INSPECTING",
+      "detail": {
+        "stage": "INSPECTING"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:22.957Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "inspect_database",
+        "toolCallId": "mock-10"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.322Z",
+      "kind": "tool.called",
+      "stage": "INSPECTING",
+      "detail": {
+        "tool": "diagnose_query",
+        "toolCallId": "mock-11"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.322Z",
+      "kind": "stage",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "stage": "DIAGNOSING"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.432Z",
+      "kind": "tool.called",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "tool": "propose_remediation",
+        "toolCallId": "mock-12"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.462Z",
+      "kind": "agent.investigation_finished",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "steps": 4
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.492Z",
+      "kind": "agent.diagnosis",
+      "stage": "DIAGNOSING",
+      "detail": {
+        "query_id": "orders_by_customer",
+        "operation": {
+          "type": "create_index",
+          "table": "orders",
+          "columns": [
+            "customer_id",
+            "created_at"
+          ]
+        }
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:23.492Z",
+      "kind": "stage",
+      "stage": "PROPOSING_REMEDIATION",
+      "detail": {
+        "stage": "PROPOSING_REMEDIATION"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:24.034Z",
+      "kind": "proposal.validated",
+      "stage": "PROPOSING_REMEDIATION",
+      "detail": {
+        "operationId": "f5e6a40f613a2ba9b02c4dca9aa4c593ea79923ca7119b9c6f1cdd92a1cd1704",
+        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:24.034Z",
+      "kind": "stage",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "stage": "WAITING_FOR_APPROVAL"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:24.034Z",
+      "kind": "approval.requested",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "operationId": "f5e6a40f613a2ba9b02c4dca9aa4c593ea79923ca7119b9c6f1cdd92a1cd1704"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:24.097Z",
+      "kind": "approval.granted",
+      "stage": "WAITING_FOR_APPROVAL",
+      "detail": {
+        "by": "bob",
+        "jti": "9ed390ab-5639-4f20-b3d2-cc983c044ae3"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:24.097Z",
+      "kind": "stage",
+      "stage": "REVALIDATING_ACCESS",
+      "detail": {
+        "stage": "REVALIDATING_ACCESS"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:40.393Z",
+      "kind": "operation.denied",
+      "stage": "REVALIDATING_ACCESS",
+      "detail": {
+        "stage": "REVALIDATING_ACCESS",
+        "code": "ApprovalInvalid",
+        "message": "revalidate_access: approval expired"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:40.393Z",
+      "kind": "stage",
+      "stage": "ACCESS_DENIED",
+      "detail": {
+        "stage": "ACCESS_DENIED"
+      }
+    },
+    {
+      "at": "2026-12-17T09:29:40.393Z",
+      "kind": "workflow.completed",
+      "stage": "ACCESS_DENIED",
+      "detail": {
+        "stage": "ACCESS_DENIED"
+      }
+    }
+  ],
+  "diagnosis": {
+    "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
+    "root_cause": "Missing composite index on orders(customer_id, created_at).",
+    "evidence": [
+      "Plan shows a parallel sequential scan on orders followed by a sort.",
+      "orders has about two million rows and only a primary key index."
+    ],
+    "query_id": "orders_by_customer",
+    "customer_id": 4242,
+    "proposed_operation": {
+      "type": "create_index",
+      "table": "orders",
+      "columns": [
+        "customer_id",
+        "created_at"
+      ]
+    },
+    "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
+    "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
+  },
+  "baseline": {
+    "query_id": "orders_by_customer",
+    "node_types": [
+      "Limit",
+      "Gather Merge",
+      "Sort",
+      "Seq Scan on orders"
+    ],
+    "uses_index": false,
+    "execution_ms": {
+      "min": 52.442,
+      "median": 59.343,
+      "max": 96.921
+    },
+    "planning_ms": 0.058,
+    "shared_buffers_read": 648,
+    "shared_buffers_hit": 16095,
+    "runs": 5,
+    "lease": {
+      "role": "orders-readonly",
+      "lease_id_hash": "8bafebde8715",
+      "ttl_seconds": 60,
+      "issued_at": "2026-12-17T09:29:23.570Z",
+      "revoked": true
+    }
+  },
+  "proposal": {
+    "operation": {
+      "type": "create_index",
+      "table": "orders",
+      "columns": [
+        "customer_id",
+        "created_at"
+      ]
+    },
+    "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
+    "operationId": "f5e6a40f613a2ba9b02c4dca9aa4c593ea79923ca7119b9c6f1cdd92a1cd1704"
+  },
+  "approval": {
+    "status": "approved",
+    "decidedBy": "bob",
+    "jti": "9ed390ab-5639-4f20-b3d2-cc983c044ae3",
+    "decidedAt": "2026-12-17T09:29:24.097Z",
+    "expiresAt": "2026-12-17T09:29:29.000Z"
+  },
+  "error": {
+    "code": "ApprovalInvalid",
+    "message": "revalidate_access: approval expired"
+  }
+}

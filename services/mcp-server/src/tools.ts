@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { randomUUID } from 'node:crypto';
 import {
-  InspectDatabaseInput, DiagnoseQueryInput, ProposeRemediationInput, VerifyRemediationInput,
+  GetOrderInput, GetCustomerHistoryInput, ProposeRemediationInput,
   ApplyRemediationInput, RevalidateAccessInput, OperationStatusInput, type ToolErrorCode,
 } from '@dal/contracts';
 import { operationDigest, operationId } from '@dal/contracts/digest';
@@ -12,7 +12,7 @@ import { verifyApprovalGrant } from '@dal/security/approval';
 import type { VerifiedCaller } from '@dal/security/jwt';
 import { config } from './config.ts';
 import { withDatabase, openVault } from './credentials.ts';
-import { describeSchema, explain, liveColumns, existingIndexOn } from './sql.ts';
+import { getOrder, customerHistory, checkPolicy } from './sql.ts';
 import { log } from './log.ts';
 
 export interface RequestContext { caller: VerifiedCaller; correlationId: string }
@@ -48,41 +48,30 @@ export function buildServer(ctx: RequestContext): McpServer {
   const db = (requestId: string) => ({ requestId, correlationId: ctx.correlationId });
 
   if (config.mode === 'inspect') {
-    server.registerTool('inspect_database', {
-      description: 'Read-only: list tables, columns, indexes, scan statistics, the remediation allow-list and the query catalogue of the orders schema.',
-      inputSchema: InspectDatabaseInput.shape,
-    }, handler('inspect_database', InspectDatabaseInput, ctx, async (_i, rid) => {
-      const { value, lease } = await withDatabase('orders-readonly', db(rid), describeSchema);
+    server.registerTool('get_order', {
+      description: 'Read-only: an order with its status, total, earlier refunds, the amount still refundable and its support tickets.',
+      inputSchema: GetOrderInput.shape,
+    }, handler('get_order', GetOrderInput, ctx, async (i, rid) => {
+      const { value, lease } = await withDatabase('orders-readonly', db(rid), (c) => getOrder(c, i.order_id));
       return { ...value, lease };
     }));
 
-    server.registerTool('diagnose_query', {
-      description: 'Read-only: run EXPLAIN (ANALYZE, BUFFERS) for a query from the fixed catalogue and summarise the plan and timings.',
-      inputSchema: DiagnoseQueryInput.shape,
-    }, handler('diagnose_query', DiagnoseQueryInput, ctx, async (i, rid) => {
-      const { value, lease } = await withDatabase('orders-readonly', db(rid), (c) => explain(c, i.query_id, i.customer_id, i.runs));
-      return { plan: value, lease };
+    server.registerTool('get_customer_history', {
+      description: "Read-only: a customer's 20 most recent orders and how many of them were refunded.",
+      inputSchema: GetCustomerHistoryInput.shape,
+    }, handler('get_customer_history', GetCustomerHistoryInput, ctx, async (i, rid) => {
+      const { value, lease } = await withDatabase('orders-readonly', db(rid), (c) => customerHistory(c, i.customer_id));
+      return { ...value, lease };
     }));
 
-    server.registerTool('propose_remediation', {
-      description: 'Validate a candidate remediation (create_index on allow-listed columns) and return its canonical form and digest. Does not change the database. Approval is handled outside the agent.',
+    server.registerTool('propose_refund', {
+      description: 'Check a candidate refund against the refund policy and return its canonical form and digest. Does not issue the refund. Approval is handled outside the agent.',
       inputSchema: ProposeRemediationInput.shape,
-    }, handler('propose_remediation', ProposeRemediationInput, ctx, async (i, rid) => {
+    }, handler('propose_refund', ProposeRemediationInput, ctx, async (i, rid) => {
       const op = i.operation;
-      const { value } = await withDatabase('orders-readonly', db(rid), async (c) => ({ allowed: await liveColumns(c), existing: await existingIndexOn(c, op.table, op.columns) }));
-      const notAllowed = op.columns.filter((col: string) => !value.allowed.some((a) => a.table_name === op.table && a.column_name === col));
-      if (notAllowed.length) throw new LabError('NotAllowListed', `columns not in the remediation allow-list: ${notAllowed.join(', ')}`);
-      if (value.existing) throw new LabError('InvalidOperation', `an index with these columns already exists (${value.existing})`);
-      const canonical = { type: op.type, table: op.table, columns: [...op.columns] };
-      return { operation: canonical, digest: operationDigest(canonical), allow_listed: true };
-    }));
-
-    server.registerTool('verify_remediation', {
-      description: 'Read-only: re-run a catalogue query and compare the median execution time with a baseline.',
-      inputSchema: VerifyRemediationInput.shape,
-    }, handler('verify_remediation', VerifyRemediationInput, ctx, async (i, rid) => {
-      const { value, lease } = await withDatabase('orders-readonly', db(rid), (c) => explain(c, i.query_id, i.customer_id, i.runs));
-      return { plan: value, baseline_median_ms: i.baseline_median_ms, speedup: +(i.baseline_median_ms / Math.max(value.execution_ms.median, 0.001)).toFixed(1), improved: value.execution_ms.median < i.baseline_median_ms, lease };
+      await withDatabase('orders-readonly', db(rid), (c) => checkPolicy(c, op));
+      const canonical = { type: op.type, order_id: op.order_id, amount_cents: op.amount_cents, reason: op.reason };
+      return { operation: canonical, digest: operationDigest(canonical), within_policy: true };
     }));
   } else {
     const verifyGrant = (i: any, allowExpired = false) => verifyApprovalGrant(config.approvalPublicKeyB64, i.approval_grant,
@@ -101,29 +90,29 @@ export function buildServer(ctx: RequestContext): McpServer {
       } finally { await vault.revokeSelf(); }
     }));
 
-    server.registerTool('apply_remediation', {
-      description: 'Execute an approved remediation. Requires a valid approval grant bound to this workflow, run and operation. Idempotent by operation ID.',
+    server.registerTool('issue_refund', {
+      description: 'Issue an approved refund. Requires a valid approval grant bound to this workflow, run and operation. Idempotent by operation ID.',
       inputSchema: ApplyRemediationInput.shape,
-    }, handler('apply_remediation', ApplyRemediationInput, ctx, async (i, rid) => {
+    }, handler('issue_refund', ApplyRemediationInput, ctx, async (i, rid) => {
       const claims = await verifyGrant(i);
       const digest = operationDigest(i.operation);
       const opId = operationId(i.workflow_id, digest);
       const { value, lease } = await withDatabase('orders-remediate', db(rid), async (c) => {
         try {
-          const r = await c.query(`SELECT ops.apply_create_index($1,$2,$3,$4,$5,$6,$7,$8::text[],$9,$10) AS r`,
-            [opId, digest, claims.jti, i.workflow_id, i.run_id, claims.sub, i.operation.table, i.operation.columns, i.attempt, ctx.correlationId]);
+          const r = await c.query(`SELECT ops.issue_refund($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) AS r`,
+            [opId, digest, claims.jti, i.workflow_id, i.run_id, claims.sub, i.operation.order_id, i.operation.amount_cents, i.operation.reason, i.attempt, ctx.correlationId]);
           return r.rows[0].r;
         } catch (e: any) {
           if (e.hint === 'OperationConflict') throw new LabError('OperationConflict', e.message);
-          if (e.hint === 'NotAllowListed') throw new LabError('NotAllowListed', e.message);
+          if (e.hint === 'OutsidePolicy') throw new LabError('OutsidePolicy', e.message);
           if (e.hint === 'InvalidOperation') throw new LabError('InvalidOperation', e.message);
           if (e.code === '42501') throw new LabError('AccessDenied', 'database denied the operation', 403);
-          // Concurrent attempt committed first (index name or ledger key taken): report as a duplicate.
-          if (e.code === '23505' || e.code === '42P07') return { duplicate: true, concurrent: true };
+          // Concurrent attempt committed first (ledger key taken): report as a duplicate.
+          if (e.code === '23505') return { duplicate: true, concurrent: true };
           throw e;
         }
       });
-      log.info({ event: value.duplicate ? 'operation.duplicate_prevented' : 'operation.committed', requestId: rid, operationId: opId, approvalJti: claims.jti, attempt: i.attempt, leaseIdHash: lease.lease_id_hash }, 'remediation result');
+      log.info({ event: value.duplicate ? 'operation.duplicate_prevented' : 'operation.committed', requestId: rid, operationId: opId, approvalJti: claims.jti, attempt: i.attempt, leaseIdHash: lease.lease_id_hash }, 'refund result');
       return { operation_id: opId, status: value.duplicate ? 'already_committed' : 'committed', result: value, approved_by: claims.sub, lease };
     }));
 

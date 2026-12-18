@@ -1,0 +1,56 @@
+# Blog figure: workflow lifetime against the lifetime of each credential and authorisation it depends on.
+# Built with a local copy of hvd-diagram patched for vendor-coloured tiles and box text colours.
+# Sources: docs/experiments/2-outlive-credentials, 3-revoke-while-waiting; infrastructure/terraform (60 s DB TTL);
+# Keycloak realm access token lifespan 300 s; approval grant TTL 900 s (packages/security/src/approval.ts).
+figure:
+  stem: blog-lifetimes-full
+  title: 'How long each piece lives'
+  alt: >-
+    Schematic timeline, not to scale, in three phases: inspect, waiting for approval, and apply and verify.
+    The workflow run spans all three. Database credentials from Vault live 60 seconds each and are issued only
+    during inspect and apply, so none is held while waiting. The worker's Keycloak access token lives up to 300
+    seconds and is cached; when the client is disabled during the wait, the cached token is still accepted until it
+    expires. The approval grant is signed when the approver approves and is valid for 15 minutes; when the
+    approver's role is removed after signing, the grant is still accepted.
+  width: 1600
+  height: 560
+elements:
+- header: {x: 300, w: 250, label: Inspect}
+- header: {x: 590, w: 560, label: Waiting for approval}
+- header: {x: 1190, w: 370, label: Apply and verify}
+
+- conn: {name: approved, pts: [[1170, 104], [1170, 470]], dotted: true, start: false, arrow: false, label: approved,
+    at: [1170, 94], label_anchor: middle}
+
+- tile: {name: lane-workflow, cx: 60, y: 130, size: 40, icon: temporal-brand, fill: '#141414'}
+- text: {name: lane-workflow-label, x: 96, y: 141, s: Workflow run, size: 15, weight: 500}
+- text: {name: lane-workflow-sub, x: 96, y: 161, s: Temporal, size: 13, color: muted}
+- box: {name: workflow-run, x: 300, y: 132, w: 1260, h: 36, fill: '#141414', size: 14,
+    label: 'One run, recorded in event history: it waits as long as the approver needs'}
+
+- tile: {name: lane-db, cx: 60, y: 220, size: 40, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C'}
+- text: {name: lane-db-label, x: 96, y: 231, s: DB credentials, size: 15, weight: 500}
+- text: {name: lane-db-sub, x: 96, y: 251, s: Vault, size: 13, color: muted}
+- box: {name: db-1, x: 300, y: 222, w: 72, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 13, label: 60 s}
+- box: {name: db-2, x: 388, y: 222, w: 72, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 13, label: 60 s}
+- box: {name: db-3, x: 476, y: 222, w: 72, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 13, label: 60 s}
+- text: {name: db-wait, x: 870, y: 240, s: No credential held while waiting, size: 14, color: muted, anchor: middle}
+- box: {name: db-4, x: 1190, y: 222, w: 72, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 13, label: 60 s}
+- box: {name: db-5, x: 1278, y: 222, w: 72, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 13, label: 60 s}
+
+- tile: {name: lane-token, cx: 60, y: 310, size: 40, icon: keycloak-brand, fill: '#4D4D4D'}
+- text: {name: lane-token-label, x: 96, y: 321, s: Worker access token, size: 15, weight: 500}
+- text: {name: lane-token-sub, x: 96, y: 341, s: Keycloak, size: 13, color: muted}
+- box: {name: token-1, x: 300, y: 312, w: 250, h: 36, fill: '#4D4D4D', size: 13, label: 'cached, up to 300 s'}
+- box: {name: token-2, x: 880, y: 312, w: 450, h: 36, fill: '#4D4D4D', size: 13, label: 'cached token still accepted until it expires'}
+- conn: {name: client-disabled, pts: [[960, 290], [960, 370]], dotted: true, start: false, arrow: false,
+    label: client disabled, at: [968, 282]}
+
+- tile: {name: lane-grant, cx: 60, y: 400, size: 40, icon: file-text-white, fill: '#7B42BC'}
+- text: {name: lane-grant-label, x: 96, y: 411, s: Approval grant, size: 15, weight: 500}
+- text: {name: lane-grant-sub, x: 96, y: 431, s: Signed by Next.js, size: 13, color: muted}
+- box: {name: grant, x: 1170, y: 402, w: 390, h: 36, fill: '#7B42BC', size: 13, label: 'valid 15 minutes, accepted until expiry'}
+- conn: {name: role-removed, pts: [[1236, 380], [1236, 460]], dotted: true, start: false, arrow: false,
+    label: approver role removed, at: [1244, 470]}
+
+- footer: {x: 40, w: 1520, label: 'Schematic, not to scale. Windows measured in the revoke-while-waiting runs.', y: 510}

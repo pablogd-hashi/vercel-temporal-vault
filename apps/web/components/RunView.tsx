@@ -1,9 +1,9 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import type { DbOpsState } from '@dal/workflows';
+import type { RefundAgentState } from '@dal/workflows';
 import { StageBadge, StagePath } from './Stage';
 
-type View = { live: true; state: DbOpsState } | { live: false; workflowId: string; status: string; stage: string | null; reason: string };
+type View = { live: true; state: RefundAgentState } | { live: false; workflowId: string; status: string; stage: string | null; reason: string };
 const TERMINAL = ['COMPLETED', 'FAILED', 'ACCESS_DENIED', 'REJECTED', 'CANCELLED'];
 const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString('en-GB') : '');
 const short = (h?: string) => (h ? `${h.slice(0, 12)}…` : '');
@@ -49,23 +49,21 @@ export function RunView({ workflowId, me, canApprove, temporalUi }: { workflowId
 
       <div className="grid">
         <div className="card measured">
-          <h2>Measured by the tools</h2>
-          <p className="source">EXPLAIN ANALYZE run by the inspect MCP server with short-lived read-only credentials. Not model output.</p>
-          {s.baseline ? <Plan title="Before" p={s.baseline} /> : <p className="muted">Not measured yet.</p>}
-          {s.verification && <Plan title="After" p={s.verification} extra={`${s.verification.improved ? 'Improved' : 'Not improved'} · ${s.verification.speedup.toFixed(1)}× faster`} />}
+          <h2>Read from the database</h2>
+          <p className="source">Read back by the inspect MCP server with short-lived read-only credentials. Not model output.</p>
+          {s.proposal ? <div className="mono">Refund {money(s.proposal.operation.amount_cents)} on order {s.proposal.operation.order_id} ({s.proposal.operation.reason})</div> : <p className="muted">No proposal yet.</p>}
+          {s.verification && <Refund v={s.verification} />}
         </div>
         <div className="card model">
           <h2>Model output <span className="badge model">untrusted</span></h2>
           <p className="source">Written by the model ({s.modelId}). It can be wrong or manipulated by data it read. Check it against the measurements.</p>
-          {s.diagnosis ? (
+          {s.assessment ? (
             <dl className="kv">
-              <dt>Summary</dt><dd>{s.diagnosis.summary}</dd>
-              <dt>Root cause</dt><dd>{s.diagnosis.root_cause}</dd>
-              <dt>Evidence</dt><dd><ul style={{ margin: 0, paddingLeft: 18 }}>{s.diagnosis.evidence.map((e, i) => <li key={i}>{e}</li>)}</ul></dd>
-              <dt>Expected</dt><dd>{s.diagnosis.expected_improvement}</dd>
-              <dt>Risk</dt><dd>{s.diagnosis.risk}</dd>
+              <dt>Summary</dt><dd>{s.assessment.summary}</dd>
+              <dt>Evidence</dt><dd><ul style={{ margin: 0, paddingLeft: 18 }}>{s.assessment.evidence.map((e, i) => <li key={i}>{e}</li>)}</ul></dd>
+              <dt>Risk</dt><dd>{s.assessment.risk}</dd>
             </dl>
-          ) : <p className="muted">No diagnosis yet.</p>}
+          ) : <p className="muted">No assessment yet.</p>}
         </div>
       </div>
 
@@ -118,18 +116,18 @@ function Header({ id, stage, temporalUi, sub }: { id: string; stage: string | nu
   );
 }
 
-function Plan({ title, p, extra }: { title: string; p: NonNullable<DbOpsState['baseline']>; extra?: string }) {
+export const money = (cents: number) => `£${(cents / 100).toFixed(2)}`;
+
+function Refund({ v }: { v: NonNullable<RefundAgentState['verification']> }) {
   return (
-    <div style={{ marginBottom: 12 }}>
-      <h3>{title} <span className={`badge ${p.uses_index ? 'ok' : 'warn'}`}>{p.uses_index ? 'index scan' : 'no index'}</span></h3>
-      <div className="mono muted">{p.node_types.join(' → ')}</div>
-      <div>Median {p.execution_ms.median} ms (min {p.execution_ms.min}, max {p.execution_ms.max}) over {p.runs} runs</div>
-      {extra && <div><strong>{extra}</strong></div>}
+    <div style={{ marginTop: 12 }}>
+      <h3>After <span className={`badge ${v.refundRecorded ? 'ok' : 'warn'}`}>{v.refundRecorded ? 'refund recorded' : 'refund not found'}</span></h3>
+      <div>Refunded {money(v.refundedTotalCents)} · remaining {money(v.remainingCents)} · refunds for this operation: {v.refundsForOperation}</div>
     </div>
   );
 }
 
-function Approval({ s, me, canApprove, onDone }: { s: DbOpsState; me: string; canApprove: boolean; onDone: () => void }) {
+function Approval({ s, me, canApprove, onDone }: { s: RefundAgentState; me: string; canApprove: boolean; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [reason, setReason] = useState('');
   const [msg, setMsg] = useState<string | null>(null);

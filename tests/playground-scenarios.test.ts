@@ -9,7 +9,7 @@ function view(over: any = {}) {
     workflowId: WF, runId: 'r', status: 'RUNNING', stage: 'WAITING_FOR_APPROVAL', startTime: '2026-12-17T10:00:00.000Z', closeTime: null,
     historyLength: 10, activities: [], events: [], temporalUi: '', live: { ok: false, reason: '' },
     derived: { approvals: [], stages: [{ at: '2026-12-17T10:00:10.000Z', stage: 'WAITING_FOR_APPROVAL' }] },
-    lab: { available: true, database: { ledgerRows: 0, ledger: [], labIndexes: [] } }, ...over,
+    lab: { available: true, database: { ledgerRows: 0, ledger: [], refunds: [] } }, ...over,
   } as any;
 }
 const op = (type: string, at: string) => ({ at, component: 'operator', type, title: type, outcome: 'ok', source: 'lab-admin' });
@@ -44,12 +44,12 @@ describe('Scenario 3 outcome: recover execution but deny access', () => {
     expect(verdict(r, /Vault refused/)).toBe('fail');
   });
 
-  it('fails "PostgreSQL not modified" when a ledger row or lab index exists', () => {
-    const r = assess(view({ status: 'COMPLETED', lab: { available: true, database: { ledgerRows: 1, ledger: [], labIndexes: ['dal_orders_x'] } } }));
-    expect(verdict(r, /PostgreSQL/)).toBe('fail');
+  it('fails "No refund was issued" when a ledger row or refund exists', () => {
+    const r = assess(view({ status: 'COMPLETED', lab: { available: true, database: { ledgerRows: 1, ledger: [], refunds: [{ order_id: 1042, amount_cents: 8999 }] } } }));
+    expect(verdict(r, /No refund was issued/)).toBe('fail');
   });
 
-  it('fails "no remediation credential" when the MCP log shows one', () => {
+  it('fails "no refund credential" when the MCP log shows one', () => {
     const r = assess(view({ status: 'COMPLETED', events: [{ at: '2026-12-17T10:03:06.000Z', component: 'mcp-remediate', type: 'credential.issued', title: '', source: 'mcp-log', detail: { dbRole: 'orders-remediate' } }] }));
     expect(verdict(r, /credential/)).toBe('fail');
   });
@@ -57,6 +57,6 @@ describe('Scenario 3 outcome: recover execution but deny access', () => {
   it('is inconclusive without lab mode for claims that need infrastructure evidence', () => {
     const r = assess(view({ status: 'COMPLETED', lab: { available: false, reason: 'off' } }));
     expect(verdict(r, /credential/)).toBe('inconclusive');
-    expect(verdict(r, /PostgreSQL/)).toBe('inconclusive');
+    expect(verdict(r, /No refund was issued/)).toBe('inconclusive');
   });
 });

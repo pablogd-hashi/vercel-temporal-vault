@@ -1,0 +1,31 @@
+# Blog figure: the Vault Transit payload codec and what happened when Vault refused it.
+# Source: packages/security/src/codec.ts, docs/experiments/7-payload-codec (case A). Built with the patched hvd-diagram copy.
+figure:
+  stem: blog-codec-dependency
+  title: 'Vault on the payload path'
+  alt: >-
+    Left: the worker and the Next.js app both call Vault Transit to encrypt and decrypt payloads with one key, and
+    send only ciphertext to the Temporal service. Right: when the codec policy denied encryption, the activity result
+    could not be encoded, the failure could not be encoded either, the worker exited after two seconds, a supervisor
+    restarted it, the lost activity timed out and was retried once access returned, and the workflow completed with
+    one ledger row.
+  width: 1600
+  height: 560
+elements:
+- header: {x: 40, w: 1000, label: With the codec enabled}
+- header: {x: 1140, w: 420, label: When Vault refused the codec}
+- conn: {name: worker-vault, pts: [[300, 300], [300, 154], [576, 154]], label: 'encrypt, decrypt', at: [438, 140],
+    label_anchor: middle, from: worker, to: vault}
+- conn: {name: web-vault, pts: [[276, 464], [200, 464], [200, 100], [600, 100], [600, 130]], start: true, from: web, to: vault}
+- conn: {name: worker-temporal, pts: [[324, 324], [800, 324]], label: 'vault:v1:… ciphertext', at: [560, 310],
+    label_anchor: middle, mono: true, from: worker, to: temporal}
+- conn: {name: web-temporal, pts: [[324, 464], [800, 464]], label: 'reads a run, decodes', at: [560, 450],
+    label_anchor: middle, from: web, to: temporal}
+- tile: {name: vault, cx: 600, y: 130, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C', caption: [Vault Transit, one key]}
+- tile: {name: worker, cx: 300, y: 300, icon: robot, caption: Worker}
+- tile: {name: web, cx: 300, y: 440, icon: vercel-brand, fill: '#000000', caption: Next.js app}
+- box: {name: temporal, x: 800, y: 290, w: 220, h: 210, fill: '#141414', size: 15, label: [Temporal service, stores ciphertext]}
+- cells: {name: refusal, x: 1140, y: 96, w: 420, h: 52, labels: ['Codec policy denies encrypt', 'Activity result cannot be encoded',
+    'Failure cannot be encoded either', 'Worker process exits after 2 s', 'Supervisor restarts the worker',
+    'Lost activity times out and is retried', 'Workflow completes, one ledger row']}
+- footer: {x: 40, w: 1520, label: 'Any task that encodes or decodes a payload needs Vault. Only a 30 s refusal was tested.', y: 516}

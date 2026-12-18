@@ -3,13 +3,13 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { WorkflowNotFoundError } from '@temporalio/client';
 import { signApprovalGrant } from '@dal/security/approval';
-import type { DbOpsState } from '@dal/workflows';
+import type { RefundAgentState } from '@dal/workflows';
 import { temporal } from './temporal';
 import { config } from './config';
 import { proposalFromHistory } from './execution';
 
 export const TASK_QUEUE = 'dbops';
-const ID = /^dbops-[0-9a-f-]{36}$/;
+const ID = /^(refund|dbops)-[0-9a-f-]{36}$/;
 export const validId = (id: string) => ID.test(id);
 
 /** Defence in depth: refuse to send anything credential-shaped to the browser. */
@@ -24,7 +24,7 @@ export type RunSummary = { workflowId: string; status: string; stage: string | n
 export async function listRuns(limit = 20): Promise<RunSummary[]> {
   const c = await temporal();
   const out: RunSummary[] = [];
-  for await (const w of c.workflow.list({ query: "WorkflowType = 'dbOpsAgentWorkflow'" })) {
+  for await (const w of c.workflow.list({ query: "WorkflowType = 'refundAgentWorkflow'" })) {
     const stage = (w.searchAttributes?.DbOpsStage as string[] | undefined)?.[0] ?? null;
     out.push({ workflowId: w.workflowId, status: w.status.name, stage, startTime: w.startTime.toISOString() });
     if (out.length >= limit) break;
@@ -34,12 +34,12 @@ export async function listRuns(limit = 20): Promise<RunSummary[]> {
 
 export async function startRun(request: string, requestedBy: string) {
   const c = await temporal();
-  const workflowId = `dbops-${randomUUID()}`;
-  await c.workflow.start('dbOpsAgentWorkflow', { taskQueue: TASK_QUEUE, workflowId, args: [{ request, requestedBy }] });
+  const workflowId = `refund-${randomUUID()}`;
+  await c.workflow.start('refundAgentWorkflow', { taskQueue: TASK_QUEUE, workflowId, args: [{ request, requestedBy }] });
   return workflowId;
 }
 
-export type RunView = { live: true; state: DbOpsState } | { live: false; workflowId: string; status: string; stage: string | null; reason: string };
+export type RunView = { live: true; state: RefundAgentState } | { live: false; workflowId: string; status: string; stage: string | null; reason: string };
 
 /** Live state needs a Worker (Queries run Workflow code). If none answers, fall back to visibility data. */
 export async function readRun(workflowId: string): Promise<RunView | undefined> {
@@ -48,11 +48,11 @@ export async function readRun(workflowId: string): Promise<RunView | undefined> 
   try { desc = await h.describe(); } catch (e) { if (e instanceof WorkflowNotFoundError) return undefined; throw e; }
   // A closed Workflow returns its final state as its result, which Temporal serves without a Worker.
   if (desc.status.name === 'COMPLETED') {
-    try { return { live: true, state: await h.result() as DbOpsState }; } catch { /* fall through to the query */ }
+    try { return { live: true, state: await h.result() as RefundAgentState }; } catch { /* fall through to the query */ }
   }
   try {
     const state = await Promise.race([
-      h.query<DbOpsState>('getState'),
+      h.query<RefundAgentState>('getState'),
       new Promise<never>((_, rej) => setTimeout(() => rej(new Error('query timed out')), 4000)),
     ]);
     return { live: true, state };
@@ -69,7 +69,7 @@ export class RunError extends Error { constructor(message: string, readonly stat
 export async function approveRun(workflowId: string, approver: string) {
   const view = await readRun(workflowId);
   if (!view) throw new RunError('run not found', 404);
-  let runId: string, requestedBy: string | undefined, proposal: DbOpsState['proposal'];
+  let runId: string, requestedBy: string | undefined, proposal: RefundAgentState['proposal'];
   let source: 'workflow-query' | 'event-history';
   if (view.live) {
     const s = view.state;
@@ -77,7 +77,7 @@ export async function approveRun(workflowId: string, approver: string) {
     ({ runId, requestedBy, proposal } = { runId: s.runId, requestedBy: s.requestedBy, proposal: s.proposal });
     source = 'workflow-query';
   } else {
-    // No Worker answered. The proposal is the recorded result of the proposeRemediation Activity in Event
+    // No Worker answered. The proposal is the recorded result of the proposeRefund Activity in Event
     // History, which Temporal serves without a Worker. The Workflow checks the grant's binding against its
     // own state when a Worker returns, and the remediate server verifies the signature, so nothing here
     // relaxes either check. A Signal sent now is recorded by Temporal and processed on recovery.

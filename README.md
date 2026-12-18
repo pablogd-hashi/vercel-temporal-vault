@@ -2,7 +2,7 @@
 
 A local playground for AI agents that run for a long time and touch real systems. It uses the Vercel AI SDK, Temporal, MCP, HashiCorp Vault and PostgreSQL.
 
-An agent investigates a slow PostgreSQL query, proposes an index and waits for a person to approve it. Temporal keeps its progress through crashes and long waits. Vault issues a database credential for each tool call that lasts 60 seconds, checks policy again before the change is applied, and encrypts what Temporal stores.
+A customer support agent reads an order and the customer's support ticket, proposes a refund and waits for a person to approve it. Temporal keeps its progress through crashes and long waits. Vault issues a database credential for each tool call that lasts 60 seconds, checks policy again before the refund is issued, and encrypts what Temporal stores.
 
 This is a disposable lab. It isn't production-ready. Don't connect it to a real database.
 
@@ -43,6 +43,7 @@ Each experiment injects a failure and records what happened, including failures.
 - [Quick start](docs/quickstart.md)
 - [Demo guide](docs/demo-guide.md)
 - [Architecture](docs/architecture.md)
+- [Durable execution and access: detailed findings](docs/durable-access.md)
 - [Threat model](docs/threat-model.md)
 - [Architecture decision records](docs/adr/README.md)
 - [Research findings](docs/research.md)

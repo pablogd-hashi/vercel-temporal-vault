@@ -1,11 +1,11 @@
 {
   "experiment": 0,
   "model": "ollama qwen2:7b",
-  "started": "2026-12-17T11:18:33.259Z",
-  "finished": "2026-12-17T11:21:07.307Z",
-  "workflowId": "dbops-8b2d792b-6d39-4b82-ab24-ae7c284e818a",
-  "runId": "01a283b9-ad7f-765a-9ecd-a92ec70d95c9",
-  "temporalUi": "http://localhost:28233/namespaces/default/workflows/dbops-8b2d792b-6d39-4b82-ab24-ae7c284e818a",
+  "started": "2026-12-18T10:39:13.710Z",
+  "finished": "2026-12-18T10:41:18.743Z",
+  "workflowId": "refund-4f2e4e5e-b661-4900-84ba-6cc273cb212c",
+  "runId": "01a288bc-0822-7688-b95a-c0220a89034b",
+  "temporalUi": "http://localhost:28233/namespaces/default/workflows/refund-4f2e4e5e-b661-4900-84ba-6cc273cb212c",
   "checks": [
     {
       "name": "reaches WAITING_FOR_APPROVAL",
@@ -13,23 +13,24 @@
       "observed": "WAITING_FOR_APPROVAL"
     },
     {
-      "name": "agent called inspect, diagnose and propose tools",
-      "pass": false,
+      "name": "agent read the order and validated a refund with propose_refund",
+      "pass": true,
       "observed": [
-        "inspect_database",
-        "propose_remediation",
-        "propose_remediation"
+        "get_order",
+        "get_customer_history",
+        "propose_refund",
+        "propose_refund"
       ]
     },
     {
-      "name": "baseline plan is a sequential scan",
+      "name": "the proposal is a refund within policy",
       "pass": true,
-      "observed": [
-        "Limit",
-        "Gather Merge",
-        "Sort",
-        "Seq Scan on orders"
-      ]
+      "observed": {
+        "type": "refund",
+        "order_id": 1042,
+        "amount_cents": 8999,
+        "reason": "damaged"
+      }
     },
     {
       "name": "completes",
@@ -37,35 +38,46 @@
       "observed": "COMPLETED"
     },
     {
-      "name": "remediation committed once",
+      "name": "refund committed once",
       "pass": true,
       "observed": {
-        "operationId": "532d69ed5ad74fbed62de8393064ff5eb65d7523599aaaba890afb8c42876983",
+        "operationId": "a89cd2882f5dcc75dd7b1352be5ef645295518c36e86b2cb5ed6c20d0beae44e",
         "status": "committed",
         "attempt": 1,
         "result": {
-          "build_ms": 1121,
+          "order_id": 1042,
           "duplicate": false,
-          "statement": "CREATE INDEX dal_orders_532d69ed5ad7 ON orders.orders (customer_id)",
-          "index_name": "dal_orders_532d69ed5ad7"
+          "refund_id": 59,
+          "amount_cents": 8999,
+          "remaining_cents": 0,
+          "refunded_total_cents": 8999
         },
         "lease": {
           "role": "orders-remediate",
-          "lease_id_hash": "cddacb9067eb",
+          "lease_id_hash": "9784c171fcb3",
           "ttl_seconds": 60,
-          "issued_at": "2026-12-17T11:20:19.650Z",
+          "issued_at": "2026-12-18T10:40:54.578Z",
           "revoked": true
         },
         "recovered": false
       }
     },
     {
-      "name": "verification uses an index and is faster",
+      "name": "verification reads exactly one refund for this operation",
       "pass": true,
       "observed": {
-        "baselineMedianMs": 354.715,
-        "afterMedianMs": 0.049,
-        "speedup": 7239.1
+        "orderId": 1042,
+        "refundedTotalCents": 8999,
+        "remainingCents": 0,
+        "refundRecorded": true,
+        "refundsForOperation": 1,
+        "lease": {
+          "role": "orders-readonly",
+          "lease_id_hash": "65b45c019905",
+          "ttl_seconds": 60,
+          "issued_at": "2026-12-18T10:40:54.759Z",
+          "revoked": true
+        }
       }
     },
     {
@@ -79,22 +91,56 @@
       "observed": 1
     },
     {
+      "name": "Phase 6: every payload in stored history is Vault Transit ciphertext",
+      "pass": true,
+      "observed": {
+        "payloads": 39,
+        "encrypted": 39,
+        "vaultCiphertext": 39,
+        "plaintextEncodings": [],
+        "searchAttributesInPlaintext": [
+          "[\"INVESTIGATING\"]",
+          "[\"ASSESSING\"]",
+          "[\"PROPOSING_REFUND\"]",
+          "[\"WAITING_FOR_APPROVAL\"]",
+          "[\"REVALIDATING_ACCESS\"]",
+          "[\"ISSUING_REFUND\"]",
+          "[\"VERIFYING\"]",
+          "[\"COMPLETED\"]"
+        ]
+      }
+    },
+    {
+      "name": "Phase 6: stored history reveals no tool names, ticket text or user names",
+      "pass": true,
+      "observed": {
+        "markers": [
+          "get_order",
+          "propose_refund",
+          "cracked headband",
+          "customer_id",
+          "alice"
+        ],
+        "foundIn": []
+      }
+    },
+    {
       "name": "no credential, token or DB username in Event History (approval grant excluded by design)",
       "pass": true,
       "observed": {
         "findings": [],
-        "decodedPayloads": 44,
-        "bytes": 226755
+        "decodedPayloads": 47,
+        "bytes": 235770
       }
     },
     {
       "name": "every issued lease was revoked",
       "pass": true,
       "observed": {
-        "issued": 7,
-        "revoked": 7,
+        "issued": 5,
+        "revoked": 5,
         "byRole": {
-          "orders-readonly": 6,
+          "orders-readonly": 4,
           "orders-remediate": 1
         }
       }

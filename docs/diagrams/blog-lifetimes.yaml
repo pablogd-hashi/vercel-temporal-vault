@@ -1,0 +1,37 @@
+# Blog figure (simplified 18 Dec): workflow lifetime against worker availability and per-call database credentials.
+# The full version with the OAuth token and approval grant windows is blog-lifetimes-full.yaml (docs/durable-access.md).
+# Sources: docs/experiments/1-kill-worker, 2-outlive-credentials, 3-revoke-while-waiting; 60 s DB TTL in infrastructure/terraform.
+figure:
+  stem: blog-lifetimes
+  title: 'The workflow and the credentials it uses'
+  alt: >-
+    Schematic timeline in three phases: inspect, waiting for approval, and refund. The workflow run spans all three.
+    The worker runs during inspect, is stopped during the wait and starts again before the refund. Database credentials
+    from Vault live 60 seconds each and are issued only while a tool call runs, so none is held during the wait.
+  width: 1200
+  height: 380
+elements:
+- header: {x: 250, w: 230, label: Inspect}
+- header: {x: 510, w: 380, label: Waiting for approval}
+- header: {x: 920, w: 240, label: Refund}
+
+- tile: {name: lane-workflow, cx: 60, y: 110, size: 40, icon: temporal-brand, fill: '#141414'}
+- text: {name: lane-workflow-label, x: 96, y: 130, s: Workflow, size: 16, weight: 500}
+- box: {name: workflow-run, x: 250, y: 112, w: 910, h: 36, fill: '#141414', size: 15, label: 'One run, recorded in the event history'}
+
+- tile: {name: lane-worker, cx: 60, y: 190, size: 40, icon: server-white, fill: '#4D4D4D'}
+- text: {name: lane-worker-label, x: 96, y: 210, s: Worker, size: 16, weight: 500}
+- box: {name: worker-1, x: 250, y: 192, w: 330, h: 36, fill: '#4D4D4D', size: 15, label: running}
+- text: {name: worker-down, x: 700, y: 210, s: stopped, size: 15, color: '#B3261E', anchor: middle}
+- box: {name: worker-2, x: 820, y: 192, w: 340, h: 36, fill: '#4D4D4D', size: 15, label: restarted}
+
+- tile: {name: lane-db, cx: 60, y: 270, size: 40, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C'}
+- text: {name: lane-db-label, x: 96, y: 290, s: Credentials, size: 16, weight: 500}
+- box: {name: db-1, x: 250, y: 272, w: 66, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: 60 s}
+- box: {name: db-2, x: 330, y: 272, w: 66, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: 60 s}
+- box: {name: db-3, x: 410, y: 272, w: 66, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: 60 s}
+- text: {name: db-wait, x: 700, y: 290, s: none held, size: 15, color: muted, anchor: middle}
+- box: {name: db-4, x: 920, y: 272, w: 66, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: 60 s}
+- box: {name: db-5, x: 1000, y: 272, w: 66, h: 36, fill: '#FFEC6E', stroke: '#E6CF3C', text: '#000000', size: 14, label: 60 s}
+
+- footer: {x: 40, w: 1120, label: 'Schematic, not to scale. Each credential is issued for one tool call and revoked when it returns.', y: 340}

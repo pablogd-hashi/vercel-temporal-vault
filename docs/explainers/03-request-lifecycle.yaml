@@ -79,19 +79,23 @@ steps:
   - from: mcpr
     to: vault
     label: creds/orders-remediate
+    n: 10
     note: Issued only after every check has passed again.
     ref: "docs/architecture.md:34"
   - from: mcpr
     to: pg
     label: ledger row + CREATE INDEX
+    n: 11
     note: One transaction, keyed by operationId. Lease revoked afterwards.
     ref: "docs/architecture.md:34"
   - from: worker
     to: mcpi
     label: verify_remediation
+    n: 12
     note: Same catalogue query, fresh read-only credentials, compared with the baseline.
     ref: "docs/architecture.md:35"
   - from: worker
     to: temporal
     label: COMPLETED + report
+    n: 13
     ref: "docs/architecture.md:36"

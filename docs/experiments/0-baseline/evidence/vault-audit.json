@@ -1,6 +1,6 @@
 [
   {
-    "time": "2026-12-17T11:33:32.521433596Z",
+    "time": "2026-12-18T10:18:04.643709803Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "codec-web",
@@ -8,7 +8,15 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:32.693675346Z",
+    "time": "2026-12-18T10:18:04.890188428Z",
+    "path": "auth/jwt/login",
+    "operation": "update",
+    "role": "codec-worker",
+    "identity": "jwt-dbops-worker-codec",
+    "error": null
+  },
+  {
+    "time": "2026-12-18T10:18:05.66816122Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-inspect",
@@ -16,16 +24,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:32.70100543Z",
+    "time": "2026-12-18T10:18:05.680500137Z",
     "path": "database/creds/orders-readonly",
     "operation": "read",
     "role": "mcp-inspect",
     "identity": "jwt-mcp-inspect",
     "error": null,
-    "leaseIdHash": "e868546bbdf9"
+    "leaseIdHash": "157eacfbfb0b"
   },
   {
-    "time": "2026-12-17T11:33:32.733936472Z",
+    "time": "2026-12-18T10:18:05.70542022Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-inspect",
@@ -33,7 +41,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:32.812900138Z",
+    "time": "2026-12-18T10:18:05.826778429Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-inspect",
@@ -41,16 +49,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:32.818748805Z",
+    "time": "2026-12-18T10:18:05.83360697Z",
     "path": "database/creds/orders-readonly",
     "operation": "read",
     "role": "mcp-inspect",
     "identity": "jwt-mcp-inspect",
     "error": null,
-    "leaseIdHash": "f1230d744adf"
+    "leaseIdHash": "37c03694629d"
   },
   {
-    "time": "2026-12-17T11:33:33.006754388Z",
+    "time": "2026-12-18T10:18:05.853346929Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-inspect",
@@ -58,7 +66,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.087639847Z",
+    "time": "2026-12-18T10:18:05.958436012Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-inspect",
@@ -66,16 +74,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.093631805Z",
+    "time": "2026-12-18T10:18:05.965255679Z",
     "path": "database/creds/orders-readonly",
     "operation": "read",
     "role": "mcp-inspect",
     "identity": "jwt-mcp-inspect",
     "error": null,
-    "leaseIdHash": "22ac61f580ad"
+    "leaseIdHash": "4d65ca727208"
   },
   {
-    "time": "2026-12-17T11:33:33.121974263Z",
+    "time": "2026-12-18T10:18:05.981818429Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-inspect",
@@ -83,7 +91,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.234990138Z",
+    "time": "2026-12-18T10:18:06.156410262Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-inspect",
@@ -91,16 +99,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.240880972Z",
+    "time": "2026-12-18T10:18:06.162508929Z",
     "path": "database/creds/orders-readonly",
     "operation": "read",
     "role": "mcp-inspect",
     "identity": "jwt-mcp-inspect",
     "error": null,
-    "leaseIdHash": "314f0e7d64ac"
+    "leaseIdHash": "72f8b38875d9"
   },
   {
-    "time": "2026-12-17T11:33:33.51404668Z",
+    "time": "2026-12-18T10:18:06.179123845Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-inspect",
@@ -108,32 +116,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.549548347Z",
-    "path": "auth/jwt/login",
-    "operation": "update",
-    "role": "mcp-inspect",
-    "identity": "jwt-mcp-inspect",
-    "error": null
-  },
-  {
-    "time": "2026-12-17T11:33:33.555783472Z",
-    "path": "database/creds/orders-readonly",
-    "operation": "read",
-    "role": "mcp-inspect",
-    "identity": "jwt-mcp-inspect",
-    "error": null,
-    "leaseIdHash": "8f0a4172cf76"
-  },
-  {
-    "time": "2026-12-17T11:33:33.584444555Z",
-    "path": "sys/leases/revoke",
-    "operation": "update",
-    "role": "mcp-inspect",
-    "identity": "jwt-mcp-inspect",
-    "error": null
-  },
-  {
-    "time": "2026-12-17T11:33:33.696984972Z",
+    "time": "2026-12-18T10:18:06.497367471Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-remediate",
@@ -141,7 +124,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.699163722Z",
+    "time": "2026-12-18T10:18:06.501442346Z",
     "path": "sys/capabilities-self",
     "operation": "update",
     "role": "mcp-remediate",
@@ -149,7 +132,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.745046597Z",
+    "time": "2026-12-18T10:18:06.578776012Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-remediate",
@@ -157,16 +140,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:33.751560597Z",
+    "time": "2026-12-18T10:18:06.585422137Z",
     "path": "database/creds/orders-remediate",
     "operation": "read",
     "role": "mcp-remediate",
     "identity": "jwt-mcp-remediate",
     "error": null,
-    "leaseIdHash": "e141874bb8ed"
+    "leaseIdHash": "80ff7c138c10"
   },
   {
-    "time": "2026-12-17T11:33:34.600331166Z",
+    "time": "2026-12-18T10:18:06.610443596Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-remediate",
@@ -174,7 +157,7 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:34.639973416Z",
+    "time": "2026-12-18T10:18:06.656363221Z",
     "path": "auth/jwt/login",
     "operation": "update",
     "role": "mcp-inspect",
@@ -182,16 +165,16 @@
     "error": null
   },
   {
-    "time": "2026-12-17T11:33:34.645726416Z",
+    "time": "2026-12-18T10:18:06.662632929Z",
     "path": "database/creds/orders-readonly",
     "operation": "read",
     "role": "mcp-inspect",
     "identity": "jwt-mcp-inspect",
     "error": null,
-    "leaseIdHash": "25c458fe300c"
+    "leaseIdHash": "e7da73c77d9d"
   },
   {
-    "time": "2026-12-17T11:33:34.6637595Z",
+    "time": "2026-12-18T10:18:06.679737429Z",
     "path": "sys/leases/revoke",
     "operation": "update",
     "role": "mcp-inspect",

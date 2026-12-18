@@ -1,5 +1,5 @@
 // Experiment 5: crash after commit (docs/experiments/5-crash-after-commit).
-// The Worker kills itself (SIGKILL) after apply_remediation has committed in PostgreSQL and returned,
+// The Worker kills itself (SIGKILL) after issue_refund has committed in PostgreSQL and returned,
 // but before Temporal records the Activity as completed. Temporal retries the Activity.
 //   A. The approval grant is still valid at the retry: expect the duplicate to be detected by operation ID.
 //   B. The approval grant (TTL 20 s) has expired by the retry: the change exists, but the retry is refused.
@@ -15,7 +15,7 @@ const started = new Date().toISOString();
 const evidence: Record<string, unknown> = {};
 const dbFacts = (wf: string) => superuser(async (c) => ({
   ledger: (await c.query('SELECT operation_id, attempt, approved_by FROM ops.operation_ledger WHERE workflow_id = $1', [wf])).rows,
-  indexes: (await c.query("SELECT indexname FROM pg_indexes WHERE schemaname = 'orders' AND indexname LIKE 'dal_%'")).rows.map((r: any) => r.indexname),
+  refunds: (await c.query('SELECT r.refund_id::int, r.amount_cents FROM orders.refunds r JOIN ops.operation_ledger l ON l.operation_id = r.operation_id WHERE l.workflow_id = $1', [wf])).rows,
 }));
 
 async function waitWorkerExit(timeoutMs = 120_000) {
@@ -52,14 +52,14 @@ async function runCase(name: 'A' | 'B', grantTtl: number) {
 // ---------- A ----------
 {
   const r = await runCase('A', 900);
-  const apply = r.acts.find((x) => x.type === 'applyRemediation');
-  check(checks, 'A: the change was committed before the crash', r.atCrash.ledger.length === 1 && r.atCrash.indexes.length === 1, { ledgerAtCrash: r.atCrash.ledger.length, indexesAtCrash: r.atCrash.indexes.length });
-  check(checks, 'A: Temporal retried applyRemediation after the crash', Boolean(apply && apply.attempt > 1), apply && { attempt: apply.attempt, lastFailure: apply.lastFailure });
+  const apply = r.acts.find((x) => x.type === 'issueRefund');
+  check(checks, 'A: the change was committed before the crash', r.atCrash.ledger.length === 1 && r.atCrash.refunds.length === 1, { ledgerAtCrash: r.atCrash.ledger.length, refundsAtCrash: r.atCrash.refunds.length });
+  check(checks, 'A: Temporal retried issueRefund after the crash', Boolean(apply && apply.attempt > 1), apply && { attempt: apply.attempt, lastFailure: apply.lastFailure });
   check(checks, 'A: the retry was recognised as a duplicate (operation.duplicate_prevented)', r.ops.some((e) => e.event === 'operation.duplicate_prevented') && r.done.application?.status === 'already_committed',
     { serverEvents: r.ops.map((e) => `${e.event} attempt=${e.attempt}`), workflowApplication: r.done.application && { status: r.done.application.status, attempt: r.done.application.attempt, recovered: r.done.application.recovered } });
-  check(checks, 'A: still exactly one ledger row (attempt 1) and one index', r.after.ledger.length === 1 && r.after.ledger[0].attempt === 1 && r.after.indexes.length === 1, r.after);
+  check(checks, 'A: still exactly one ledger row (attempt 1) and one refund', r.after.ledger.length === 1 && r.after.ledger[0].attempt === 1 && r.after.refunds.length === 1, r.after);
   check(checks, 'A: the retry obtained its own remediation credential', r.remediateLeases === 2, r.remediateLeases);
-  check(checks, 'A: Workflow completes and verification uses the index', r.done.stage === 'COMPLETED' && Boolean(r.done.verification?.uses_index), r.done.stage);
+  check(checks, 'A: Workflow completes and verification finds exactly one refund', r.done.stage === 'COMPLETED' && r.done.verification?.refundsForOperation === 1, { stage: r.done.stage, verification: r.done.verification });
   check(checks, 'A: no credential in Event History', scanHistory(r.hist, [r.grant]).findings.length === 0, 'scanned');
 }
 
@@ -67,17 +67,17 @@ async function runCase(name: 'A' | 'B', grantTtl: number) {
 {
   const r = await runCase('B', 20);
   const reportedStage = r.done.stage;
-  const changeExists = r.after.ledger.length === 1 && r.after.indexes.length === 1;
+  const changeExists = r.after.ledger.length === 1 && r.after.refunds.length === 1;
   check(checks, 'B: the change was committed before the crash', r.atCrash.ledger.length === 1, { ledgerAtCrash: r.atCrash.ledger.length });
   const reconciled = r.done.timeline.find((e) => e.kind === 'operation.reconciled');
-  const applyB = r.acts.find((x) => x.type === 'applyRemediation');
+  const applyB = r.acts.find((x) => x.type === 'issueRefund');
   check(checks, 'B: the retried apply was refused because the grant had expired, and was not retried further',
     r.ops.some((e) => e.event === 'operation.denied' && e.code === 'ApprovalInvalid') && applyB?.outcome === 'failed' && applyB?.attempt === 2,
     { serverEvents: r.ops.map((e) => `${e.event}${e.code ? ' ' + e.code : ''}`), apply: applyB && { attempt: applyB.attempt, outcome: applyB.outcome } });
   check(checks, 'B: the Workflow read the ledger and reconciled (operation.reconciled)', Boolean(reconciled) && r.acts.some((x) => x.type === 'getOperationStatus' && x.outcome === 'completed'),
     reconciled?.detail);
   check(checks, 'B: the Workflow\'s final state agrees with the database (change exists)', !changeExists || reportedStage === 'COMPLETED',
-    { workflowStage: reportedStage, ledgerRows: r.after.ledger.length, indexes: r.after.indexes.length });
+    { workflowStage: reportedStage, ledgerRows: r.after.ledger.length, refunds: r.after.refunds.length });
   check(checks, 'B: no credential in Event History', scanHistory(r.hist, [r.grant]).findings.length === 0, 'scanned');
 }
 

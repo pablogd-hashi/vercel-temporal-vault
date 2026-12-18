@@ -1,0 +1,48 @@
+# Blog figure: the stack and the role of each component.
+# Sources: README.md, docs/architecture.md, ADR 0010 (lab-admin). Built with the patched hvd-diagram copy (blog-hvd-core.patch).
+figure:
+  stem: blog-stack
+  title: 'The stack'
+  alt: >-
+    The Next.js app starts and signals a Temporal workflow. The Temporal service hands tasks to the worker, which runs
+    the AI SDK agent loop, calls the model (Ollama or a scripted mock) and calls MCP tools. The model can reach only the
+    inspect server; workflow code calls the remediate server after approval. Keycloak issues the worker's OAuth tokens
+    and the MCP servers' JWTs. Each MCP server logs in to Vault, which issues 60-second PostgreSQL credentials, and the
+    servers open one connection per tool call to the sandbox database. Terraform configures Vault and Docker Compose
+    runs the stack. In lab mode a loopback-only lab-admin service injects failures.
+  width: 1600
+  height: 580
+elements:
+- header: {x: 40, w: 220, label: Interface}
+- header: {x: 300, w: 340, label: Durable execution}
+- header: {x: 680, w: 200, label: Tools}
+- header: {x: 920, w: 320, label: Identity and secrets}
+- header: {x: 1280, w: 280, label: Data}
+
+- conn: {name: start, pts: [[174, 144], [356, 144]], label: 'start, signal', at: [265, 130], label_anchor: middle, from: web, to: temporal}
+- conn: {name: tasks, pts: [[404, 144], [536, 144]], label: tasks, at: [470, 130], label_anchor: middle, from: temporal, to: worker}
+- conn: {name: model, pts: [[560, 217], [560, 300]], label: invokeModel, at: [560, 258], mono: true, from: worker, to: model}
+- conn: {name: inspect, pts: [[584, 144], [756, 144]], label: callTool, at: [670, 130], label_anchor: middle, mono: true, from: worker, to: mcpi}
+- conn: {name: remediate, pts: [[584, 160], [700, 160], [700, 324], [756, 324]], label: after approval, at: [700, 282],
+    from: worker, to: mcpr}
+- conn: {name: tokens, pts: [[1080, 120], [1080, 100], [560, 100], [560, 120]], dotted: true, label: OAuth tokens,
+    at: [820, 88], label_anchor: middle, from: keycloak, to: worker}
+- conn: {name: inspect-login, pts: [[804, 160], [900, 160], [900, 324]], arrow: false, from: mcpi}
+- conn: {name: vault-login, pts: [[804, 324], [1056, 324]], label: JWT login, at: [980, 310], label_anchor: middle, from: mcpr, to: vault}
+- conn: {name: jwks, pts: [[1080, 300], [1080, 217]], dotted: true, label: JWKS, at: [1080, 258], from: vault, to: keycloak}
+- conn: {name: creds, pts: [[1104, 324], [1396, 324]], label: 60 s credentials, at: [1250, 310], label_anchor: middle, from: vault, to: postgres}
+- conn: {name: sql, pts: [[780, 397], [780, 420], [1420, 420], [1420, 397]], label: one connection per tool call,
+    at: [1250, 406], label_anchor: middle, from: mcpr, to: postgres}
+
+- tile: {name: web, cx: 150, y: 120, icon: vercel-brand, fill: '#000000', caption: [Next.js app, sign-in and approval]}
+- tile: {name: labadmin, cx: 150, y: 300, icon: wrench, caption: [lab-admin, lab mode only]}
+- tile: {name: temporal, cx: 380, y: 120, icon: temporal-brand, fill: '#141414', caption: [Temporal, event history]}
+- tile: {name: worker, cx: 560, y: 120, icon: robot, caption: [Worker, AI SDK agent loop]}
+- tile: {name: model, cx: 560, y: 300, icon: ollama-brand, caption: [Model, Ollama or mock]}
+- tile: {name: mcpi, cx: 780, y: 120, icon: mcp-brand, fill: '#000000', caption: [MCP inspect, read-only tools]}
+- tile: {name: mcpr, cx: 780, y: 300, icon: mcp-brand, fill: '#000000', caption: [MCP remediate, one apply tool]}
+- tile: {name: keycloak, cx: 1080, y: 120, icon: keycloak-brand, fill: '#4D4D4D', caption: [Keycloak, OAuth and JWTs]}
+- tile: {name: vault, cx: 1080, y: 300, icon: vault-brand, fill: '#FFEC6E', stroke: '#E6CF3C', caption: [Vault, DB creds and Transit]}
+- tile: {name: postgres, cx: 1420, y: 300, icon: postgres-brand, fill: '#336791', caption: [PostgreSQL, sandbox ordersdb]}
+- tile: {name: compose, cx: 380, y: 450, icon: docker-color, caption: [Docker Compose, runs the stack]}
+- tile: {name: terraform, cx: 1080, y: 450, icon: terraform-color, caption: [Terraform, configures Vault]}

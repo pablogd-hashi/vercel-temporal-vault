@@ -1,13 +1,13 @@
 {
   "stage": "COMPLETED",
-  "workflowId": "dbops-ca83f77b-26ee-413a-9592-b98346c6c04d",
-  "runId": "01a28354-4038-720a-b5bf-904f44433c1e",
-  "request": "Investigate why the orders database is experiencing slow queries and propose a remediation.",
+  "workflowId": "refund-7b6f8b76-b0cd-47ea-887a-696bb679661a",
+  "runId": "01a288aa-9bdb-75bb-bc23-29b0c056ff5e",
+  "request": "Customer 77 says order 1042 arrived damaged (support ticket 501). Investigate and propose a refund.",
   "requestedBy": "alice",
   "modelId": "agent",
   "timeline": [
     {
-      "at": "2026-12-17T09:27:46.509Z",
+      "at": "2026-12-18T10:20:12.140Z",
       "kind": "workflow.started",
       "stage": "SUBMITTED",
       "detail": {
@@ -15,91 +15,89 @@
       }
     },
     {
-      "at": "2026-12-17T09:27:46.509Z",
+      "at": "2026-12-18T10:20:12.140Z",
       "kind": "stage",
-      "stage": "INSPECTING",
+      "stage": "INVESTIGATING",
       "detail": {
-        "stage": "INSPECTING"
+        "stage": "INVESTIGATING"
       }
     },
     {
-      "at": "2026-12-17T09:27:46.947Z",
+      "at": "2026-12-18T10:20:12.375Z",
       "kind": "tool.called",
-      "stage": "INSPECTING",
+      "stage": "INVESTIGATING",
       "detail": {
-        "tool": "inspect_database",
-        "toolCallId": "mock-7"
+        "tool": "get_order",
+        "toolCallId": "mock-1"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.253Z",
+      "at": "2026-12-18T10:20:12.480Z",
       "kind": "tool.called",
-      "stage": "INSPECTING",
+      "stage": "INVESTIGATING",
       "detail": {
-        "tool": "diagnose_query",
-        "toolCallId": "mock-8"
+        "tool": "get_customer_history",
+        "toolCallId": "mock-2"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.253Z",
+      "at": "2026-12-18T10:20:12.480Z",
       "kind": "stage",
-      "stage": "DIAGNOSING",
+      "stage": "ASSESSING",
       "detail": {
-        "stage": "DIAGNOSING"
+        "stage": "ASSESSING"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.462Z",
+      "at": "2026-12-18T10:20:12.596Z",
       "kind": "tool.called",
-      "stage": "DIAGNOSING",
+      "stage": "ASSESSING",
       "detail": {
-        "tool": "propose_remediation",
-        "toolCallId": "mock-9"
+        "tool": "propose_refund",
+        "toolCallId": "mock-3"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.502Z",
+      "at": "2026-12-18T10:20:12.630Z",
       "kind": "agent.investigation_finished",
-      "stage": "DIAGNOSING",
+      "stage": "ASSESSING",
       "detail": {
         "steps": 4
       }
     },
     {
-      "at": "2026-12-17T09:27:47.530Z",
-      "kind": "agent.diagnosis",
-      "stage": "DIAGNOSING",
+      "at": "2026-12-18T10:20:12.665Z",
+      "kind": "agent.assessment",
+      "stage": "ASSESSING",
       "detail": {
-        "query_id": "orders_by_customer",
+        "order_id": 1042,
         "operation": {
-          "type": "create_index",
-          "table": "orders",
-          "columns": [
-            "customer_id",
-            "created_at"
-          ]
+          "type": "refund",
+          "order_id": 1042,
+          "amount_cents": 8999,
+          "reason": "damaged"
         }
       }
     },
     {
-      "at": "2026-12-17T09:27:47.530Z",
+      "at": "2026-12-18T10:20:12.665Z",
       "kind": "stage",
-      "stage": "PROPOSING_REMEDIATION",
+      "stage": "PROPOSING_REFUND",
       "detail": {
-        "stage": "PROPOSING_REMEDIATION"
+        "stage": "PROPOSING_REFUND"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.955Z",
+      "at": "2026-12-18T10:20:12.743Z",
       "kind": "proposal.validated",
-      "stage": "PROPOSING_REMEDIATION",
+      "stage": "PROPOSING_REFUND",
       "detail": {
-        "operationId": "0f3393d24bac2e7bb092c7d7e42e1587b0e980a732e3569b2614942ddacf1460",
-        "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae"
+        "operationId": "4f7b40665f53e0ff330bb89ba4c12b2e85b08390554d7f37106e29005f4af966",
+        "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3"
       }
     },
     {
-      "at": "2026-12-17T09:27:47.955Z",
+      "at": "2026-12-18T10:20:12.743Z",
       "kind": "stage",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
@@ -107,24 +105,24 @@
       }
     },
     {
-      "at": "2026-12-17T09:27:47.955Z",
+      "at": "2026-12-18T10:20:12.743Z",
       "kind": "approval.requested",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
-        "operationId": "0f3393d24bac2e7bb092c7d7e42e1587b0e980a732e3569b2614942ddacf1460"
+        "operationId": "4f7b40665f53e0ff330bb89ba4c12b2e85b08390554d7f37106e29005f4af966"
       }
     },
     {
-      "at": "2026-12-17T09:29:18.585Z",
+      "at": "2026-12-18T10:21:43.952Z",
       "kind": "approval.granted",
       "stage": "WAITING_FOR_APPROVAL",
       "detail": {
         "by": "bob",
-        "jti": "60a98048-7d60-4445-8372-3585e079e2f6"
+        "jti": "758ad400-074c-44c0-bb1a-d2109d95f56a"
       }
     },
     {
-      "at": "2026-12-17T09:29:18.585Z",
+      "at": "2026-12-18T10:21:43.952Z",
       "kind": "stage",
       "stage": "REVALIDATING_ACCESS",
       "detail": {
@@ -132,24 +130,24 @@
       }
     },
     {
-      "at": "2026-12-17T09:29:18.802Z",
+      "at": "2026-12-18T10:21:44.126Z",
       "kind": "stage",
-      "stage": "APPLYING_REMEDIATION",
+      "stage": "ISSUING_REFUND",
       "detail": {
-        "stage": "APPLYING_REMEDIATION"
+        "stage": "ISSUING_REFUND"
       }
     },
     {
-      "at": "2026-12-17T09:29:20.194Z",
+      "at": "2026-12-18T10:21:44.222Z",
       "kind": "operation.committed",
-      "stage": "APPLYING_REMEDIATION",
+      "stage": "ISSUING_REFUND",
       "detail": {
-        "operationId": "0f3393d24bac2e7bb092c7d7e42e1587b0e980a732e3569b2614942ddacf1460",
+        "operationId": "4f7b40665f53e0ff330bb89ba4c12b2e85b08390554d7f37106e29005f4af966",
         "attempt": 1
       }
     },
     {
-      "at": "2026-12-17T09:29:20.194Z",
+      "at": "2026-12-18T10:21:44.222Z",
       "kind": "stage",
       "stage": "VERIFYING",
       "detail": {
@@ -157,7 +155,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:29:20.353Z",
+      "at": "2026-12-18T10:21:44.383Z",
       "kind": "stage",
       "stage": "COMPLETED",
       "detail": {
@@ -165,7 +163,7 @@
       }
     },
     {
-      "at": "2026-12-17T09:29:20.353Z",
+      "at": "2026-12-18T10:21:44.383Z",
       "kind": "workflow.completed",
       "stage": "COMPLETED",
       "detail": {
@@ -173,123 +171,82 @@
       }
     }
   ],
-  "diagnosis": {
-    "summary": "The order history query for a single customer scans the whole orders table because no index covers customer_id and created_at.",
-    "root_cause": "Missing composite index on orders(customer_id, created_at).",
+  "assessment": {
+    "summary": "Order 1042 was delivered on 11 December and the customer reported the next day that it arrived damaged. Nothing has been refunded yet.",
     "evidence": [
-      "Plan shows a parallel sequential scan on orders followed by a sort.",
-      "orders has about two million rows and only a primary key index."
+      "Order 1042 is delivered, total 89.99, refundable 89.99.",
+      "Ticket 501 reports a cracked headband and a speaker that does not work.",
+      "Customer 77 has no earlier refunds."
     ],
-    "query_id": "orders_by_customer",
-    "customer_id": 4242,
-    "proposed_operation": {
-      "type": "create_index",
-      "table": "orders",
-      "columns": [
-        "customer_id",
-        "created_at"
-      ]
+    "order_id": 1042,
+    "customer_id": 77,
+    "proposed_refund": {
+      "type": "refund",
+      "order_id": 1042,
+      "amount_cents": 8999,
+      "reason": "damaged"
     },
-    "expected_improvement": "Index scan returning 20 rows in well under a millisecond.",
-    "risk": "Plain CREATE INDEX blocks writes to orders while it builds (about one to two seconds on this dataset)."
-  },
-  "baseline": {
-    "query_id": "orders_by_customer",
-    "node_types": [
-      "Limit",
-      "Gather Merge",
-      "Sort",
-      "Seq Scan on orders"
-    ],
-    "uses_index": false,
-    "execution_ms": {
-      "min": 47.783,
-      "median": 51.647,
-      "max": 72.113
-    },
-    "planning_ms": 0.047,
-    "shared_buffers_read": 595,
-    "shared_buffers_hit": 16148,
-    "runs": 5,
-    "lease": {
-      "role": "orders-readonly",
-      "lease_id_hash": "f65f24ebc0f7",
-      "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:27:47.566Z",
-      "revoked": true
-    }
+    "risk": "Full refund without a returned item; the customer offered photos."
   },
   "proposal": {
     "operation": {
-      "type": "create_index",
-      "table": "orders",
-      "columns": [
-        "customer_id",
-        "created_at"
-      ]
+      "type": "refund",
+      "order_id": 1042,
+      "amount_cents": 8999,
+      "reason": "damaged"
     },
-    "digest": "914bac5086fb9cf34b5d6227bb0289731d92f6542d342e1bac6509f08e189dae",
-    "operationId": "0f3393d24bac2e7bb092c7d7e42e1587b0e980a732e3569b2614942ddacf1460"
+    "digest": "dabcd985ae13e6738c58a4450a41f37a0692e1acaca048a28aa82ebd0561cdc3",
+    "operationId": "4f7b40665f53e0ff330bb89ba4c12b2e85b08390554d7f37106e29005f4af966"
   },
   "approval": {
     "status": "approved",
     "decidedBy": "bob",
-    "jti": "60a98048-7d60-4445-8372-3585e079e2f6",
-    "decidedAt": "2026-12-17T09:29:18.585Z",
-    "expiresAt": "2026-12-17T09:44:18.000Z"
+    "jti": "758ad400-074c-44c0-bb1a-d2109d95f56a",
+    "decidedAt": "2026-12-18T10:21:43.952Z",
+    "expiresAt": "2026-12-18T10:36:43.000Z"
   },
   "revalidation": {
     "authorised": true,
     "approvedBy": "bob",
-    "approvalExpiresAt": "2026-12-17T09:44:18.000Z",
+    "approvalExpiresAt": "2026-12-18T10:36:43.000Z",
     "capabilities": [
       "read"
     ]
   },
   "application": {
-    "operationId": "0f3393d24bac2e7bb092c7d7e42e1587b0e980a732e3569b2614942ddacf1460",
+    "operationId": "4f7b40665f53e0ff330bb89ba4c12b2e85b08390554d7f37106e29005f4af966",
     "status": "committed",
     "attempt": 1,
     "result": {
-      "build_ms": 1275,
+      "order_id": 1042,
       "duplicate": false,
-      "statement": "CREATE INDEX dal_orders_0f3393d24bac ON orders.orders (customer_id, created_at)",
-      "index_name": "dal_orders_0f3393d24bac"
+      "refund_id": 46,
+      "amount_cents": 8999,
+      "remaining_cents": 0,
+      "refunded_total_cents": 8999
     },
     "lease": {
       "role": "orders-remediate",
-      "lease_id_hash": "4cf7b1670e12",
+      "lease_id_hash": "42ffa3f17cfe",
       "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:29:18.852Z",
+      "issued_at": "2026-12-18T10:21:44.177Z",
       "revoked": true
     },
     "recovered": false
   },
   "verification": {
-    "query_id": "orders_by_customer",
-    "node_types": [
-      "Limit",
-      "Index Scan on orders using dal_orders_0f3393d24bac"
-    ],
-    "uses_index": true,
-    "execution_ms": {
-      "min": 0.024,
-      "median": 0.026,
-      "max": 0.821
-    },
-    "planning_ms": 0.015,
-    "shared_buffers_read": 0,
-    "shared_buffers_hit": 23,
-    "runs": 5,
+    "orderId": 1042,
+    "refundedTotalCents": 8999,
+    "remainingCents": 0,
+    "refundRecorded": true,
+    "refundsForOperation": 1,
     "lease": {
       "role": "orders-readonly",
-      "lease_id_hash": "71b1477646c3",
+      "lease_id_hash": "559a4c7e5418",
       "ttl_seconds": 60,
-      "issued_at": "2026-12-17T09:29:20.274Z",
+      "issued_at": "2026-12-18T10:21:44.304Z",
       "revoked": true
-    },
-    "improved": true,
-    "speedup": 1986.4
+    }
   },
-  "report": "Mock report: the missing index was created after approval and the query now uses it. See the structured results for measured timings."
+  "report": "Mock note: the refund for order 1042 was issued after approval and the order now shows it."
 }

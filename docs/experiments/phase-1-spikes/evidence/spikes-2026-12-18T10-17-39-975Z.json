@@ -1,0 +1,101 @@
+{
+  "started": "2026-12-18T10:17:39.975Z",
+  "finished": "2026-12-18T10:17:54.304Z",
+  "results": [
+    {
+      "id": "S1",
+      "title": "Worker MCP access token cannot log in to Vault (audience)",
+      "expected": "login rejected",
+      "observed": "rejected (400): error validating token: invalid audience (aud) claim: audience claim does not match any expected audience",
+      "pass": true
+    },
+    {
+      "id": "S2",
+      "title": "mcp-inspect identity cannot use the mcp-remediate Vault role (bound_claims.azp)",
+      "expected": "login rejected",
+      "observed": "rejected (400): error validating claims: claim \"azp\" does not match any associated bound claim values",
+      "pass": true
+    },
+    {
+      "id": "S3",
+      "title": "mcp-inspect cannot read remediation credentials",
+      "expected": "HTTP 403",
+      "observed": "HTTP 403",
+      "pass": true
+    },
+    {
+      "id": "S4",
+      "title": "Read-only credentials: read allowed, every write path denied",
+      "expected": "SELECT ok; INSERT into refunds, CREATE INDEX, TEMP table and the refund function denied (even after disabling read-only default)",
+      "observed": "{\"select\":true,\"insert\":\"25006\",\"disableReadOnlyDefault\":true,\"createIndex\":\"42501\",\"tempTable\":\"42501\",\"remediationFn\":\"42501\"}",
+      "pass": true,
+      "data": {
+        "note": "default_transaction_read_only can be switched off by the session itself; privileges, not that setting, are the control."
+      }
+    },
+    {
+      "id": "S5",
+      "title": "Remediation credentials: only the refund function can write",
+      "expected": "direct INSERT into refunds and DROP TABLE denied; refund above the refundable amount rejected; refund and ledger row committed together; retry returns duplicate; same id with a different digest rejected; rolled-back call leaves neither refund nor ledger row",
+      "observed": "{\"directInsert\":\"42501\",\"dropTable\":\"42501\",\"outsidePolicy\":\"refund exceeds the refundable amount\",\"allowed\":{\"order_id\":1042,\"duplicate\":false,\"refund_id\":40,\"amount_cents\":1000,\"remaining_cents\":7999,\"refunded_total_cents\":1000},\"ledgerDbUserIsDynamicUser\":true,\"retryDuplicate\":true,\"conflict\":\"operation op-spike-1 already recorded with a different digest\",\"remediatorCanSelectLedger\":false,\"afterRollback\":{\"refunds\":1,\"ledger\":1}}",
+      "pass": true
+    },
+    {
+      "id": "S6",
+      "title": "PostgreSQL VALID UNTIL: effect on an open session and on new logins",
+      "expected": "hypothesis: open session survives; new login fails",
+      "observed": "open session after expiry: still usable; new login: failed (28P01)",
+      "pass": true,
+      "data": {
+        "openSessionSurvived": true,
+        "newLoginSucceeded": false
+      }
+    },
+    {
+      "id": "S7",
+      "title": "Vault lease revocation with default revocation statements, hardened public schema",
+      "expected": "hypothesis: open session survives or drop fails; new login fails",
+      "observed": "{\"revokeHttp\":400,\"revokeErrors\":[\"failed to revoke entry: resp: (*logical.Response)(nil) err: could not perform all revocation statements: ERROR: permission denied for schema public (SQLSTATE 42501)\"],\"revokeMs\":27,\"before\":true,\"openSessionAfterRevoke\":\"still usable\",\"sessionStillConnected\":true,\"backendsForRole\":1,\"newLogin\":\"succeeded\",\"roleStillExists\":true}",
+      "pass": true,
+      "data": {
+        "leaseIdHash": "18587889508a",
+        "openSessionSurvived": true,
+        "roleStillExists": true,
+        "revokeHttp": 400
+      }
+    },
+    {
+      "id": "S7b",
+      "title": "Vault lease revocation with default revocation statements, vault_admin granted USAGE on public",
+      "expected": "hypothesis: open session survives or drop fails; new login fails",
+      "observed": "{\"revokeHttp\":204,\"revokeMs\":35,\"before\":true,\"openSessionAfterRevoke\":\"failed (42501)\",\"sessionStillConnected\":true,\"backendsForRole\":0,\"newLogin\":\"failed (28P01)\",\"roleStillExists\":false}",
+      "pass": true,
+      "data": {
+        "leaseIdHash": "ec9fa8b45447",
+        "openSessionSurvived": false,
+        "roleStillExists": false,
+        "revokeHttp": 204
+      }
+    },
+    {
+      "id": "S8",
+      "title": "Vault lease revocation with custom (terminate + drop) revocation statements, hardened public schema",
+      "expected": "open session terminated; role dropped; new login fails",
+      "observed": "{\"revokeHttp\":204,\"revokeMs\":7,\"before\":true,\"openSessionAfterRevoke\":\"failed (Client has encountered a connection error and is not queryable)\",\"sessionStillConnected\":false,\"backendsForRole\":0,\"newLogin\":\"failed (28P01)\",\"roleStillExists\":false}",
+      "pass": true,
+      "data": {
+        "leaseIdHash": "b65887ab0842",
+        "openSessionSurvived": false,
+        "roleStillExists": false,
+        "revokeHttp": 204
+      }
+    },
+    {
+      "id": "S9",
+      "title": "Refund policy is enforced inside ops.issue_refund",
+      "expected": "refund above the refundable amount, above the limit, on an order that is not delivered, or of zero is refused; nothing written",
+      "observed": "{\"overRefundable\":\"refund exceeds the refundable amount\",\"overLimit\":\"refund exceeds the refundable amount\",\"notDelivered\":\"order status shipped is not refundable\",\"zero\":\"refund exceeds the refundable amount\",\"refundsWritten\":0}",
+      "pass": true
+    }
+  ]
+}

@@ -17,6 +17,6 @@ export async function POST(req: Request) {
   if (!can.request(s)) return json({ error: 'requires the dbops-requester role' }, 403);
   const body = await req.json().catch(() => ({}));
   const request = typeof body.request === 'string' && body.request.trim() ? body.request.trim().slice(0, 500)
-    : 'Investigate why the orders database is experiencing slow queries and propose a remediation.';
+    : 'Customer 77 says order 1042 arrived damaged (support ticket 501). Investigate and propose a refund.';
   return json({ workflowId: await startRun(request, s.username) }, 201);
 }

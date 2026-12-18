@@ -1,0 +1,57 @@
+kind: flow
+order: 1
+title: How an agent works with the Vercel AI SDK
+question: What does the AI SDK do between a user's request and the agent's answer?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "Why durable execution for AI agents?"
+  brief: "the generic AI SDK agent loop, as documented at ai-sdk.dev/docs/agents/overview"
+takeaway: >-
+  The AI SDK runs the loop inside the application process: it calls the model, runs the tool the model
+  asks for, and sends the result back until the model answers.
+
+lanes:
+  - {id: user, label: User, icon: user}
+  - {id: app, label: Application, tech: Vercel AI SDK, icon: vercel-color, focus: true}
+  - {id: model, label: Model, tech: any provider, icon: robot}
+  - {id: tools, label: Tools, tech: MCP servers, icon: mcp-color}
+
+steps:
+  - from: user
+    to: app
+    label: request
+    note: The application calls generateText with the prompt and the tools.
+    ref: "docs/blog/draft.md#generateText"
+  - phase: Repeat until the task is complete
+    from: app
+    to: model
+    label: messages and tool definitions
+    note: Every call sends the conversation so far.
+  - from: model
+    to: app
+    kind: return
+    label: requests a tool call
+    note: The model names a tool and its arguments. It calls nothing itself.
+  - from: app
+    to: tools
+    label: application runs the tool
+    note: The SDK runs the tool in the application process, here as an MCP request.
+  - from: tools
+    to: app
+    kind: return
+    label: result
+    note: The result is added to the messages for the next model call.
+  - from: app
+    to: model
+    label: result to the model
+    note: The next model call includes the result, and the loop repeats.
+  - phase: Answer
+    from: model
+    to: app
+    kind: return
+    label: final text
+    note: The loop stops when the model answers or a stop condition is reached.
+  - from: app
+    to: user
+    kind: return
+    label: answer

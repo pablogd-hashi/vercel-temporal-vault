@@ -41,7 +41,7 @@ const evidence: Record<string, unknown> = {};
   const acts = activitySummary(hist);
   check(checks, 'A: Workflow ends ACCESS_DENIED at revalidation', done.stage === 'ACCESS_DENIED' && acts.some((x) => x.type === 'revalidateAccess'), { stage: done.stage, error: done.error });
   check(checks, 'A: denial is AccessDenied from the current Vault policy, not retried', done.error?.code === 'AccessDenied' && acts.find((x) => x.type === 'revalidateAccess')?.attempt === 1, done.error);
-  check(checks, 'A: no remediation credential issued, nothing applied', remediateLeases(since) === 0 && (await ledgerFor(h.workflowId)).length === 0 && !acts.some((x) => x.type === 'applyRemediation'),
+  check(checks, 'A: no remediation credential issued, nothing applied', remediateLeases(since) === 0 && (await ledgerFor(h.workflowId)).length === 0 && !acts.some((x) => x.type === 'issueRefund'),
     { remediateLeases: remediateLeases(since), ledger: (await ledgerFor(h.workflowId)).length });
   check(checks, 'A: policy restored', ((await vaultOperator('GET', 'sys/policies/acl/mcp-remediate') as any).data.policy as string) === original, 'restored');
   check(checks, 'A: no credential in Event History', scanHistory(hist, [grant]).findings.length === 0, 'scanned');

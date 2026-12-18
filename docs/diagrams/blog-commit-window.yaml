@@ -1,0 +1,35 @@
+# Blog figure: the window between the PostgreSQL commit and Temporal recording the activity as complete.
+# Source: docs/experiments/5-crash-after-commit (case B, run 1 and reference run). Built with the patched hvd-diagram copy.
+figure:
+  stem: blog-commit-window
+  title: 'Committed, but not recorded'
+  alt: >-
+    Attempt 1 calls apply_remediation, PostgreSQL commits the index and the ledger row in one transaction, and the
+    worker is killed before it reports the result. Between the commit and the heartbeat timeout, the change exists in
+    PostgreSQL but Temporal has no completion recorded. Temporal retries. Attempt 2 is refused because the grant has
+    expired. In the first implementation the workflow then ended in ACCESS_DENIED although the index existed. After
+    the fix, the workflow reads the ledger, finds the row and completes as reconciled.
+  width: 1600
+  height: 560
+elements:
+- boundary: {name: window, x: 540, y: 96, w: 770, h: 108, label: 'Committed in PostgreSQL, not recorded by Temporal'}
+- conn: {name: c12, pts: [[510, 148], [560, 148]], start: false, from: s1, to: s2}
+- conn: {name: c23, pts: [[770, 148], [820, 148]], start: false, from: s2, to: s3}
+- conn: {name: c34, pts: [[1030, 148], [1080, 148]], start: false, from: s3, to: s4}
+- conn: {name: c45, pts: [[1185, 176], [1185, 290]], start: false, from: s4, to: s5}
+- conn: {name: before-fix, pts: [[1080, 318], [960, 318]], start: false, dotted: true, from: s5, to: wrong,
+    label: first version, at: [1020, 300], label_anchor: middle}
+- conn: {name: after-fix, pts: [[1290, 318], [1340, 318]], start: false, from: s5, to: ledger}
+- conn: {name: c67, pts: [[1445, 346], [1445, 430]], start: false, from: ledger, to: done}
+- box: {name: s1, x: 300, y: 120, w: 210, h: 56, fill: black, size: 14, label: [Attempt 1 calls, apply_remediation]}
+- box: {name: s2, x: 560, y: 120, w: 210, h: 56, fill: '#336791', size: 14, label: ['COMMIT: index', and ledger row]}
+- box: {name: s3, x: 820, y: 120, w: 210, h: 56, fill: '#FFFFFF', stroke: '#9AA0AA', text: '#14161A', size: 14, label: [Worker killed before, reporting the result]}
+- box: {name: s4, x: 1080, y: 120, w: 210, h: 56, fill: '#141414', size: 14, label: ['Heartbeat timeout:', Temporal retries]}
+- box: {name: s5, x: 1080, y: 290, w: 210, h: 56, fill: '#7B42BC', size: 14, label: ['Attempt 2 refused:', grant expired]}
+- box: {name: wrong, x: 750, y: 290, w: 210, h: 56, fill: '#FFFFFF', stroke: '#B42318', text: '#B42318', size: 14, label: [ACCESS_DENIED, although index exists]}
+- box: {name: ledger, x: 1340, y: 290, w: 210, h: 56, fill: '#336791', size: 14, label: [Status call reads, 'the ledger: row found']}
+- box: {name: done, x: 1340, y: 430, w: 210, h: 56, fill: black, size: 14, label: [COMPLETED, reconciled]}
+- tile: {name: left-temporal, cx: 64, y: 124, size: 40, icon: temporal-brand, fill: '#141414'}
+- text: {name: left-label, x: 100, y: 135, s: Remediation, size: 15, weight: 500}
+- text: {name: left-label2, x: 100, y: 155, s: activity, size: 15, weight: 500}
+- footer: {x: 40, w: 1520, label: 'At most one commit per operation ID. The workflow has to read the ledger to report it correctly.', y: 516}

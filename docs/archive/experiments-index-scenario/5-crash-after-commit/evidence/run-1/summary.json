@@ -1,0 +1,100 @@
+{
+  "experiment": 5,
+  "started": "2026-12-17T09:44:34.769Z",
+  "finished": "2026-12-17T09:45:53.001Z",
+  "checks": [
+    {
+      "name": "A: the change was committed before the crash",
+      "pass": true,
+      "observed": {
+        "ledgerAtCrash": 1,
+        "indexesAtCrash": 1
+      }
+    },
+    {
+      "name": "A: Temporal retried applyRemediation after the crash",
+      "pass": true,
+      "observed": {
+        "attempt": 2,
+        "lastFailure": "activity Heartbeat timeout"
+      }
+    },
+    {
+      "name": "A: the retry was recognised as a duplicate (operation.duplicate_prevented)",
+      "pass": true,
+      "observed": {
+        "serverEvents": [
+          "operation.committed attempt=1",
+          "operation.duplicate_prevented attempt=2"
+        ],
+        "workflowApplication": {
+          "status": "already_committed",
+          "attempt": 2,
+          "recovered": true
+        }
+      }
+    },
+    {
+      "name": "A: still exactly one ledger row (attempt 1) and one index",
+      "pass": true,
+      "observed": {
+        "ledger": [
+          {
+            "operation_id": "ac3f7b0549ded1d3f311d8da961bab1af5449f7de002ba1c3ef0b38a90b64d61",
+            "attempt": 1,
+            "approved_by": "bob"
+          }
+        ],
+        "indexes": [
+          "dal_orders_ac3f7b0549de"
+        ]
+      }
+    },
+    {
+      "name": "A: the retry obtained its own remediation credential",
+      "pass": true,
+      "observed": 2
+    },
+    {
+      "name": "A: Workflow completes and verification uses the index",
+      "pass": true,
+      "observed": "COMPLETED"
+    },
+    {
+      "name": "A: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    },
+    {
+      "name": "B: the change was committed before the crash",
+      "pass": true,
+      "observed": {
+        "ledgerAtCrash": 1
+      }
+    },
+    {
+      "name": "B: the retry was refused because the grant had expired (not retried further)",
+      "pass": true,
+      "observed": {
+        "error": {
+          "code": "ApprovalInvalid",
+          "message": "apply_remediation: approval expired"
+        }
+      }
+    },
+    {
+      "name": "B: the Workflow's final state agrees with the database (change exists)",
+      "pass": false,
+      "observed": {
+        "workflowStage": "ACCESS_DENIED",
+        "ledgerRows": 1,
+        "indexes": 1
+      }
+    },
+    {
+      "name": "B: no credential in Event History",
+      "pass": true,
+      "observed": "scanned"
+    }
+  ]
+}

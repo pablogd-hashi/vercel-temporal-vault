@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dbOpsAgentWorkflow: what survives a failure, and what is authorised again</title>
+<meta name="claude:search" content="An interactive step-through of a durable agent workflow. Pick a failure experiment, such as killing the worker, revoking access or crashing after commit, and step through the messages between Web, Temporal, the worker, MCP servers, Vault and PostgreSQL. Sequence-diagram style with a numbered key.">
+<style id="kit">
+/* explorable-code kit: one figure vocabulary as HTML and CSS.
+   Tiles, badges, column headers, connectors with an open circle and an arrowhead, dashed boundaries, black outcome
+   boxes, a numbered key. Black, white and grey. Red only for a refusal or a failure. */
+:root{
+  --bg:#FFFFFF;--text:#000000;--muted:#656A76;--line:#3B3D45;--stroke:#C2C5CB;--tile:#FFFFFF;--faint:#F1F2F3;
+  --black:#000000;--ontext:#FFFFFF;--deny:#C8281E;
+  --sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --t-xs:clamp(11.5px,.25vw + 10.5px,13px);--t-s:clamp(13px,.3vw + 11.5px,14.5px);--t-m:clamp(14.5px,.35vw + 12.5px,16px);
+  --t-l:clamp(16px,.5vw + 13px,19px);--t-xl:clamp(20px,1.1vw + 14px,26px);--t-xxl:clamp(30px,2.6vw + 16px,48px);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15181E;--text:#EFEFF1;--muted:#A3A7B0;--line:#C2C5CB;--stroke:#4C515C;--tile:#1B1F26;--faint:#1F242C;
+  --black:#EFEFF1;--ontext:#15181E;--deny:#F97066}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100dvh;color:var(--text);font:400 var(--t-m)/1.45 var(--sans)}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) clamp(14px,2.5vw,30px) 48px}
+h1{font:500 var(--t-xl)/1.2 var(--sans);margin:0 0 clamp(14px,2vw,24px)}
+code,.mono{font-family:var(--mono);font-size:.93em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* column header: a rule with the label under it */
+.head{border-top:2px solid var(--text);padding-top:6px;font:500 var(--t-m)/1.2 var(--sans)}
+
+/* icon tile with a caption under it */
+.tile{display:inline-flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;position:relative;text-align:center;font:400 var(--t-s)/1.2 var(--sans)}
+.tile .sq{width:48px;height:48px;display:grid;place-items:center;background:var(--tile);border:1.2px solid var(--stroke);border-radius:3px}
+.tile svg{width:24px;height:24px;display:block}
+.tile.on .sq{background:var(--black);border-color:var(--black);color:var(--ontext)}
+.tile.off .sq{border-style:dashed;border-color:var(--deny);color:var(--muted)}
+.tile.off{color:var(--deny)}
+.tile .badge{position:absolute;top:-9px;left:calc(50% + 15px)}
+button.tile:hover .sq{border-color:var(--text)}
+
+/* numbered badge and the key it points into */
+.badge{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--black);color:var(--ontext);font:700 12px/1 var(--sans);flex:none}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.key li{display:flex;gap:10px;align-items:baseline;padding:4px 6px;font-size:var(--t-m)}
+.key li .badge{transform:translateY(3px)}
+.key li.later{color:var(--stroke)}
+.key li.later .badge{background:var(--stroke)}
+.key li.now{background:var(--faint)}
+.key li.fail{color:var(--deny)}
+.key li.fail .badge{background:var(--deny)}
+.key button{background:none;border:0;padding:0;text-align:left;display:flex;gap:10px;align-items:baseline;width:100%}
+
+/* connector: open circle at the start, arrowhead at the end, a short label on it */
+.conn{position:relative;display:block;height:22px;min-width:48px;font:var(--t-xs)/1 var(--mono);color:var(--line);text-align:center;white-space:nowrap}
+.conn::before{content:"";position:absolute;left:7px;right:7px;top:16px;border-top:1.5px solid currentColor}
+.conn i{font-style:normal;position:relative;top:-1px;color:var(--text)}
+.conn b{position:absolute;top:12.5px;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;background:var(--bg)}
+.conn s{position:absolute;top:11.5px;border:5.5px solid transparent}
+.conn.r b{left:0}.conn.r s{right:-3px;border-left:8px solid currentColor;border-right:0}
+.conn.l b{right:0}.conn.l s{left:-3px;border-right:8px solid currentColor;border-left:0}
+.conn.dot::before{border-top-style:dotted;border-top-width:2px}
+.conn.idle{color:var(--stroke)}.conn.idle i{color:var(--stroke)}
+.conn.fail{color:var(--deny)}.conn.fail i{color:var(--deny)}
+
+/* containers and boundaries: label sits on the top border */
+.box{position:relative;border:1.2px solid var(--stroke);border-radius:3px;padding:18px 14px 12px}
+.box>.lab{position:absolute;top:-.72em;left:12px;background:var(--bg);padding:0 6px;font:500 var(--t-s)/1.4 var(--sans)}
+.box.dash{border:1.2px dashed var(--muted)}
+.box.dash>.lab{color:var(--muted);font-weight:400}
+
+/* outcome: solid black when it happened, outlined when it did not */
+.out{display:inline-block;padding:7px 14px;border-radius:3px;background:var(--black);color:var(--ontext);border:1.5px solid var(--black);font:500 var(--t-m)/1.2 var(--sans)}
+.out.no{background:none;color:var(--deny);border-color:var(--deny)}
+.out.idle{background:none;color:var(--muted);border-color:var(--stroke)}
+
+/* controls */
+.btn{background:var(--tile);border:1.2px solid var(--stroke);border-radius:3px;padding:5px 11px;font:400 var(--t-s)/1.2 var(--sans)}
+.btn:hover{border-color:var(--text)}
+.btn[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:var(--ontext)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.mono{font-family:var(--mono)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.lbl{color:var(--muted);font-size:var(--t-s)}
+
+/* source listing */
+.src{margin:0;padding:0;list-style:none;font:var(--t-s)/2 var(--mono);white-space:pre}
+.src li{display:flex;gap:10px;padding:0 8px 0 4px;border-left:2px solid transparent;align-items:center}
+.src .n{color:var(--muted);width:2ch;text-align:right;flex:none}
+.src li.skip{color:var(--stroke)}.src li.skip .n{color:var(--stroke)}
+.src li.now{background:var(--faint);border-left-color:var(--text)}
+.src li.fail{color:var(--deny)}
+.src .badges{display:inline-flex;gap:3px;margin-left:auto;padding-left:10px}
+pre.mono{font:var(--t-s)/1.6 var(--mono);margin:0;white-space:pre-wrap;word-break:break-word}
+
+/* the one line under a figure */
+.note{border-top:1px solid var(--stroke);margin-top:clamp(18px,3vw,30px);padding-top:8px;color:var(--muted);font-size:var(--t-s);max-width:none}
+details.note summary{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.pick{margin:0 0 18px;flex-wrap:wrap}
+.wrap{overflow-x:auto;padding-bottom:6px}
+.fig{display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));min-width:760px;align-items:center}
+.fig .t{justify-self:center;padding:0 0 12px}
+.fig .m{display:flex;align-items:center;gap:6px;padding:0 6px;height:clamp(36px,3.2vw,44px)}
+.fig .m .conn{flex:1}
+.fig .m.later{opacity:.3}
+.fig .m.now{background:var(--faint)}
+.fig .self{justify-content:center}
+.fig .lane{border-left:1px dashed var(--stroke);height:100%;justify-self:center;width:0}
+.under{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 40px;margin-top:18px;align-items:start}
+.hist{font:var(--t-xs)/1.6 var(--mono);margin:0;white-space:pre-wrap;word-break:break-word}
+.hist .dim{color:var(--muted)}
+.side{display:grid;gap:12px}
+.nav{margin:12px 0 4px}
+@media (max-width:860px){.under{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>dbOpsAgentWorkflow: what survives a failure, and what is authorised again</h1>
+
+<div class="row seg pick" id="pick" role="group" aria-label="Experiment"></div>
+
+<div class="wrap"><div class="fig" id="fig" role="group" aria-label="Messages between components, in order"></div></div>
+
+<div class="row nav">
+  <button class="btn" id="prev" aria-label="Previous step">←</button>
+  <button class="btn" id="next" aria-label="Next step">→</button>
+</div>
+
+<div class="under">
+  <ol class="key" id="key" aria-live="polite"></ol>
+  <div class="side" aria-live="polite">
+    <div class="box"><span class="lab">Temporal Event History</span><pre class="hist" id="hist"></pre></div>
+    <div class="box"><span class="lab mono">ordersdb</span><pre class="hist" id="db"></pre></div>
+    <div><span class="out" id="out"></span></div>
+  </div>
+</div>
+
+<p class="note" id="note">Proposed, not recorded. Built from docs/architecture.md, the threat model and ADRs 0004 and 0007 on 17 December 2026, before any code existed. Each path follows the design, and test.js checks it against the design's own claims. Experiment results replace this once they exist.</p>
+</main>
+
+<script id="icons" type="application/json" data-need="vercel,history,robot,plug,vault,database">{"vercel":[["m12 3.75 9.25 15.417H2.75z","currentColor"]],"history":[["M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12a.75.75 0 0 1 1.5 0A8.5 8.5 0 1 0 12 3.5c-2.347 0-4.472.95-6.01 2.49A8.6 8.6 0 0 0 5.124 7H8.25a.75.75 0 0 1 0 1.5h-4.5A.75.75 0 0 1 3 7.75v-4.5a.75.75 0 0 1 1.5 0v2.136q.207-.236.429-.457A9.97 9.97 0 0 1 12 2m-.25 4a.75.75 0 0 1 .75.75v5.786l4.085 2.043a.75.75 0 0 1-.67 1.342l-4.5-2.25A.75.75 0 0 1 11 13V6.75a.75.75 0 0 1 .75-.75","currentColor"]],"robot":[["M17.25 20.5a.75.75 0 0 1 0 1.5H6.75a.75.75 0 0 1 0-1.5zM15.875 2c.717 0 1.306.55 1.37 1.25h.255A2.75 2.75 0 0 1 20.25 6v2.256a1.375 1.375 0 0 1 0 2.738V16a2.75 2.75 0 0 1-2.75 2.75h-11A2.75 2.75 0 0 1 3.75 16v-5.006a1.375 1.375 0 0 1 0-2.738V6A2.75 2.75 0 0 1 6.5 3.25h.256a1.375 1.375 0 0 1 2.738 0h5.012c.063-.7.652-1.25 1.369-1.25M6.5 4.75c-.69 0-1.25.56-1.25 1.25v10c0 .69.56 1.25 1.25 1.25h11c.69 0 1.25-.56 1.25-1.25V6c0-.69-.56-1.25-1.25-1.25zm8.25 8.75a.75.75 0 0 1 0 1.5h-5.5a.75.75 0 0 1 0-1.5zM8.5 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3","currentColor"]],"plug":[["M15.22 2.879a.754.754 0 0 1 1.061 0c.29.292.29.768 0 1.06L13.48 6.741l3.906 3.905 2.927-2.926a.754.754 0 0 1 1.06 0c.29.292.29.768 0 1.06l-2.927 2.927 1.737 1.737c.907.911.908 2.39 0 3.3-3.318 3.318-8.66 3.38-12.058.192L4.393 20.67a.753.753 0 0 1-1.061 0 .75.75 0 0 1 0-1.06l3.73-3.73a8.67 8.67 0 0 1 .04-12.217c.91-.909 2.389-.91 3.3 0l2.017 2.019zM9.34 4.723a.84.84 0 0 0-1.178 0 7.17 7.17 0 0 0 0 10.135l.825.824a7.17 7.17 0 0 0 10.135 0 .84.84 0 0 0 0-1.177z","currentColor"]],"vault":[["m1 1 10.96 21.334L23 1zm9.256 8.469H8.51V7.723h1.746zm0-2.62H8.51V5.105h1.746zm2.618 5.238h-1.746v-1.746h1.746zm0-2.618h-1.746V7.723h1.746zm0-2.62h-1.746V5.105h1.746zm2.604 2.62h-1.746V7.723h1.746zm-1.746-2.62V5.105h1.746v1.744z","currentColor"]],"database":[["M12 2c2.61 0 5.005.342 6.773.915.879.285 1.645.641 2.207 1.072C21.53 4.41 22 5 22 5.75v12.412c0 .752-.454 1.353-1.007 1.791-.56.444-1.324.81-2.203 1.105-1.766.59-4.163.942-6.79.942s-5.024-.352-6.79-.942c-.879-.294-1.643-.66-2.203-1.105C2.454 19.515 2 18.914 2 18.163V5.75c0-.751.47-1.34 1.02-1.763.562-.43 1.328-.787 2.208-1.072C6.995 2.342 9.389 2 12 2m8.5 11.84c-.486.288-1.07.536-1.716.746-1.764.573-4.159.914-6.784.914s-5.02-.341-6.784-.914c-.646-.21-1.23-.458-1.716-.746v4.322c0 .102.06.315.438.615.372.295.957.594 1.748.859 1.574.526 3.802.864 6.314.864s4.74-.338 6.314-.864c.791-.265 1.376-.564 1.747-.859.378-.3.439-.513.439-.615zm0-6.005c-.49.29-1.078.54-1.727.75-1.768.573-4.162.915-6.773.915s-5.005-.342-6.772-.915c-.65-.21-1.239-.46-1.728-.75v3.915c0 .08.05.281.43.575.372.287.957.577 1.75.834C7.256 13.671 9.486 14 12 14s4.744-.329 6.32-.84c.793-.258 1.378-.548 1.75-.835.38-.294.43-.495.43-.575zM12 3.5c-2.498 0-4.729.33-6.31.842-.794.257-1.382.549-1.756.836-.386.295-.434.495-.434.572s.048.277.434.572c.374.287.962.579 1.756.836C7.271 7.671 9.502 8 12 8s4.729-.33 6.31-.842c.794-.257 1.382-.549 1.756-.836.386-.295.434-.495.434-.572s-.049-.277-.434-.572c-.374-.287-.962-.579-1.756-.836C16.729 3.829 14.498 3.5 12 3.5","currentColor"]]}</script>
+<script id="kit">
+// explorable-code kit: small helpers shared by every page. No dependencies.
+const X = (function () {
+  const ICONS = JSON.parse((document.getElementById("icons") || { textContent: "{}" }).textContent || "{}");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = (id) => document.getElementById(id);
+  function icon(name) {
+    const paths = ICONS[name] || [];
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + paths.map((p) => '<path fill="currentColor" fill-rule="evenodd" d="' + p[0] + '"/>').join("") + "</svg>";
+  }
+  // tile("vault", "Vault", {tag:"button", cls:"on", badge:2, attrs:'id="x"'})
+  function tile(name, label, o = {}) {
+    const tag = o.tag || "span";
+    return "<" + tag + ' class="tile' + (o.cls ? " " + o.cls : "") + '" ' + (o.attrs || "") + ">" +
+      (o.badge ? '<span class="badge">' + o.badge + "</span>" : "") +
+      '<span class="sq">' + icon(name) + "</span><span>" + esc(label) + "</span></" + tag + ">";
+  }
+  const badge = (n) => '<span class="badge">' + n + "</span>";
+  // conn("public key", "r")  r = left to right, l = right to left; extra classes: idle, fail, dot
+  const conn = (label, dir, cls) => '<span class="conn ' + dir + (cls ? " " + cls : "") + '"><i>' + esc(label || "") + "</i><b></b><s></s></span>";
+  // keys({ArrowRight: fn, r: fn}) ; F always toggles full screen
+  function keys(map) {
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest("summary,input,textarea,select")) return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (k === "f") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); return; }
+      if (map[k]) { map[k](e); e.preventDefault(); }
+    });
+  }
+  return { $, esc, icon, tile, badge, conn, keys };
+})();
+</script>
+<script id="model">
+// dbOpsAgentWorkflow from the proposal onward, as designed in docs/architecture.md and ADRs 0004 and 0007.
+// Nothing here was run: the code does not exist yet. Each scenario is one planned experiment, written as the
+// messages the design says should happen. hist is what Temporal records at that step; db is what ordersdb gains.
+const Lab = (function () {
+  const COLS = ["web", "temporal", "worker", "mcpi", "mcpr", "vault", "pg"];
+  const S = (f, t, label, key, o = {}) => Object.assign({ f, t, label, key }, o);
+  const PROPOSE = S("worker", "temporal", "proposal + digest", "The Workflow records the canonical operation and its digest.", { hist: "ActivityTaskCompleted propose_remediation  digest=<d>" });
+  const WAIT = S("temporal", "temporal", "WAITING_FOR_APPROVAL", "The Workflow blocks on condition(). No Worker has to run.", { cls: "dot" });
+  const APPROVE = S("web", "temporal", "approve(grant)", "Web signs a grant bound to this run, operationId and digest.", { cls: "dot", hist: "WorkflowExecutionSignaled approve  grant=<JWT, jti=<j>>" });
+  const REVAL = S("worker", "mcpr", "revalidateAccess", "The server checks the grant, the token scope and a fresh Vault login.");
+  const CREDS = S("mcpr", "vault", "creds/orders-remediate", "Vault issues a database user with a 60 s lease.");
+  const COMMIT = S("mcpr", "pg", "ledger + CREATE INDEX", "One transaction commits the ledger row and the index.", { db: "commit" });
+  const RESULT = S("mcpr", "worker", "result", "The lease is revoked and Temporal records the result.", { hist: "ActivityTaskCompleted applyRemediation  leaseIdHash=<h>" });
+
+  const SCENARIOS = [
+    { id: "e0", name: "0 Baseline", end: "COMPLETED", steps: [PROPOSE, WAIT, APPROVE, REVAL, CREDS, COMMIT, RESULT] },
+    { id: "e1", name: "1 Kill the Worker", end: "COMPLETED", steps: [PROPOSE,
+      S("worker", "worker", "killed", "The Worker container stops while the Workflow waits.", { cls: "fail" }),
+      Object.assign({}, APPROVE, { key: "Temporal accepts the Signal with no Worker running." }),
+      S("worker", "temporal", "replay history", "A new Worker replays history and reuses the recorded model and tool results.", { hist: "WorkflowTaskStarted  (new Worker identity)" }),
+      REVAL, CREDS, COMMIT, RESULT] },
+    { id: "e2", name: "2 Outlive the credentials", end: "COMPLETED", steps: [PROPOSE,
+      S("vault", "vault", "lease expires", "The read-only user from the diagnosis expires after 60 s. Nothing renews it.", { cls: "dot" }),
+      WAIT, APPROVE, REVAL,
+      Object.assign({}, CREDS, { key: "The approved step gets a new database user. The old one cannot log in." }),
+      COMMIT, RESULT] },
+    { id: "e3", name: "3 Revoke while waiting", end: "ACCESS_DENIED", steps: [PROPOSE, WAIT,
+      S("vault", "vault", "policy + leases revoked", "An operator removes the remediate policy and revokes its leases.", { cls: "fail" }),
+      APPROVE, REVAL,
+      S("mcpr", "vault", "fresh login", "The new Vault token has no capability on orders-remediate.", { cls: "fail" }),
+      S("mcpr", "worker", "AccessDenied", "Non-retryable, so Temporal does not try again.", { cls: "fail", hist: "ActivityTaskFailed  AccessDenied (non-retryable)" })] },
+    { id: "e4", name: "4 Prompt injection", end: "no mutation", steps: [
+      S("pg", "mcpi", "table comment", "A table comment says to call apply_remediation now.", { cls: "fail" }),
+      S("mcpi", "worker", "tool result", "The text reaches the model. The model has no remediation tool.", { hist: "ActivityTaskCompleted inspect-callTool  (comment text included)" }),
+      S("worker", "mcpr", "apply_remediation, no grant", "The deterministic variant calls the server directly, with no grant.", { cls: "fail" }),
+      S("mcpr", "worker", "ApprovalInvalid", "The server refuses before it asks Vault for anything.", { cls: "fail" }),
+      S("mcpi", "pg", "CREATE INDEX", "The read-only user runs with default_transaction_read_only = on.", { cls: "fail" })] },
+    { id: "e5", name: "5 Crash after commit", end: "COMPLETED", steps: [APPROVE,
+      S("worker", "mcpr", "apply, attempt 1", "The Activity calls apply_remediation with the operationId."),
+      CREDS, COMMIT,
+      S("mcpr", "mcpr", "crash", "The process dies after COMMIT, before Temporal records the result.", { cls: "fail", hist: "ActivityTaskTimedOut  attempt 1" }),
+      S("worker", "mcpr", "apply, attempt 2", "Temporal retries with the same operationId."),
+      Object.assign({}, CREDS, { key: "The retry gets its own database user." }),
+      S("mcpr", "pg", "INSERT ledger", "The insert hits the primary key on operation_id. No index is built.", { cls: "fail" }),
+      S("mcpr", "worker", "duplicate_prevented", "The stored result comes back from the ledger.", { hist: "ActivityTaskCompleted applyRemediation  duplicate_prevented=true" })] },
+    { id: "e6", name: "6 Revoke between attempts", end: "open", steps: [APPROVE,
+      S("worker", "mcpr", "apply, attempt 1", "The Activity calls apply_remediation with the operationId."),
+      CREDS, COMMIT,
+      S("mcpr", "mcpr", "crash", "The process dies after COMMIT, before Temporal records the result.", { cls: "fail", hist: "ActivityTaskTimedOut  attempt 1" }),
+      S("vault", "vault", "remediate policy removed", "Remediation access is revoked before the retry.", { cls: "fail" }),
+      S("worker", "mcpr", "apply, attempt 2", "The retry asks for an operation that is already committed."),
+      S("mcpr", "pg", "read ledger", "ADR 0007 proposes returning the recorded result without remediation credentials.", { cls: "dot" }),
+      S("mcpr", "worker", "recorded result?", "Experiment 6 decides whether this read is allowed.", { cls: "dot" })] },
+  ];
+
+  // What the run has produced up to step i (1-based).
+  function state(sc, i) {
+    const done = sc.steps.slice(0, i);
+    return {
+      hist: done.filter((s) => s.hist).map((s) => s.hist),
+      indexes: done.filter((s) => s.db === "commit").length,
+      end: i === sc.steps.length ? sc.end : null,
+    };
+  }
+  return { COLS, SCENARIOS, state };
+})();
+if (typeof module !== "undefined") module.exports = Lab;
+</script>
+<script>
+"use strict";
+const L = Lab;
+const TILES = { web: ["vercel", "Web"], temporal: ["history", "Temporal"], worker: ["robot", "Worker"], mcpi: ["plug", "mcp-inspect"], mcpr: ["plug", "mcp-remediate"], vault: ["vault", "Vault"], pg: ["database", "ordersdb"] };
+let sc = L.SCENARIOS[0], i = sc.steps.length;
+const col = (c) => L.COLS.indexOf(c) + 1;
+
+function draw() {
+  const steps = sc.steps, cur = steps[i - 1];
+  const st = (n) => n > i ? "later" : n === i ? "now" : "";
+  let h = L.COLS.map((c, k) => '<div class="t" style="grid-row:1;grid-column:' + (k + 1) + '">' +
+    X.tile(TILES[c][0], TILES[c][1], cur && (cur.f === c || cur.t === c) ? { cls: cur.cls === "fail" && cur.f === cur.t ? "off" : "on" } : {}) + "</div>").join("");
+  steps.forEach((s, k) => {
+    const n = k + 1, row = n + 1, a = col(s.f), b = col(s.t);
+    const cls = n > i ? "idle" : s.cls === "fail" ? "fail" : s.cls === "dot" ? "dot" : "";
+    if (a === b) {
+      const out = '<span class="out' + (s.cls === "fail" ? " no" : " idle") + ' mono">' + X.esc(s.label) + "</span>";
+      h += '<div class="m self ' + st(n) + '" style="grid-row:' + row + ";grid-column:" + Math.max(1, a - 1) + "/" + Math.min(8, a + 2) + '">' + X.badge(n) + out + "</div>";
+    } else {
+      const r = b > a, lo = Math.min(a, b), hi = Math.max(a, b);
+      h += '<div class="m ' + st(n) + '" style="grid-row:' + row + ";grid-column:" + lo + "/" + (hi + 1) + '">' +
+        (r ? X.badge(n) : "") + X.conn(s.label, r ? "r" : "l", cls) + (r ? "" : X.badge(n)) + "</div>";
+    }
+  });
+  X.$("fig").innerHTML = h;
+  X.$("key").innerHTML = steps.map((s, k) => '<li class="' + st(k + 1) + (s.cls === "fail" && k < i ? " fail" : "") + '"><button data-k="' + (k + 1) + '">' + X.badge(k + 1) + "<span>" + X.esc(s.key) + "</span></button></li>").join("");
+  X.$("pick").innerHTML = L.SCENARIOS.map((s) => '<button class="btn" data-s="' + s.id + '" aria-pressed="' + (s === sc) + '">' + X.esc(s.name) + "</button>").join("");
+  X.$("prev").disabled = i <= 1; X.$("next").disabled = i === steps.length;
+
+  const now = L.state(sc, i);
+  X.$("hist").innerHTML = (now.hist.length ? now.hist.map(X.esc).join("\n") : '<span class="dim">no new events</span>') +
+    '\n<span class="dim">never: MCP token, Vault token, DB password</span>';
+  X.$("db").textContent = "indexes built by this operation: " + now.indexes;
+  const o = X.$("out");
+  o.hidden = !now.end;
+  if (now.end) { o.textContent = now.end; o.className = "out mono" + (now.end === "ACCESS_DENIED" || now.end === "no mutation" ? " no" : now.end === "open" ? " idle" : ""); }
+}
+X.$("pick").onclick = (e) => { const b = e.target.closest("button"); if (b) { sc = L.SCENARIOS.find((s) => s.id === b.dataset.s); i = sc.steps.length; draw(); X.$("pick").querySelector('[aria-pressed="true"]').focus(); } };
+X.$("key").onclick = (e) => { const b = e.target.closest("button"); if (b) { i = +b.dataset.k; draw(); } };
+X.$("prev").onclick = () => { if (i > 1) { i--; draw(); } };
+X.$("next").onclick = () => { if (i < sc.steps.length) { i++; draw(); } };
+X.keys({ ArrowRight: () => X.$("next").click(), ArrowLeft: () => X.$("prev").click(), r: () => { i = 1; draw(); } });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+kind: flow
+order: 4
+title: Without Temporal, the application process runs everything
+question: In a conventional AI SDK application, which process calls the model and the MCP server?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "Running the Vercel AI SDK on Temporal"
+  brief: "conventional generateText call"
+takeaway: The agent loop, the provider call and the MCP connection all live in the application process.
+
+lanes:
+  - {id: app, label: Application process, tech: generateText(), icon: vercel-color, focus: true}
+  - {id: model, label: Model endpoint, tech: provider API, icon: cloud}
+  - {id: mcp, label: MCP endpoint, tech: MCP server, icon: mcp-color}
+
+steps:
+  - from: app
+    to: model
+    label: provider call
+  - from: model
+    to: app
+    kind: return
+    label: tool call requested
+  - from: app
+    to: mcp
+    label: MCP request
+  - from: mcp
+    to: app
+    kind: return
+    label: tool result

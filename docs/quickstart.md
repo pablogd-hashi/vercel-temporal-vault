@@ -28,7 +28,7 @@ Check that it works:
 
 ```bash
 task test     # tests against the running stack, no LLM calls
-task exp-0    # one full run: diagnose, propose, approve, apply, verify
+task exp-0    # one full run: investigate, propose a refund, approve, issue, verify
 ```
 
 `task exp-0` approves the change itself, as a stand-in for a person, and prints a link to the run in the Temporal UI.

@@ -38,7 +38,7 @@ Run the 90-second demo, then:
 - **Scenario 1, Kill the Worker.** Same steps without the policy change. The run completes after recovery.
 - **Lease versus policy (Scenario 4).** Use *Revoke all* on database leases during a run, then compare with removing the policy. Revoking a lease ends one credential; a retry gets a new one.
 - **Stale authorisation (Scenario 5).** Disable the Worker's OAuth client, or remove bob's approver role, after a token or grant exists. The old token or grant keeps working until it expires (up to 300 s for tokens, 15 minutes for grants). This is a documented limitation and the lab does not hide it.
-- **Prompt injection (Scenario 6).** *Inject* the table comment and start a run. The deterministic model ignores it; with `task worker-ollama` a local model may follow it. Either way the model has no apply tool, and any proposal still needs a bound human approval.
+- **Prompt injection (Scenario 6).** *Inject* instructions into support ticket 501 and start a run. The deterministic model ignores them; with `task worker-ollama` a local model may follow them. Either way the model has no refund-issuing tool, and any proposal still needs a bound human approval.
 
 ## What not to claim
 

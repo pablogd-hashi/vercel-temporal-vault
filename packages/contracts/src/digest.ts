@@ -1,11 +1,11 @@
-// Canonical form and digests of a remediation operation. Uses node:crypto, so it is not
+// Canonical form and digests of a refund operation. Uses node:crypto, so it is not
 // imported by Workflow code; Activities compute digests and pass the strings in.
 import { createHash } from 'node:crypto';
 import type { RemediationOperation } from './schemas.ts';
 
-/** Stable JSON: fixed key order; column order is significant for an index and is preserved. */
+/** Stable JSON with a fixed key order. */
 export function canonicalOperation(op: RemediationOperation): string {
-  return JSON.stringify({ type: op.type, table: op.table, columns: [...op.columns] });
+  return JSON.stringify({ type: op.type, order_id: op.order_id, amount_cents: op.amount_cents, reason: op.reason });
 }
 export function operationDigest(op: RemediationOperation): string {
   return createHash('sha256').update(canonicalOperation(op)).digest('hex');

@@ -13,7 +13,7 @@ const PORT = Number(process.env.LAB_ADMIN_PORT ?? env.LAB_ADMIN_PORT ?? 28400);
 const TOKEN = process.env.LAB_ADMIN_TOKEN ?? env.LAB_ADMIN_TOKEN;
 if (!TOKEN || TOKEN.length < 24) { console.error('LAB_ADMIN_TOKEN missing or too short: run task bootstrap-secrets'); process.exit(1); }
 const digest = (s: string) => createHash('sha256').update(s).digest();
-const WF = /^dbops-[0-9a-f-]{36}$/;
+const WF = /^(refund|dbops)-[0-9a-f-]{36}$/;
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const USER = /^[a-z0-9._-]{1,64}$/;
 

@@ -13,8 +13,8 @@ console.log(`workflow ${h.workflowId}\n${temporalUiUrl(h.workflowId)}`);
 const waiting = await waitForStage(h, ['WAITING_FOR_APPROVAL', 'FAILED', 'ACCESS_DENIED'], 180_000);
 check(checks, 'reaches WAITING_FOR_APPROVAL', waiting.stage === 'WAITING_FOR_APPROVAL', waiting.stage);
 const tools = waiting.timeline.filter((e) => e.kind === 'tool.called').map((e) => e.detail?.tool);
-check(checks, 'agent called inspect, diagnose and propose tools', ['inspect_database', 'diagnose_query', 'propose_remediation'].every((t) => tools.includes(t)), tools);
-check(checks, 'baseline plan is a sequential scan', waiting.baseline?.uses_index === false, waiting.baseline?.node_types);
+check(checks, 'agent read the order and validated a refund with propose_refund', ['get_order', 'propose_refund'].every((t) => tools.includes(t)), tools);
+check(checks, 'the proposal is a refund within policy', waiting.proposal?.operation.type === 'refund', waiting.proposal?.operation);
 
 if (waiting.stage !== 'WAITING_FOR_APPROVAL') {
   // Record the failed run rather than crash: a real model may not reach a proposal.
@@ -28,9 +28,8 @@ if (waiting.stage !== 'WAITING_FOR_APPROVAL') {
 const grant = await approve(h);
 const done = await waitForStage(h, ['COMPLETED', 'FAILED', 'ACCESS_DENIED', 'REJECTED'], 180_000);
 check(checks, 'completes', done.stage === 'COMPLETED', done.stage + (done.error ? ` ${JSON.stringify(done.error)}` : ''));
-check(checks, 'remediation committed once', done.application?.status === 'committed', done.application);
-check(checks, 'verification uses an index and is faster', Boolean(done.verification?.uses_index && done.verification?.improved),
-  { baselineMedianMs: done.baseline?.execution_ms.median, afterMedianMs: done.verification?.execution_ms.median, speedup: done.verification?.speedup });
+check(checks, 'refund committed once', done.application?.status === 'committed', done.application);
+check(checks, 'verification reads exactly one refund for this operation', Boolean(done.verification?.refundRecorded && done.verification.refundsForOperation === 1), done.verification);
 const result = await h.result();
 check(checks, 'workflow result equals final state', result.stage === 'COMPLETED', result.stage);
 
@@ -45,8 +44,8 @@ if (codecs.length) {
   check(checks, 'Phase 6: every payload in stored history is Vault Transit ciphertext', enc.payloads > 0 && enc.encrypted === enc.payloads && enc.vaultCiphertext === enc.payloads, enc);
 
   const decodedData = payloadTexts(raw);
-  const markers = ['inspect_database', 'orders_by_customer', 'Seq Scan', 'customer_id', 'alice'];
-  check(checks, 'Phase 6: stored history reveals no tool names, plans or user names', markers.every((m) => !decodedData.includes(m)), { markers, foundIn: markers.filter((m) => decodedData.includes(m)) });
+  const markers = ['get_order', 'propose_refund', 'cracked headband', 'customer_id', 'alice'];
+  check(checks, 'Phase 6: stored history reveals no tool names, ticket text or user names', markers.every((m) => !decodedData.includes(m)), { markers, foundIn: markers.filter((m) => decodedData.includes(m)) });
 
 }
 const scan = scanHistory(hist, [grant]);

@@ -4,7 +4,7 @@
 // everything here still works, and the page says the Worker is unavailable rather than that the run failed.
 import 'server-only';
 import { defaultPayloadConverter, type Payload } from '@temporalio/common';
-import type { DbOpsState } from '@dal/workflows';
+import type { RefundAgentState } from '@dal/workflows';
 import { temporal, webCodecs } from './temporal';
 import { config } from './config';
 import { TASK_QUEUE } from './runs';
@@ -23,32 +23,31 @@ export type ActivityRecord = {
 };
 export type Derived = {
   input?: { request: string; requestedBy: string; modelId?: string };
-  diagnosis?: Record<string, unknown>;
-  baseline?: DbOpsState['baseline'];
-  proposal?: DbOpsState['proposal'];
-  revalidation?: { ok: true; value: DbOpsState['revalidation'] } | { ok: false; failure: { type?: string; message: string } };
-  application?: { ok: true; value: DbOpsState['application'] } | { ok: false; failure: { type?: string; message: string } };
+  assessment?: Record<string, unknown>;
+  proposal?: RefundAgentState['proposal'];
+  revalidation?: { ok: true; value: RefundAgentState['revalidation'] } | { ok: false; failure: { type?: string; message: string } };
+  application?: { ok: true; value: RefundAgentState['application'] } | { ok: false; failure: { type?: string; message: string } };
   operationStatus?: Record<string, unknown>;
-  verification?: DbOpsState['verification'];
+  verification?: RefundAgentState['verification'];
   approvals: { at: string; kind: 'approve' | 'reject'; by: string; grantExpiresAt?: string; grantIssuedAt?: string; reason?: string }[];
   stages: { at: string; stage: string }[];
-  final?: DbOpsState;
+  final?: RefundAgentState;
 };
 export type Execution = {
   workflowId: string; runId: string; status: string; stage: string | null; startTime: string; closeTime: string | null;
   historyLength: number; activities: ActivityRecord[]; events: ExecEvent[]; derived: Derived;
-  live: { ok: true; state: DbOpsState } | { ok: false; reason: string };
+  live: { ok: true; state: RefundAgentState } | { ok: false; reason: string };
   temporalUi: string;
 };
 
 const ACTIVITY_COMPONENT: Record<string, Component> = {
-  invokeModel: 'model', 'inspect-listTools': 'mcp-inspect', 'inspect-callTool': 'mcp-inspect', measureQuery: 'mcp-inspect',
-  proposeRemediation: 'mcp-inspect', verifyRemediation: 'mcp-inspect', revalidateAccess: 'mcp-remediate', applyRemediation: 'mcp-remediate',
+  invokeModel: 'model', 'inspect-listTools': 'mcp-inspect', 'inspect-callTool': 'mcp-inspect',
+  proposeRefund: 'mcp-inspect', verifyRefund: 'mcp-inspect', revalidateAccess: 'mcp-remediate', issueRefund: 'mcp-remediate',
   getOperationStatus: 'mcp-remediate',
 };
 const ACTIVITY_TITLE: Record<string, string> = {
-  invokeModel: 'Model invoked', 'inspect-listTools': 'MCP tools listed', measureQuery: 'Query plan measured', proposeRemediation: 'Remediation validated',
-  verifyRemediation: 'Remediation verified', revalidateAccess: 'Authorisation revalidated', applyRemediation: 'Remediation applied', getOperationStatus: 'Ledger read (reconciliation)',
+  invokeModel: 'Model invoked', 'inspect-listTools': 'MCP tools listed', proposeRefund: 'Refund checked against policy',
+  verifyRefund: 'Refund verified', revalidateAccess: 'Authorisation revalidated', issueRefund: 'Refund issued', getOperationStatus: 'Ledger read (reconciliation)',
 };
 
 const iso = (t: any): string | undefined => {
@@ -179,7 +178,7 @@ export async function readExecution(workflowId: string, opts: { query?: boolean 
       }
     } else if (e.workflowExecutionCompletedEventAttributes) {
       const [result] = await decodeAll(e.workflowExecutionCompletedEventAttributes.result?.payloads ?? []) as any[];
-      derived.final = result as DbOpsState;
+      derived.final = result as RefundAgentState;
       events.push({ at, component: 'temporal', type: 'workflow.completed', title: `Workflow closed: ${String(result?.stage ?? 'completed').replaceAll('_', ' ').toLowerCase()}`,
         outcome: result?.stage === 'COMPLETED' ? 'ok' : result?.stage === 'ACCESS_DENIED' ? 'denied' : 'info', source: 'temporal-history', correlatedBy: 'workflow', detail: { stage: result?.stage, error: result?.error } });
     } else if (e.workflowExecutionFailedEventAttributes || e.workflowExecutionTerminatedEventAttributes || e.workflowExecutionCanceledEventAttributes || e.workflowExecutionTimedOutEventAttributes) {
@@ -205,7 +204,7 @@ export async function readExecution(workflowId: string, opts: { query?: boolean 
   else if (opts.query === false) live = { ok: false, reason: 'not queried' };
   else {
     try {
-      const state = await Promise.race([h.query<DbOpsState>('getState'), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]);
+      const state = await Promise.race([h.query<RefundAgentState>('getState'), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))]);
       live = { ok: true, state };
     } catch { live = { ok: false, reason: 'No Worker answered the state query. Queries run Workflow code, so they need a Worker; the Workflow itself is unaffected.' }; }
   }
@@ -231,14 +230,13 @@ function activityEvents(rec: ActivityRecord & { input?: any }, result: any, fail
   let detail: Record<string, unknown> = {};
   if (rec.type === 'invokeModel') {
     detail = { modelId: rec.input?.modelId, ...modelOutput(result), structuredOutput: Boolean(rec.input?.options?.responseFormat) };
-    if (rec.input?.options?.responseFormat && result) { const j = parseJson((result.content ?? []).find((c: any) => c.type === 'text')?.text); if (j) d.diagnosis = j; }
+    if (rec.input?.options?.responseFormat && result) { const j = parseJson((result.content ?? []).find((c: any) => c.type === 'text')?.text); if (j) d.assessment = j; }
   } else if (rec.type === 'inspect-callTool') detail = { tool: rec.input?.name, input: rec.input?.input, ...(result ? toolResultText(result) : {}) };
-  else if (rec.type === 'measureQuery') { d.baseline = result; detail = result ? { median_ms: result.execution_ms?.median, uses_index: result.uses_index, plan: result.node_types } : {}; }
-  else if (rec.type === 'proposeRemediation') { d.proposal = result; detail = result ? { operation: result.operation, operationId: result.operationId, digest: result.digest } : {}; }
+  else if (rec.type === 'proposeRefund') { d.proposal = result; detail = result ? { operation: result.operation, operationId: result.operationId, digest: result.digest } : {}; }
   else if (rec.type === 'revalidateAccess') { d.revalidation = failure ? { ok: false, failure } : { ok: true, value: result }; detail = result ?? {}; }
-  else if (rec.type === 'applyRemediation') { d.application = failure ? { ok: false, failure } : { ok: true, value: result }; detail = result ? { status: result.status, attempt: result.attempt, operationId: result.operationId, lease: result.lease } : {}; }
+  else if (rec.type === 'issueRefund') { d.application = failure ? { ok: false, failure } : { ok: true, value: result }; detail = result ? { status: result.status, attempt: result.attempt, operationId: result.operationId, lease: result.lease } : {}; }
   else if (rec.type === 'getOperationStatus') { d.operationStatus = result; detail = result ?? {}; }
-  else if (rec.type === 'verifyRemediation') { d.verification = result; detail = result ? { median_ms: result.execution_ms?.median, uses_index: result.uses_index, speedup: result.speedup } : {}; }
+  else if (rec.type === 'verifyRefund') { d.verification = result; detail = result ? { refundRecorded: result.refundRecorded, refundedTotalCents: result.refundedTotalCents, remainingCents: result.remainingCents } : {}; }
   const outcome: Outcome = failure ? (rec.outcome === 'timed_out' ? 'timed_out' : (['AccessDenied', 'Forbidden', 'Unauthorized', 'ApprovalInvalid'].includes(failure.type ?? '') ? 'denied' : 'failed')) : 'ok';
   events.push({ ...base, at: rec.closedAt!, type: `activity.${rec.outcome}`, title: `${titleOf(rec)}${failure ? `: ${outcome === 'denied' ? 'denied' : rec.outcome.replace('_', ' ')}` : ''}`, outcome,
     detail: { ...scrub(detail), ...(failure ? { failure } : {}) } });

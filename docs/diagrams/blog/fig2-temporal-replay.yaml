@@ -1,0 +1,66 @@
+kind: flow
+order: 2
+title: Recovering an agent after a worker stops
+question: What happens to the agent's progress when the worker running it stops in the middle of an activity?
+source:
+  repo: ../../..
+  doc: docs/blog/draft.md "Running the Vercel AI SDK on Temporal"
+takeaway: >-
+  The Temporal service keeps the event history. A new worker rebuilds the workflow's state by replaying it,
+  reuses the results that were recorded, and retries the activity whose completion was never recorded.
+
+lanes:
+  - {id: w1, label: Worker A, tech: original process, icon: server, ref: "services/worker/src/worker.ts:23#AiSdkPlugin"}
+  - {id: temporal, label: Temporal service, tech: keeps the event history, icon: temporal-color, focus: true, ref: "packages/workflows/src/dbops.ts:181#generateText"}
+  - {id: w2, label: Worker B, tech: new process, icon: server, ref: "services/worker/src/worker.ts:23#AiSdkPlugin"}
+  - {id: ext, label: Model and tools, tech: external endpoints, icon: cloud, ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"}
+
+steps:
+  - phase: Before the failure
+    from: w1
+    to: ext
+    label: activity 1, model call
+    ref: "packages/workflows/src/dbops.ts:180#TemporalProvider"
+  - from: w1
+    to: temporal
+    label: result 1 recorded
+    ref: "docs/experiments/1-kill-worker/README.md:90#history"
+  - from: w1
+    to: ext
+    label: activity 2, tool call
+    ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"
+  - from: w1
+    to: temporal
+    label: result 2 recorded
+    ref: "docs/experiments/1-kill-worker/README.md:90#history"
+  - from: w1
+    to: ext
+    label: activity 3 starts
+    ref: "packages/workflows/src/dbops.ts:178#TemporalMCPClient"
+  - from: w1
+    label: worker stops
+    outcome: error
+    note: Activity 3 never reports a result, so nothing is recorded for it.
+    ref: "docs/experiments/1-kill-worker/README.md:27"
+  - phase: Recovery
+    from: temporal
+    to: w2
+    label: event history
+    note: The new worker runs the workflow code again from the beginning of its history.
+    ref: "docs/experiments/1-kill-worker/README.md:27#replays"
+  - from: w2
+    label: results 1 and 2 reused
+    note: Recorded results are read from the history. The model and the tool are not called again.
+    ref: "docs/experiments/1-kill-worker/README.md:27"
+  - from: temporal
+    label: activity 3 timed out
+    note: Temporal schedules another attempt once the timeout expires.
+    ref: "docs/experiments/1-kill-worker/README.md:30#attempt"
+  - from: w2
+    to: ext
+    label: activity 3 retried
+    ref: "docs/experiments/1-kill-worker/README.md:30#attempt"
+  - from: w2
+    to: temporal
+    label: result 3 recorded
+    ref: "docs/experiments/1-kill-worker/README.md:90#history"

@@ -1,112 +1,105 @@
 {
   "A": {
-    "workflowId": "dbops-c8139dee-4ea7-4339-99eb-c13828ab060d",
+    "workflowId": "refund-f2194fd5-72e0-498d-a7e2-8f1c5385fb0f",
     "final": "COMPLETED",
     "activities": [
       {
         "type": "inspect-listTools",
-        "scheduledAt": "2026-12-17T11:42:48.158597173Z",
+        "scheduledAt": "2026-12-18T10:24:00.460877051Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:42:48.210759423Z",
+        "closedAt": "2026-12-18T10:24:00.509976884Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:42:48.237929298Z",
+        "scheduledAt": "2026-12-18T10:24:00.548800759Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:42:48.249857465Z",
+        "closedAt": "2026-12-18T10:24:00.561758426Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T11:42:48.271473631Z",
+        "scheduledAt": "2026-12-18T10:24:00.583752343Z",
         "attempt": 2,
         "lastFailure": "activity StartToClose timeout",
-        "closedAt": "2026-12-17T11:43:49.765394424Z",
+        "closedAt": "2026-12-18T10:25:01.882403385Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:43:49.839008382Z",
+        "scheduledAt": "2026-12-18T10:25:01.938385927Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:49.869978590Z",
+        "closedAt": "2026-12-18T10:25:01.957418635Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T11:43:49.895941257Z",
+        "scheduledAt": "2026-12-18T10:25:01.995224177Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.244423674Z",
+        "closedAt": "2026-12-18T10:25:02.051031593Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:43:50.277156257Z",
+        "scheduledAt": "2026-12-18T10:25:02.135609302Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.295156007Z",
+        "closedAt": "2026-12-18T10:25:02.153105052Z",
         "outcome": "completed"
       },
       {
         "type": "inspect-callTool",
-        "scheduledAt": "2026-12-17T11:43:50.317519507Z",
+        "scheduledAt": "2026-12-18T10:25:02.181789052Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.382092299Z",
+        "closedAt": "2026-12-18T10:25:02.244725385Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:43:50.420214299Z",
+        "scheduledAt": "2026-12-18T10:25:02.279390802Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.437351091Z",
+        "closedAt": "2026-12-18T10:25:02.295160968Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:43:50.489017424Z",
+        "scheduledAt": "2026-12-18T10:25:02.329351677Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.499861757Z",
+        "closedAt": "2026-12-18T10:25:02.344968552Z",
         "outcome": "completed"
       },
       {
-        "type": "measureQuery",
-        "scheduledAt": "2026-12-17T11:43:50.528525466Z",
+        "type": "proposeRefund",
+        "scheduledAt": "2026-12-18T10:25:02.379242010Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:50.999846299Z",
-        "outcome": "completed"
-      },
-      {
-        "type": "proposeRemediation",
-        "scheduledAt": "2026-12-17T11:43:51.018935049Z",
-        "attempt": 1,
-        "closedAt": "2026-12-17T11:43:51.090065966Z",
+        "closedAt": "2026-12-18T10:25:02.447036260Z",
         "outcome": "completed"
       },
       {
         "type": "revalidateAccess",
-        "scheduledAt": "2026-12-17T11:43:51.311779341Z",
+        "scheduledAt": "2026-12-18T10:25:02.571437802Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:51.554876383Z",
+        "closedAt": "2026-12-18T10:25:02.667151177Z",
         "outcome": "completed"
       },
       {
-        "type": "applyRemediation",
-        "scheduledAt": "2026-12-17T11:43:51.579864924Z",
+        "type": "issueRefund",
+        "scheduledAt": "2026-12-18T10:25:02.689743260Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:52.932435717Z",
+        "closedAt": "2026-12-18T10:25:02.747980552Z",
         "outcome": "completed"
       },
       {
-        "type": "verifyRemediation",
-        "scheduledAt": "2026-12-17T11:43:52.956720758Z",
+        "type": "verifyRefund",
+        "scheduledAt": "2026-12-18T10:25:02.768814802Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:53.191010925Z",
+        "closedAt": "2026-12-18T10:25:02.816625719Z",
         "outcome": "completed"
       },
       {
         "type": "invokeModel",
-        "scheduledAt": "2026-12-17T11:43:53.269753092Z",
+        "scheduledAt": "2026-12-18T10:25:02.854501510Z",
         "attempt": 1,
-        "closedAt": "2026-12-17T11:43:53.285356967Z",
+        "closedAt": "2026-12-18T10:25:02.877288469Z",
         "outcome": "completed"
       }
     ],
@@ -124,7 +117,7 @@
       "dal-worker-1  |       at async encode (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:42:16)",
       "dal-worker-1  |       at async encodeFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:257:10)",
       "dal-worker-1  |       at async encodeErrorToFailure (/app/node_modules/.pnpm/@temporalio+common@1.28.0_long@5.3.2_protobufjs@8.8.1/node_modules/@temporalio/common/src/internal-non-workflow/codec-helpers.ts:243:10)",
-      "dal-worker-1  | {\"level\":30,\"time\":\"2026-12-17T11:42:56.129Z\",\"service\":\"worker\",\"name\":\"worker\",\"event\":\"worker.started\",\"taskQueue\":\"dbops\",\"modelProvider\":\"mock\",\"payloadCodec\":\"vault-transit\",\"msg\":\"worker started\"}"
+      "dal-worker-1  | {\"level\":30,\"time\":\"2026-12-18T10:24:08.766Z\",\"service\":\"worker\",\"name\":\"worker\",\"event\":\"worker.started\",\"taskQueue\":\"dbops\",\"modelProvider\":\"mock\",\"payloadCodec\":\"vault-transit\",\"msg\":\"worker started\"}"
     ]
   },
   "B": {

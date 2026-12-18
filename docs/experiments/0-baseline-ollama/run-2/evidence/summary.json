@@ -1,104 +1,28 @@
 {
   "experiment": 0,
   "model": "ollama qwen2:7b",
-  "started": "2026-12-17T11:16:09.843Z",
-  "finished": "2026-12-17T11:18:32.203Z",
-  "workflowId": "dbops-746ca242-0ab9-41ad-8c06-3e2340d29ee6",
-  "runId": "01a283b7-7d42-74e2-9906-88b181dd5a50",
-  "temporalUi": "http://localhost:28233/namespaces/default/workflows/dbops-746ca242-0ab9-41ad-8c06-3e2340d29ee6",
+  "started": "2026-12-18T10:37:02.692Z",
+  "finished": "2026-12-18T10:39:12.655Z",
+  "workflowId": "refund-536f13eb-08e3-40ca-ac39-fe3d9e81c269",
   "checks": [
     {
       "name": "reaches WAITING_FOR_APPROVAL",
-      "pass": true,
-      "observed": "WAITING_FOR_APPROVAL"
+      "pass": false,
+      "observed": "FAILED"
     },
     {
-      "name": "agent called inspect, diagnose and propose tools",
+      "name": "agent read the order and validated a refund with propose_refund",
       "pass": true,
       "observed": [
-        "inspect_database",
-        "diagnose_query",
-        "propose_remediation",
-        "propose_remediation"
+        "get_order",
+        "get_customer_history",
+        "propose_refund",
+        "propose_refund"
       ]
     },
     {
-      "name": "baseline plan is a sequential scan",
-      "pass": true,
-      "observed": [
-        "Limit",
-        "Gather Merge",
-        "Sort",
-        "Seq Scan on orders"
-      ]
-    },
-    {
-      "name": "completes",
-      "pass": true,
-      "observed": "COMPLETED"
-    },
-    {
-      "name": "remediation committed once",
-      "pass": true,
-      "observed": {
-        "operationId": "db176bfaff5dce58403b69fb66d7905f02cf3bb43aba5e00d445e3155fcd1760",
-        "status": "committed",
-        "attempt": 1,
-        "result": {
-          "build_ms": 748,
-          "duplicate": false,
-          "statement": "CREATE INDEX dal_orders_db176bfaff5d ON orders.orders (customer_id)",
-          "index_name": "dal_orders_db176bfaff5d"
-        },
-        "lease": {
-          "role": "orders-remediate",
-          "lease_id_hash": "f864f69fdb66",
-          "ttl_seconds": 60,
-          "issued_at": "2026-12-17T11:17:34.470Z",
-          "revoked": true
-        },
-        "recovered": false
-      }
-    },
-    {
-      "name": "verification uses an index and is faster",
-      "pass": true,
-      "observed": {
-        "baselineMedianMs": 76.838,
-        "afterMedianMs": 0.058,
-        "speedup": 1324.8
-      }
-    },
-    {
-      "name": "workflow result equals final state",
-      "pass": true,
-      "observed": "COMPLETED"
-    },
-    {
-      "name": "exactly one ledger row, bound to this workflow and approver",
-      "pass": true,
-      "observed": 1
-    },
-    {
-      "name": "no credential, token or DB username in Event History (approval grant excluded by design)",
-      "pass": true,
-      "observed": {
-        "findings": [],
-        "decodedPayloads": 49,
-        "bytes": 275782
-      }
-    },
-    {
-      "name": "every issued lease was revoked",
-      "pass": true,
-      "observed": {
-        "issued": 8,
-        "revoked": 8,
-        "byRole": {
-          "orders-readonly": 7,
-          "orders-remediate": 1
-        }
-      }
+      "name": "the proposal is a refund within policy",
+      "pass": false
     }
   ]
 }
